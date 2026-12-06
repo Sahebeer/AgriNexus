@@ -1,7 +1,22 @@
 apps/backend
 node_modules
 .next
+__pycache__
 .git
+.env
+.env.*
+!.env.example
+data/
+models/
+colab_trained/
+leaf_dataset/
+datasets/
+sample proj/
+*.pth
+*.pt
+*.db
+*.zip
+.antigravity
 .agents
 ml
 docs

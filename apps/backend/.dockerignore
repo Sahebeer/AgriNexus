@@ -1,4 +1,16 @@
 app/services/PlantVillage
+node_modules
+.next
 __pycache__
 *.pyc
 .pytest_cache
+.env
+.env.*
+!.env.example
+data/
+models/
+colab_trained/
+*.pth
+*.pt
+*.db
+*.zip
