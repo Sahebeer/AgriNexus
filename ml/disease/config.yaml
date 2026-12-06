@@ -42,6 +42,7 @@ training:
   early_stopping_min_delta: 0.001
 
 paths:
+  model_dir_env: "MODEL_DIR"
   data_dir: "leaf_dataset/unified"
   ood_dir: "sample images"
   checkpoint_dir: "colab_trained"

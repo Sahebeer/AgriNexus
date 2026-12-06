@@ -211,9 +211,20 @@ class DiseaseInferenceEngine:
         self.num_classes: int = int(model_cfg.get("num_classes", num_classes))
         self.background_idx: int = self.num_classes - 1  # 60
 
+        # ── MODEL_DIR env override (flat or disease/ subdir) ────────────────
+        model_dir = (os.getenv("MODEL_DIR") or "").strip()
+        def _model_dir_candidates(filename: str) -> List[Optional[str]]:
+            if not model_dir:
+                return []
+            return [
+                os.path.join(model_dir, filename),
+                os.path.join(model_dir, "disease", filename),
+            ]
+
         # ── Class Mapping ────────────────────────────────────────────────────
         candidate_mapping_paths = [
             class_mapping_path,
+            *_model_dir_candidates("class_mapping.json"),
             _resolve_repo_path("colab_trained/class_mapping.json"),
             model_cfg.get("class_mapping", None),
             os.path.join(os.path.dirname(__file__), "class_mapping.json"),
@@ -244,7 +255,19 @@ class DiseaseInferenceEngine:
                                for i in range(self.num_classes)]
 
         # ── Transforms ───────────────────────────────────────────────────────
-        self.val_transform = get_validation_transforms(image_size=self.image_size)
+        try:
+            self.val_transform = get_validation_transforms(image_size=self.image_size)
+        except ImportError:
+            from torchvision import transforms as T
+
+            _tv = T.Compose([
+                T.ToPILImage(),
+                T.Resize((self.image_size, self.image_size)),
+                T.ToTensor(),
+                T.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)),
+            ])
+            self.val_transform = lambda image: {"image": _tv(image)}
+            logger.info("Using torchvision validation transform (albumentations not installed).")
         self.tta_transforms = None  # Lazily initialized on first TTA call
 
         # ── Main Backbone (ConvNeXt-Base) ────────────────────────────────────
@@ -253,6 +276,7 @@ class DiseaseInferenceEngine:
 
         candidate_checkpoints = [
             checkpoint_path,
+            *_model_dir_candidates("best_model.pth"),
             _resolve_repo_path("colab_trained/best_model.pth"),
             _resolve_repo_path("ml/disease/checkpoints/best_model.pth"),
         ]
@@ -289,15 +313,29 @@ class DiseaseInferenceEngine:
         self.gate1: Optional[nn.Module] = None
         self._gate1_ready = False
 
-        if self.gate1_enabled and gate1_checkpoint_path and os.path.isfile(gate1_checkpoint_path):
+        resolved_gate1 = next(
+            (
+                gp
+                for gp in [
+                    gate1_checkpoint_path,
+                    *_model_dir_candidates("gate1_model.pth"),
+                    _resolve_repo_path("colab_trained/gate1_model.pth"),
+                    _resolve_repo_path("ml/disease/checkpoints/gate1_model.pth"),
+                ]
+                if gp and os.path.isfile(gp)
+            ),
+            None,
+        )
+
+        if self.gate1_enabled and resolved_gate1:
             try:
                 self.gate1 = build_binary_gate(
                     pretrained=False,
-                    checkpoint_path=gate1_checkpoint_path,
+                    checkpoint_path=resolved_gate1,
                 ).to(self.device)
                 self.gate1.eval()
                 self._gate1_ready = True
-                logger.info("Gate 1 binary classifier loaded from '%s'.", gate1_checkpoint_path)
+                logger.info("Gate 1 binary classifier loaded from '%s'.", resolved_gate1)
             except Exception as exc:
                 logger.error("Failed to initialize Gate 1 binary classifier: %s", exc)
         else:

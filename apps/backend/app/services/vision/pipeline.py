@@ -11,6 +11,7 @@ import json
 import re
 import logging
 import time
+from pathlib import Path
 from typing import Dict, Any, Optional
 from PIL import Image
 import io
@@ -43,6 +44,22 @@ if GEMINI_API_KEY:
 
 _CONVNEXT_ENGINE = None
 
+def _resolve_model_artifact(filename: str, fallback_paths: list) -> str:
+    """Resolve a model artifact from MODEL_DIR (flat or disease/ subdir) before repo fallbacks."""
+    from app.core.config import settings
+
+    model_dir = (settings.MODEL_DIR or os.getenv("MODEL_DIR") or "").strip()
+    candidates = []
+    if model_dir:
+        base = Path(model_dir)
+        candidates.extend([base / filename, base / "disease" / filename])
+    candidates.extend(fallback_paths)
+    for cand in candidates:
+        if cand and Path(cand).is_file():
+            return str(cand)
+    return str(candidates[0])
+
+
 def _get_convnext_engine():
     global _CONVNEXT_ENGINE
     if _CONVNEXT_ENGINE is None:
@@ -54,20 +71,34 @@ def _get_convnext_engine():
                 sys.path.insert(0, str(repo_root))
             from ml.disease.inference import DiseaseInferenceEngine
 
-            # Explicitly bind to trained model under colab_trained folder
-            checkpoint_path = repo_root / "colab_trained" / "best_model.pth"
-            if not checkpoint_path.exists():
-                checkpoint_path = repo_root / "ml" / "disease" / "checkpoints" / "best_model.pth"
-
-            class_mapping_path = repo_root / "colab_trained" / "class_mapping.json"
-            if not class_mapping_path.exists():
-                class_mapping_path = repo_root / "ml" / "disease" / "class_mapping.json"
-
+            checkpoint_path = _resolve_model_artifact(
+                "best_model.pth",
+                [
+                    repo_root / "colab_trained" / "best_model.pth",
+                    repo_root / "ml" / "disease" / "checkpoints" / "best_model.pth",
+                ],
+            )
+            gate1_path = _resolve_model_artifact(
+                "gate1_model.pth",
+                [
+                    repo_root / "colab_trained" / "gate1_model.pth",
+                    repo_root / "ml" / "disease" / "checkpoints" / "gate1_model.pth",
+                ],
+            )
+            class_mapping_path = _resolve_model_artifact(
+                "class_mapping.json",
+                [
+                    repo_root / "colab_trained" / "class_mapping.json",
+                    repo_root / "ml" / "disease" / "class_mapping.json",
+                    repo_root / "ml" / "disease" / "checkpoints" / "class_mapping.json",
+                ],
+            )
             config_path = repo_root / "ml" / "disease" / "config.yaml"
 
             _CONVNEXT_ENGINE = DiseaseInferenceEngine(
-                checkpoint_path=str(checkpoint_path),
-                class_mapping_path=str(class_mapping_path),
+                checkpoint_path=checkpoint_path,
+                gate1_checkpoint_path=gate1_path,
+                class_mapping_path=class_mapping_path,
                 config_path=str(config_path),
             )
             if getattr(_CONVNEXT_ENGINE, "_ready", False):

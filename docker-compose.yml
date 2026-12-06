@@ -27,9 +27,11 @@ services:
       - DATABASE_URL=postgresql://agrinexus_user:agrinexus_password@db:5432/agrinexus_db
       - SECRET_KEY=supersecretjwtkeyforagrinexusdevonly123!
       - ENVIRONMENT=development
+      - MODEL_DIR=/app/models
     volumes:
       - ./apps/backend:/app
       - ./ml:/app/ml
+      - ./colab_trained:/app/models:ro
     depends_on:
       db:
         condition: service_healthy
