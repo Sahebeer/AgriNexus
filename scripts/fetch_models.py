@@ -84,8 +84,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Fetch and verify AgriNexus ML model artifacts.")
     parser.add_argument(
         "--model-dir",
-        default=os.getenv("MODEL_DIR") or str(REPO_ROOT / "colab_trained"),
-        help="Target directory for model files (defaults to MODEL_DIR env var or ./colab_trained).",
+        default=os.getenv("MODEL_DIR") or str(REPO_ROOT / "models" / "disease"),
+        help="Target directory for model files (defaults to MODEL_DIR env var or ./models/disease).",
     )
     parser.add_argument(
         "--base-url",

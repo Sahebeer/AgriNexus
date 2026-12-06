@@ -160,10 +160,10 @@ class DiseaseInferenceEngine:
 
     def __init__(
         self,
-        checkpoint_path: Optional[str] = "colab_trained/best_model.pth",
-        gate1_checkpoint_path: Optional[str] = "colab_trained/gate1_model.pth",
+        checkpoint_path: Optional[str] = "models/disease/best_model.pth",
+        gate1_checkpoint_path: Optional[str] = "models/disease/gate1_model.pth",
         config_path: str = "ml/disease/config.yaml",
-        class_mapping_path: Optional[str] = "colab_trained/class_mapping.json",
+        class_mapping_path: Optional[str] = "models/disease/class_mapping.json",
         device: Optional[str] = None,
         num_classes: int = 61,
     ):
@@ -225,6 +225,8 @@ class DiseaseInferenceEngine:
         candidate_mapping_paths = [
             class_mapping_path,
             *_model_dir_candidates("class_mapping.json"),
+            _resolve_repo_path("models/disease/class_mapping.json"),
+            _resolve_repo_path("ml/disease/class_mapping.json"),
             _resolve_repo_path("colab_trained/class_mapping.json"),
             model_cfg.get("class_mapping", None),
             os.path.join(os.path.dirname(__file__), "class_mapping.json"),
@@ -277,6 +279,7 @@ class DiseaseInferenceEngine:
         candidate_checkpoints = [
             checkpoint_path,
             *_model_dir_candidates("best_model.pth"),
+            _resolve_repo_path("models/disease/best_model.pth"),
             _resolve_repo_path("colab_trained/best_model.pth"),
             _resolve_repo_path("ml/disease/checkpoints/best_model.pth"),
         ]
@@ -319,6 +322,7 @@ class DiseaseInferenceEngine:
                 for gp in [
                     gate1_checkpoint_path,
                     *_model_dir_candidates("gate1_model.pth"),
+                    _resolve_repo_path("models/disease/gate1_model.pth"),
                     _resolve_repo_path("colab_trained/gate1_model.pth"),
                     _resolve_repo_path("ml/disease/checkpoints/gate1_model.pth"),
                 ]

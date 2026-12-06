@@ -74,6 +74,7 @@ def _get_convnext_engine():
             checkpoint_path = _resolve_model_artifact(
                 "best_model.pth",
                 [
+                    repo_root / "models" / "disease" / "best_model.pth",
                     repo_root / "colab_trained" / "best_model.pth",
                     repo_root / "ml" / "disease" / "checkpoints" / "best_model.pth",
                 ],
@@ -81,6 +82,7 @@ def _get_convnext_engine():
             gate1_path = _resolve_model_artifact(
                 "gate1_model.pth",
                 [
+                    repo_root / "models" / "disease" / "gate1_model.pth",
                     repo_root / "colab_trained" / "gate1_model.pth",
                     repo_root / "ml" / "disease" / "checkpoints" / "gate1_model.pth",
                 ],
@@ -88,8 +90,9 @@ def _get_convnext_engine():
             class_mapping_path = _resolve_model_artifact(
                 "class_mapping.json",
                 [
-                    repo_root / "colab_trained" / "class_mapping.json",
+                    repo_root / "models" / "disease" / "class_mapping.json",
                     repo_root / "ml" / "disease" / "class_mapping.json",
+                    repo_root / "colab_trained" / "class_mapping.json",
                     repo_root / "ml" / "disease" / "checkpoints" / "class_mapping.json",
                 ],
             )

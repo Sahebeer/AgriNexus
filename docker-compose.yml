@@ -31,7 +31,7 @@ services:
     volumes:
       - ./apps/backend:/app
       - ./ml:/app/ml
-      - ./colab_trained:/app/models:ro
+      - ./models:/app/models:ro
     depends_on:
       db:
         condition: service_healthy

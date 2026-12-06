@@ -9,7 +9,7 @@ model:
   image_size: 384
   drop_path_rate: 0.3
   pretrained: true
-  class_mapping: "colab_trained/class_mapping.json"
+  class_mapping: "models/disease/class_mapping.json"
 
 ood:
   gate1_enabled: false
@@ -45,6 +45,6 @@ paths:
   model_dir_env: "MODEL_DIR"
   data_dir: "leaf_dataset/unified"
   ood_dir: "sample images"
-  checkpoint_dir: "colab_trained"
-  best_model: "colab_trained/best_model.pth"
-  class_mapping: "colab_trained/class_mapping.json"
+  checkpoint_dir: "models/disease"
+  best_model: "models/disease/best_model.pth"
+  class_mapping: "models/disease/class_mapping.json"
