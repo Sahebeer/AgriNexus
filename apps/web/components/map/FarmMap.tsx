@@ -48,6 +48,8 @@ export default function FarmMap({
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<any>(null);
   const pendingFocusRef = useRef<[[number, number], [number, number]] | null>(null);
+  // Leaflet is imported asynchronously; effects below re-run once the map exists.
+  const [mapReady, setMapReady] = useState(false);
   const tileLayerRef = useRef<any>(null);
   const layersGroupRef = useRef<any>(null);
   const drawingGroupRef = useRef<any>(null);
@@ -81,6 +83,7 @@ export default function FarmMap({
         });
 
         mapInstanceRef.current = map;
+        setMapReady(true);
         if (pendingFocusRef.current) {
           map.fitBounds(pendingFocusRef.current, { padding: [40, 40], maxZoom: 18 });
         }
@@ -136,7 +139,7 @@ export default function FarmMap({
     };
 
     updateTiles();
-  }, [baseStyle]);
+  }, [baseStyle, mapReady]);
 
   // Zoom to fit the selected farm's boundary
   useEffect(() => {
@@ -196,7 +199,7 @@ export default function FarmMap({
     };
 
     renderDrawing();
-  }, [drawnVertices, onCompletePolygon]);
+  }, [drawnVertices, onCompletePolygon, mapReady]);
 
   // Render Farm Intelligence Overlays (Farm Boundary, Heatmaps, Zones, Barren Land)
   useEffect(() => {
@@ -304,7 +307,7 @@ export default function FarmMap({
     };
 
     renderOverlays();
-  }, [farmData, customPolygon, activeLayer, showZones, selectedZone, selectedBarrenParcel, onSelectZone, onSelectBarrenParcel]);
+  }, [farmData, customPolygon, activeLayer, showZones, selectedZone, selectedBarrenParcel, onSelectZone, onSelectBarrenParcel, mapReady]);
 
   return (
     <div className="relative w-full h-full min-h-[500px] overflow-hidden rounded-3xl border border-neutral-800/80 shadow-2xl">
