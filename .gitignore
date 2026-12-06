@@ -37,6 +37,7 @@ postgres-data/
 /tmp/agrinexus_backend.log
 
 # Large Datasets, Models & Archives
+archive/
 data/
 models/
 colab_trained/

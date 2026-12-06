@@ -6,6 +6,7 @@ __pycache__
 .env
 .env.*
 !.env.example
+archive/
 data/
 models/
 colab_trained/
