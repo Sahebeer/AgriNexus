@@ -64,13 +64,22 @@ export default function ShoppingModule({ onBack }: ShoppingModuleProps) {
   const [growthStage, setGrowthStage] = useState("Sowing");
   const [isGenerating, setIsGenerating] = useState(false);
 
+  const fetchListDetail = async (listId: number) => {
+    try {
+      const detail = await api.get(`/api/v1/shopping/${listId}`);
+      setActiveList(detail.data);
+    } catch {
+      showToast("Failed to load shopping list details", "error");
+    }
+  };
+
   const fetchLists = async () => {
     setIsLoading(true);
     try {
       const res = await api.get("/api/v1/shopping/");
       setLists(res.data);
       if (res.data.length > 0 && !activeList) {
-        setActiveList(res.data[0]);
+        await fetchListDetail(res.data[0].id);
       }
     } catch {
       // Fallback demo list
@@ -107,13 +116,20 @@ export default function ShoppingModule({ onBack }: ShoppingModuleProps) {
 
   const handleToggleItem = async (itemId: number) => {
     if (!activeList) return;
+    const targetItem = (activeList.items ?? []).find((i) => i.id === itemId);
+    if (!targetItem) return;
+    const nextPurchased = !targetItem.is_purchased;
     try {
-      await api.patch(`/api/v1/shopping/items/${itemId}/toggle`);
+      await api.patch(`/api/v1/shopping/${activeList.id}/items/${itemId}`, {
+        is_purchased: nextPurchased,
+      });
       setActiveList((prev) => {
         if (!prev) return null;
         return {
           ...prev,
-          items: prev.items.map((i) => (i.id === itemId ? { ...i, is_purchased: !i.is_purchased } : i)),
+          items: (prev.items ?? []).map((i) =>
+            i.id === itemId ? { ...i, is_purchased: nextPurchased } : i
+          ),
         };
       });
     } catch {
@@ -121,8 +137,9 @@ export default function ShoppingModule({ onBack }: ShoppingModuleProps) {
     }
   };
 
-  const totalCalculatedCost = activeList?.items.reduce((acc, i) => acc + (i.total_cost || 0), 0) || 0;
-  const purchasedCost = activeList?.items.filter((i) => i.is_purchased).reduce((acc, i) => acc + (i.total_cost || 0), 0) || 0;
+  const activeItems = activeList?.items ?? [];
+  const totalCalculatedCost = activeItems.reduce((acc, i) => acc + (i.total_cost || 0), 0);
+  const purchasedCost = activeItems.filter((i) => i.is_purchased).reduce((acc, i) => acc + (i.total_cost || 0), 0);
 
   return (
     <div className="space-y-6 animate-fade-in text-left">
@@ -266,7 +283,7 @@ export default function ShoppingModule({ onBack }: ShoppingModuleProps) {
                 <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Required Field Inputs</h4>
 
                 <div className="divide-y divide-slate-100">
-                  {activeList.items.map((item) => (
+                  {activeItems.map((item) => (
                     <div
                       key={item.id}
                       onClick={() => handleToggleItem(item.id)}
