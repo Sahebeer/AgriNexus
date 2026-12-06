@@ -1,7 +1,10 @@
 import sys
 from pathlib import Path
 
-# Ensure directory containing ml package is in sys.path
+# Ensure apps/backend and directory containing ml package are on sys.path
+_backend_dir = Path(__file__).resolve().parents[1]
+if str(_backend_dir) not in sys.path:
+    sys.path.insert(0, str(_backend_dir))
 for p in Path(__file__).resolve().parents:
     if (p / "ml").is_dir():
         if str(p) not in sys.path:
