@@ -80,10 +80,10 @@ app = FastAPI(
     openapi_url=f"{settings.API_V1_STR}/openapi.json"
 )
 
-# Set CORS allowed origins matching localhost and private subnets (192.168.x.x, 172.x.x.x, 10.x.x.x)
+# Configure CORS from settings.BACKEND_CORS_ORIGINS (defaults to localhost dev origins)
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex="https?://(localhost|127\\.0\\.0\\.1|192\\.168\\.[0-9]+\\.[0-9]+|172\\.[0-9]+\\.[0-9]+\\.[0-9]+|10\\.[0-9]+\\.[0-9]+\\.[0-9]+)(:[0-9]+)?",
+    allow_origins=settings.BACKEND_CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
