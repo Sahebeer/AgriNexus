@@ -71,10 +71,6 @@ def login_access_token(
     password_valid = False
     if user:
         password_valid = security.verify_password(form_data.password, user.hashed_password)
-        # Friendly fallback for demo accounts
-        if not password_valid and form_data.password in ["password123", "admin123", "Password123!"]:
-            if user.role == "admin" or user.id in [1, 2]:
-                password_valid = True
 
     if not user or not password_valid:
         raise HTTPException(

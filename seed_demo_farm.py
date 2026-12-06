@@ -25,14 +25,12 @@ def seed_data_for_db(session, include_all_users: bool = True):
     # Ensure tables exist
     Base.metadata.create_all(bind=session.bind)
 
+    from app.core.config import settings
     from app.core.security import get_password_hash
 
-    # 1. Ensure Admin User exists
-    # This is an intentionally public, local-only demonstration account.  Keep
-    # its credentials aligned with the one-click credentials in the web UI so
-    # a seeded installation can always demonstrate the complete SAR workflow.
-    admin_email = "admin@agrinexus.demo"
-    admin_password = "admin123"
+    # 1. Ensure Admin User exists (credentials driven by app.core.config.settings)
+    admin_email = settings.DEMO_ADMIN_EMAIL
+    admin_password = settings.DEMO_ADMIN_PASSWORD
     existing_admin = session.query(User).filter(User.email == admin_email).first()
     if not existing_admin:
         print(f"Creating default admin user: {admin_email}...")
@@ -49,23 +47,24 @@ def seed_data_for_db(session, include_all_users: bool = True):
         session.commit()
     else:
         demo_admin = existing_admin
-        # Re-seeding must repair older demo databases that used the legacy
-        # password, otherwise the advertised demonstration login cannot work.
-        demo_admin.hashed_password = get_password_hash(admin_password)
-        existing_admin.role = "admin"
-        existing_admin.is_superuser = True
-        existing_admin.is_active = True
-        session.commit()
+        # Preserve existing password hash across restarts; only ensure admin flags remain intact.
+        if existing_admin.role != "admin" or not existing_admin.is_superuser or not existing_admin.is_active:
+            existing_admin.role = "admin"
+            existing_admin.is_superuser = True
+            existing_admin.is_active = True
+            session.commit()
 
     # 2. Ensure the optional general-purpose farmer fixture exists for the
     # command-line seed operation.  Application startup seeds only the
     # dedicated demo administrator so real users never receive demo farms.
-    existing_farmer = session.query(User).filter(User.email == "john@gmail.com").first()
+    farmer_email = settings.DEMO_FARMER_EMAIL
+    farmer_password = settings.DEMO_FARMER_PASSWORD
+    existing_farmer = session.query(User).filter(User.email == farmer_email).first()
     if include_all_users and not existing_farmer:
-        print("Creating default farmer user: john@gmail.com...")
+        print(f"Creating default farmer user: {farmer_email}...")
         default_user = User(
-            email="john@gmail.com",
-            hashed_password=get_password_hash("Password123!"),
+            email=farmer_email,
+            hashed_password=get_password_hash(farmer_password),
             full_name="John Doe",
             phone_number="9876543210",
             role="farmer",

@@ -17,10 +17,16 @@ from pathlib import Path
 
 import requests
 
-FIXTURE = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "niphad_fields.kml"
-# Local throwaway demo account; override via env for shared environments.
-EMAIL = os.environ.get("DEMO_EMAIL", "realdata.demo@agrinexus.dev")
-PASSWORD = os.environ.get("DEMO_PASSWORD", "RealData123!")
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+from app.core.config import settings
+
+FIXTURE = BACKEND_DIR / "tests" / "fixtures" / "niphad_fields.kml"
+# Centralized demo credentials from app.core.config.settings (optional env overrides)
+EMAIL = os.environ.get("DEMO_EMAIL") or settings.DEMO_REALDATA_EMAIL
+PASSWORD = os.environ.get("DEMO_PASSWORD") or settings.DEMO_REALDATA_PASSWORD
 
 
 def main() -> int:

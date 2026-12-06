@@ -64,14 +64,14 @@ try:
         print(f"Schema compatibility notice: {col_err}")
 
     # Provision the dedicated local demonstration account and its complete
-    # farm/Sentinel-1 SAR dataset on a fresh installation. The seed function
-    # is idempotent and startup deliberately limits it to that demo account.
-    from seed_demo_farm import seed_data_for_db
-    _demo_session = SessionLocal()
-    try:
-        seed_data_for_db(_demo_session, include_all_users=False)
-    finally:
-        _demo_session.close()
+    # farm/Sentinel-1 SAR dataset when DEMO_MODE is enabled in config.
+    if settings.DEMO_MODE:
+        from seed_demo_farm import seed_data_for_db
+        _demo_session = SessionLocal()
+        try:
+            seed_data_for_db(_demo_session, include_all_users=False)
+        finally:
+            _demo_session.close()
 except Exception as e:
     print(f"Database initialization failed or deferred: {e}")
 
