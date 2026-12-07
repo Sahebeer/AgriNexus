@@ -69,6 +69,8 @@ class ManifestDataset(Dataset):
     def __getitem__(self, idx: int):
         r = self.rows[idx]
         p = self.repo_root / r["target_rel"]
+        if not p.is_file() and r.get("colab_rel"):
+            p = self.repo_root / r["colab_rel"]
         with Image.open(p) as im:
             x = self.tf(im.convert("RGB"))
         return x, int(r["class_idx"]), idx
@@ -219,6 +221,7 @@ def main():
     parser.add_argument("--gate1-checkpoint", type=str, default="models/disease/gate1_model.pth")
     parser.add_argument("--class-mapping", type=str, default="models/disease/class_mapping.json")
     parser.add_argument("--manifest", type=str, default="ml/runs/clean_split/manifest.csv")
+    parser.add_argument("--data-root", type=str, default=None)
     parser.add_argument("--ood-dir", type=str, default="sample images")
     parser.add_argument("--splits", nargs="+", default=["val", "test", "field_test", "unseen_lab"])
     parser.add_argument("--batch-size", type=int, default=32)
@@ -236,12 +239,13 @@ def main():
     else:
         device = torch.device("cpu")
 
-    ckpt_path = (REPO_ROOT / args.checkpoint).resolve()
-    g1_path = (REPO_ROOT / args.gate1_checkpoint).resolve()
-    cm_path = (REPO_ROOT / args.class_mapping).resolve()
-    manifest_path = (REPO_ROOT / args.manifest).resolve()
-    ood_dir = (REPO_ROOT / args.ood_dir).resolve()
-    out_dir = (REPO_ROOT / args.output_dir).resolve()
+    data_root = Path(args.data_root).resolve() if args.data_root else REPO_ROOT
+    ckpt_path = Path(args.checkpoint).resolve() if os.path.isabs(args.checkpoint) else (REPO_ROOT / args.checkpoint).resolve()
+    g1_path = Path(args.gate1_checkpoint).resolve() if os.path.isabs(args.gate1_checkpoint) else (REPO_ROOT / args.gate1_checkpoint).resolve()
+    cm_path = Path(args.class_mapping).resolve() if os.path.isabs(args.class_mapping) else (REPO_ROOT / args.class_mapping).resolve()
+    manifest_path = Path(args.manifest).resolve() if os.path.isabs(args.manifest) else (REPO_ROOT / args.manifest).resolve()
+    ood_dir = Path(args.ood_dir).resolve() if os.path.isabs(args.ood_dir) else (data_root / args.ood_dir).resolve()
+    out_dir = Path(args.output_dir).resolve() if os.path.isabs(args.output_dir) else (REPO_ROOT / args.output_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
     classes, _ = load_class_mapping(cm_path)
@@ -288,7 +292,7 @@ def main():
             rows = [r for r in all_rows if r["split"] == sp]
         print(f"  Running inference on '{sp}' (N={len(rows)})...")
         probs, logits, energy, entropy = run_inference_on_rows(
-            model, rows, REPO_ROOT, device, batch_size=args.batch_size, temperature=args.temperature
+            model, rows, data_root, device, batch_size=args.batch_size, temperature=args.temperature
         )
         elapsed = time.perf_counter() - t0
         res = summarize_subset(rows, probs, logits, classes, include_cm=(sp in ("test", "field_test", "unseen_lab")))
@@ -373,7 +377,10 @@ def main():
 
     # Single-image inference latency benchmark (10 warmup + 25 timed runs on device)
     sample_row = all_rows[0]
-    with Image.open(REPO_ROOT / sample_row["target_rel"]) as im:
+    sp0 = data_root / sample_row["target_rel"]
+    if not sp0.is_file() and sample_row.get("colab_rel"):
+        sp0 = data_root / sample_row["colab_rel"]
+    with Image.open(sp0) as im:
         x_one = tf(im.convert("RGB")).unsqueeze(0).to(device)
     with torch.no_grad():
         for _ in range(5):

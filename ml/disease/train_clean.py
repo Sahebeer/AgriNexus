@@ -97,6 +97,8 @@ class CleanManifestDataset(Dataset):
     def __getitem__(self, idx: int) -> Tuple[torch.Tensor, int]:
         r = self.rows[idx]
         p = self.data_root / r["target_rel"]
+        if not p.is_file() and r.get("colab_rel"):
+            p = self.data_root / r["colab_rel"]
         label = int(r["class_idx"])
         with Image.open(p) as im:
             arr = np.array(im.convert("RGB"), dtype=np.uint8)
