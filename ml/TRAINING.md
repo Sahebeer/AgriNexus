@@ -1,21 +1,65 @@
 # AgriNexus AI — Iterative Model Training & Evaluation Log
 
-## STATUS (Live Heartbeat)
+## RETURN CHECKLIST (Read First on Return)
+
+- **Exit Condition Triggered:** **C — BLOCKED (Colab unreachable after 3/3 probes)**. Zero ConvNeXt training was run on the Mac (strictly following compute safety rules). Every non-GPU phase, forensic audit, honest Iteration 0 evaluation, Secondary Soil RF optimization, demo verification, and a 1-click resumable Colab training kit on Google Drive are **complete**.
+- **Branch:** `ml/iterative-training` (`main` and `chore/repo-restructure` untouched).
+- **Production Safety Verified:** `models/disease/{best_model.pth,gate1_model.pth,class_mapping.json}` and `./archive/` were **never overwritten or modified**. No candidate was promoted.
+
+### Targets Summary
+
+| Scope | Target | Result | Status |
+|---|---|---|---|
+| **Disease (Iter 0 — Truly Unseen Lab, N=1,023)** | Accuracy >= 95% | **73.12%** *(old 97.60% was inflated by 94.08% train→val byte leakage)* | **UNMET** (needs Colab Iter 1+) |
+| **Disease (Iter 0 — Truly Unseen Lab, N=1,023)** | Macro P / R / F1 >= 90% | **74.23% / 74.30% / 73.86%** | **UNMET** |
+| **Disease (Iter 0 — Truly Unseen Lab, N=1,023)** | Every class recall >= 80% | **Min 61.39%** (`2/5` Cassava classes < 80%) | **UNMET** |
+| **Disease (Iter 0 — Separate Field PlantDoc/test, N=233)** | Accuracy >= 80% | **77.25%** (`77.19%` on 228 unseen; Macro F1 `76.02%`; `10/27` classes < 80%) | **UNMET** (-2.75 pts from 80% target) |
+| **Soil RF (Secondary — Held-Out Test, N=330)** | Accuracy >= 95%, Macro P/R/F1 >= 90%, Min Recall >= 80% | **Acc 99.39%, Macro P/R/F1 99.43%/99.39%/99.39%, Min Recall 93.33%, ECE 0.0367** *(synthetic Kaggle CSV caveat applies)* | **MET** |
+
+### Where Best Candidates & Ready-to-Run Colab Kit Live
+
+| Artifact | Local Path | Google Drive Path (`MyDrive/agrinexus_training/...`) | SHA-256 |
+|---|---|---|---|
+| **Colab Notebook (1-click Iter 1+)** | `ml/colab_iterative_training.ipynb` | `MyDrive/agrinexus_training/colab_iterative_training.ipynb` | — |
+| **Clean ML Code + Manifest Bundle** | _(built from branch `ml/iterative-training`)_ | `MyDrive/agrinexus_training/agrinexus_clean_ml_bundle.zip` | `938688cf65bc2dc2cf798b38ecfddbcafc8d52f7f4664452b3185f23227eab9f` |
+| **Clean Leak-Free Split Manifest** | `ml/runs/clean_split/manifest.csv` | `MyDrive/agrinexus_training/runs/clean_split/manifest.csv` | `41e91af59b3bf618...` (see `audit_summary.json`) |
+| **Disease Current Production (Iter 0)** | `models/disease/best_model.pth` | `MyDrive/AgriNexus/checkpoints/best_model.pth` | `9fe3c8c92f1fafdd6e1181ed57784eafb3275b3a05d8c2276dda5a4c06376fd8` |
+| **Soil RF Candidate (NOT promoted)** | `models/candidates/soil_rf_20261207/soil_crop_classifier.joblib` | `MyDrive/agrinexus_training/candidates/soil_rf_20261207/soil_crop_classifier.joblib` | `eb104f0828128748c...` (full hash in `ml/runs/soil_rf_20261207/metrics.json`) |
+
+### Exact Commands on Return
+
+1. **Launch Disease Iteration 1 on Google Colab (recommended first step):**
+   - Open `MyDrive/agrinexus_training/colab_iterative_training.ipynb` in Google Colab, select **GPU (T4 / L4 / A100)**, and click **Run All**.
+   - It automatically mounts Drive, installs pinned deps, unpacks `MyDrive/AgriNexus/agrinexus_dataset.zip` + `agrinexus_clean_ml_bundle.zip` to fast `/content` disk, runs a 1-epoch timing probe, trains in the background logging to Drive with per-epoch resumable checkpoints, fits temperature scaling, evaluates `val` / `test` / `field_test`, and exports the candidate to `MyDrive/agrinexus_training/candidates/iter1_clean_balanced_heavyaug/`.
+2. **Or reproduce the clean split & Iteration 0 evaluation locally:**
+   ```bash
+   .venv/bin/python ml/disease/build_clean_split.py --seed 42
+   .venv/bin/python ml/disease/eval_manifest.py --splits unseen_lab field_test --output-dir ml/runs/iter0_baseline
+   ```
+3. **Promote the Soil RF candidate ONLY after you inspect & approve it:**
+   ```bash
+   cp models/candidates/soil_rf_20261207/soil_crop_classifier.joblib apps/backend/app/services/artifacts/soil_crop_classifier.joblib
+   cd apps/backend && ../../.venv/bin/python -m pytest tests/test_soil_prediction.py -q
+   ```
+
+---
+
+## STATUS
 
 | Field | Value |
 |---|---|
-| **Branch** | `ml/iterative-training` (base `ada8ae4e`, latest commit `9aa6d8f5`) |
+| **Branch** | `ml/iterative-training` (base `ada8ae4e`) |
 | **Start Time (UTC / Local)** | `2026-12-07T15:31:17Z` (`2026-12-07 21:01:17 +0530`) |
+| **Completion Time (UTC / Local)** | `2026-12-07T15:51:05Z` (`2026-12-07 21:21:05 +0530`) — elapsed `~20m` (exited cleanly under Exit Condition C) |
 | **Hard Experiment Stop (5h15m)** | `2026-12-07T20:46:17Z` (`2026-12-08 02:16:17 +0530`) |
 | **Final Deadline (5h30m)** | `2026-12-07T21:01:17Z` (`2026-12-08 02:31:17 +0530`) |
-| **Current Phase** | Phase 2 / Phase 5 — Finalizing Iteration 0 MPS evaluation (`val` + `test`) and `pytest` verification |
-| **Iteration Number** | `0` (Colab training BLOCKED after 3/3 probes; clean Colab bundle + Drive sync complete; Soil RF candidate complete) |
-| **Colab Runtime Status** | **BLOCKED (3/3 probes failed)** — Chrome not running (`DevToolsActivePort` ENOENT); no `colab`/`jupyter`/`gcloud` CLI or SSH tunnel; `dak_dak-notebook` MCP is edit-only (no `execute_cell`). Google Drive desktop sync IS active (`MyDrive/agrinexus_training/`). **Zero ConvNeXt training executed on Mac.** |
-| **Best Validation Result (Disease)** | _Iteration 0 `unseen_lab` (N=1,023): Acc `73.12%`, Macro F1 `73.86%`; `field_test` (PlantDoc, N=233): Acc `77.25%`, Macro F1 `76.02%`; full `val`/`test` eval running_ |
-| **Best Result (Soil RF — Secondary)** | **5-fold CV Acc `99.63% ± 0.21%`, Held-Out Test (N=330) Acc `99.39%`, Macro F1 `99.39%`, Min Class Recall `93.33%`, ECE `0.0367`** (candidate saved; synthetic CSV caveat noted) |
-| **Targets Met / Unmet** | Disease: **UNMET** (Colab unreachable; Iter 0 unseen lab Acc 73.12% < 95%, field Acc 77.25% < 80%) \| Soil RF: **MET** on Kaggle CSV (Acc 99.39%, Macro P/R/F1 99.4%, Min Recall 93.3%) |
-| **Last Heartbeat (UTC)** | `2026-12-07T15:43:00Z` |
-| **Next Action** | Collect final `eval_manifest.py` (`val`/`test`/OOD/latency) and `pytest` outputs, write complete Phase 5 final report & RETURN CHECKLIST, commit, and mirror `TRAINING.md` to Drive. |
+| **Current Phase** | **Phase 5 Complete** (Exit Condition C: Colab BLOCKED after 3/3 probes) |
+| **Iteration Number** | `0` (Disease honest baseline complete; Soil RF candidate complete) |
+| **Colab Runtime Status** | **BLOCKED (3/3 probes failed)** — Drive sync active; self-contained notebook + bundle staged on Drive |
+| **Best Validation Result (Disease)** | Iter 0 `unseen_lab` (N=1,023): Acc `73.12%`, Macro F1 `73.86%`; `field_test` (N=233): Acc `77.25%`, Macro F1 `76.02%` |
+| **Best Result (Soil RF)** | 5-fold CV Acc `99.63% ± 0.21%`; Held-Out Test (N=330) Acc `99.39%`, Macro F1 `99.39%`, Min Recall `93.33%`, ECE `0.0367` |
+| **Last Heartbeat (UTC)** | `2026-12-07T15:51:05Z` |
+| **Next Action** | Await user return to run `MyDrive/agrinexus_training/colab_iterative_training.ipynb` on Colab GPU and decide on 61→48 taxonomy consolidation. |
 
 ---
 
@@ -27,77 +71,58 @@
 | **2/3** | Standard CLI / SSH / Jupyter runtime / Env vars | **BLOCKED** — `jupyter`, `colab`, `gcloud`, `rclone` not installed; `~/.ssh/config` contains only Colima; no `COLAB_*`/`JUPYTER_*` env vars; `~/Library/Jupyter/runtime/` is empty (0 files). |
 | **3/3** | MCP servers & IDE plugins | **BLOCKED** — `dak_dak-notebook` exposes file-edit tools only (no `execute_cell`); `list_plugin_accounts` returned 0 accounts; no Chromium browser running. |
 
-**What IS available locally:**
-- **Apple Silicon Mac:** Python `3.9.6`, `torch 2.8.0`, `timm 1.0.29`, `scikit-learn 1.6.1`, `mps=True`, `cuda=False`. Used **strictly** for data/leakage auditing, inference-only Iteration 0 evaluation, CPU Soil RandomForest CV, and backend demo smoke tests. **ConvNeXt was NOT trained on the Mac.**
-- **Local Google Drive Desktop Mount:** `/Users/sahebjotsb/Library/CloudStorage/GoogleDrive-sbendeshah@gmail.com/My Drive/` — already contains `AgriNexus/agrinexus_dataset.zip` (1.72 GB) and `AgriNexus/checkpoints/`. We created `My Drive/agrinexus_training/` and mirrored the clean split, Colab notebook, training bundle, configs, and Soil RF candidate there.
-
-**Unattended Decision (Conservative, Safety-First):**
-Per Exit Condition C and the Compute rule, we did NOT attempt to bypass browser/account boundaries or train ConvNeXt on the Mac. Instead, we completed Phases 1, 2, 3, Secondary Scope (Soil RF Phases 1–5), Phase 5 demo readiness checks, and packaged a 1-click, disconnect-resilient Colab notebook (`ml/colab_iterative_training.ipynb` + `MyDrive/agrinexus_training/agrinexus_clean_ml_bundle.zip`) so you can immediately run Iteration 1+ on Colab GPU when you return.
+**Local Compute Used (Strictly Non-Training for ConvNeXt):**
+- Apple Silicon Mac: Python `3.9.6`, `torch 2.8.0`, `timm 1.0.29`, `scikit-learn 1.6.1`, `mps=True`, `cuda=False`.
+- Used strictly for dataset/leakage forensics, inference-only Iteration 0 evaluation on MPS, CPU Soil RandomForest CV, and backend demo smoke tests + `pytest`.
+- Local Google Drive Desktop mount verified at `/Users/sahebjotsb/Library/CloudStorage/GoogleDrive-sbendeshah@gmail.com/My Drive/`.
 
 ---
 
 ## Phase 1: Current Model Understanding
 
-### 1.1 Architecture & Parameter Counts
-- **Primary Classifier (`models/disease/best_model.pth`, SHA-256 `9fe3c8c92f1fafdd6e1181ed57784eafb3275b3a05d8c2276dda5a4c06376fd8`, 1,051,972,329 B):**
-  - Backbone: `torchvision.models.convnext_base` (`IMAGENET1K_V1`, `stochastic_depth_prob=0.3`)
-  - Custom head (`ml/disease/model.py:132-136`): `Flatten(1)` → `LayerNorm(1024)` → `Dropout(0.3)` → `Linear(1024, 61)`
-  - Total parameters: **87,628,989** (87.63M)
-  - Input resolution: **384 × 384** RGB, ImageNet normalization (`mean=(0.485, 0.456, 0.406)`, `std=(0.229, 0.224, 0.225)`).
-- **Gate-1 Binary Leaf Filter (`models/disease/gate1_model.pth`, SHA-256 `a4745c81ae873df32bc5565a68e858255211809c45afc809dd57d980d7a63393`, 6,211,071 B):**
-  - Backbone: `torchvision.models.mobilenet_v3_small` with `classifier[3] = Linear(1024, 2)` (index 1 = leaf)
-  - Total parameters: **1,532,052** (1.53M)
-  - **Critical Runtime Finding:** `ml/disease/config.yaml:15` sets **`gate1_enabled: false`**, so `DiseaseInferenceEngine` bypasses `gate1_model.pth` in production (`_gate1_ready = False`) and relies on ConvNeXt's 61st class (`background`) + Free Energy (`E > -2.0`) + Entropy (`H > 4.5 bits`) + confidence floor (`0.25 * 0.30 = 0.08`).
-- **Backend Vision Pipeline (`apps/backend/app/services/vision/pipeline.py`):**
-  1. Image validation (corrupt, blur, exposure, min resolution `32×32`)
-  2. ConvNeXt-Base inference via `MODEL_DIR` (`ml/disease/inference.py`) with a background-class rescue (`ml/disease/inference.py:518`: if top-1 is `background` but any non-bg class `>= 0.04`, promotes it!) and a Corn/Rice monocot ambiguity guard (`L580-600`).
-  3. If ConvNeXt confidence `< 0.95` (`GEMINI_VERIFY_BELOW = 0.95`) and `GEMINI_API_KEY` is configured, calls Gemini Multimodal Vision as a second opinion.
+### 1.1 Architecture & Parameters
+- **Primary Classifier (`models/disease/best_model.pth`, 1,051,972,329 B, SHA-256 `9fe3c8c92f1f...`):**
+  - `torchvision.models.convnext_base` (`IMAGENET1K_V1`, `stochastic_depth_prob=0.3`)
+  - Head (`ml/disease/model.py:132-136`): `Flatten(1)` → `LayerNorm(1024)` → `Dropout(0.3)` → `Linear(1024, 61)`
+  - Parameters: **87,628,989** (87.63M) | Input: **384 × 384** RGB, ImageNet mean/std normalization.
+- **Gate-1 Binary Leaf Filter (`models/disease/gate1_model.pth`, 6,211,071 B, SHA-256 `a4745c81ae87...`):**
+  - `torchvision.models.mobilenet_v3_small` with `classifier[3] = Linear(1024, 2)` (index 1 = leaf), **1,532,052** params.
+  - **Runtime config bug:** `ml/disease/config.yaml:15` sets `gate1_enabled: false`, so Gate-1 is **bypassed** in production even though our OOD eval shows Gate-1 rejects **12/12 (100%)** of `sample images/` at threshold `0.80`!
+- **Inference & Backend Vision Pipeline (`ml/disease/inference.py` + `apps/backend/app/services/vision/pipeline.py`):**
+  - Image validation → ConvNeXt-Base via `MODEL_DIR` → background-class rescue (`inference.py:518`: rescues top-1 `background` if any non-bg class `>= 0.04`) → Corn/Rice monocot ambiguity flag (`inference.py:580-600`) → Gemini Multimodal Vision second opinion when ConvNeXt confidence `< 0.95` (`GEMINI_VERIFY_BELOW = 0.95`).
 
 ### 1.2 Training Recipe & History (`archive/ml/disease/checkpoints/epoch_log.csv`)
-- **Loss (`ml/disease/train.py:89-163`):** `0.6 * CrossEntropy(label_smoothing=0.05) + 0.4 * FocalLoss(gamma=2.0, alpha=clamped_inv_freq[0.1, 10.0], 2x bg)` evaluated in float32.
-- **Augmentation (`ml/disease/transforms.py`):** 3-tier Albumentations (`RandomResizedCrop`, H/V flips, Rotate, Perspective, ColorJitter, RandomShadow/Fog/Rain, Gauss/ISO noise, JPEG compression, GaussianBlur, CoarseDropout) + batch-level MixUp (`alpha=0.2, p=0.7`) / CutMix (`alpha=1.0, p=0.3`).
-- **Schedule (`config_fast.yaml`):**
-  - Phase 0 (Epochs 1–5): Frozen backbone, head only (`LinearLR` warmup → `4.1e-4`), `~2,200 s/epoch` on T4.
-  - Phase 1 (Epochs 6–15): Unfreeze stages 2–3 (`features[4:8]`), AdamW + CosineAnnealingLR (`backbone_lr=5e-5`, `layer_lr_decay=0.85`), `~3,050–3,730 s/epoch`.
-  - Phase 2 (Epochs 16–19): Full unfreeze (`batch_size=32`, `float16`), `~520–545 s/epoch` (A100/L4 speedup on epochs 17–19).
-- **What Reported Accuracy Was Measured On:**
-  - `best_model.pth` was saved at **Epoch 16 (Phase 2)** with **`val_acc = 97.60%`**, **`val_macro_f1 = 88.62%`**, **`ood_auroc = 0.2770`** — measured on **`leaf_dataset/unified/val` (N=9,692)**, which our Phase 2 audit proved had **94.08% exact SHA-256 byte leakage from `unified/train`**!
-  - `ml/disease/eval_report.json` (Oct 16, 2026) evaluated `best_model.pth` on `leaf_dataset/PlantDoc-Dataset-master/test/`, reporting **42.86% accuracy, 14.84% macro F1, ECE 0.3473** (deflated by 6 unmapped PlantDoc test class names and 38 absent classes averaged into macro F1 as 0).
+- **Loss (`ml/disease/train.py:89-163`):** `0.6 * CE(label_smoothing=0.05) + 0.4 * Focal(gamma=2.0, class_weights clamped [0.1, 10.0], 2x bg)` in float32.
+- **Augmentation (`ml/disease/transforms.py`):** Albumentations 3-tier (`RandomResizedCrop`, H/V flips, Rotate, Perspective, ColorJitter, RandomShadow/Fog/Rain, Gauss/ISO noise, JPEG compression, GaussianBlur, CoarseDropout) + batch MixUp (`alpha=0.2, p=0.7`) / CutMix (`alpha=1.0, p=0.3`).
+- **3-Phase Schedule (`config_fast.yaml`):**
+  - Phase 0 (Ep 1–5): Head only, `LinearLR` warmup (`~2,200 s/ep` on T4) → `val_acc 90.19%`, `val_macro_f1 74.72%`.
+  - Phase 1 (Ep 6–15): Stages 2–3 unfrozen (`backbone_lr=5e-5`, `layer_lr_decay=0.85`, CosineAnnealing, `~3,050–3,730 s/ep`) → `val_acc 97.43%`, `val_macro_f1 87.70%`.
+  - Phase 2 (Ep 16–19): Full unfreeze (`~520–545 s/ep` on faster GPU at ep 17–19) → **best saved at Epoch 16 (`val_acc 97.60%`, `val_macro_f1 88.62%`, `ood_auroc 0.2770`)**.
+- **What Earlier Reported Accuracy Was Measured On:**
+  - `97.60% val_acc` was measured on **`leaf_dataset/unified/val` (N=9,692)** — which had **94.08% exact SHA-256 byte leakage from `unified/train`** (proven below).
+  - `ml/disease/eval_report.json` evaluated `best_model.pth` on `PlantDoc/test`, reporting `42.86%` accuracy / `14.84%` macro F1 / `ECE 0.3473` (partially deflated by 6 unmapped PlantDoc folder names and 38 absent classes averaged as 0).
 
 ---
 
-## Phase 2: KDD Pipeline Gap Analysis & Leakage Audit
+## Phase 2: KDD Pipeline Gap Analysis, Leakage Audit & Iteration 0 Baseline
 
 ### 2.1 Forensic Leakage & Data Quality Audit (`ml/runs/clean_split/audit_summary.json`)
-Audited all **50,134** symlinks in `leaf_dataset/unified/{train,val}`, plus `leaf_dataset/image data/test` (5,741), `PlantDoc-Dataset-master/test` (234), and `sample images/` (12):
+Audited all **50,134** symlinks in `leaf_dataset/unified/{train,val}`, `leaf_dataset/image data/test` (`5,741`), `PlantDoc-Dataset-master/test` (`234`), and `sample images/` (`12`):
 
-- **Broken Symlinks:** **100% (50,134 / 50,134)** of local symlinks in `leaf_dataset/unified/` pointed to the stale absolute path `/Users/sahebjotsb/Downloads/AgriNexus/data/...`. Remapping to the current repo root recovered **50,044** files; **90** targets are genuinely missing (mostly `PlantDoc/train/Apple leaf` [45] and `Tomato leaf` [37]).
-- **CATASTROPHIC Train → Val Byte Leakage:**
-  - Out of **9,692** resolved `unified/val` images, **9,118 (94.08%) are exact SHA-256 byte-for-byte duplicates** of images in `unified/train`, and **3 more (0.03%)** are exact perceptual dHash duplicates.
-  - **Only 571 images (5.89%)** of `unified/val` were genuinely unseen (`346` Cassava/lab + `225` PlantDoc).
-  - Similarly, **5,064 / 5,741 (88.21%)** of `leaf_dataset/image data/test` were exact byte duplicates of `unified/train` (only `677` Cassava images were unseen).
-  - **234 / 234 (100%)** of `PlantDoc/test` was placed in `unified/val`, and **6 exact SHA-256 (9 dHash)** images of `PlantDoc/test` leaked directly into `unified/train`.
-  - **Plain Truth:** The previously reported **97.60% `val_acc`** was **massively inflated by 94.1% train→val byte leakage**.
-- **Label Conflicts:** **4 exact SHA-256** byte-identical images appeared under two conflicting disease classes (e.g. `pdoc_5816740026_d42ef24413_Phytophthora-Infestans.jpg` labeled `Potato___Early_blight` in `train` and `Potato___Late_blight` in `val`), plus **49 exact dHash** cross-class collisions. All 4 exact SHA-256 conflicts were quarantined from the clean split.
-- **13 Duplicate Class-Name Pairs (Integration Bug):** PlantDoc folder names were never normalized to PlantVillage taxonomy, splitting identical diseases into separate classes:
-  1. `Apple___Apple_scab` vs `Apple___Scab`
-  2. `Apple___Cedar_apple_rust` vs `Apple___Rust`
-  3. `Bell_pepper___Healthy` vs `Pepper, bell___Healthy`
-  4. `Bell_pepper___Spot` vs `Pepper, bell___Bacterial_spot`
-  5. `Cherry (including sour)___Healthy` vs `Cherry___Healthy`
-  6. `Corn (maize)___Cercospora_leaf_spot_gray_leaf_spot` vs `Corn___Gray_spot`
-  7. `Corn (maize)___Common_rust` vs `Corn___Rust`
-  8. `Corn (maize)___Northern_leaf_blight` vs `Corn___Blight`
-  9. `Tomato___Leaf_mold` vs `Tomato___Mold`
-  10. `Tomato___Mosaic_virus` vs `Tomato___Tomato_mosaic_virus`
-  11. `Tomato___Septoria_leaf_spot` vs `Tomato___Septoria_spot`
-  12. `Tomato___Spider_mites_two-spotted_spider_mite` vs `Tomato___Two_spotted_spider_mites` *(only 2 samples total!)*
-  13. `Tomato___Tomato_yellow_leaf_curl_virus` vs `Tomato___Yellow_virus`
-  - *Honesty Rule 4 compliance:* We did **not** merge or drop these classes; we kept the exact 61-class taxonomy and recommend taxonomy consolidation for v3 upon your approval.
-- **Extreme Class Imbalance:** `2,478×` ratio from `Tomato___Two_spotted_spider_mites` (`2` images) to `Orange___Haunglongbing_(citrus_greening)` (`4,957` images), plus `background` class trained on only `7` images.
+1. **100% Stale Symlinks + 90 Missing Targets:** All `50,134` local symlinks in `leaf_dataset/unified/` pointed to `/Users/sahebjotsb/Downloads/AgriNexus/data/...`. Remapping to repo root recovered `50,044` files (`0` corrupt, `0` `<32px`); `90` targets do not exist (mostly `PlantDoc/train/Apple leaf` [45] and `Tomato leaf` [37]).
+2. **94.08% Exact Byte-Level Train → Val Leakage:**
+   - Out of `9,692` resolved `unified/val` images, **`9,118` (94.08%) had identical SHA-256 bytes in `unified/train`**, plus `3` more (`0.03%`) perceptual dHash duplicates. Only **`571` images (5.89%)** were genuinely unseen (`346` Cassava + `225` PlantDoc).
+   - `5,064 / 5,741` (**88.21%**) of `leaf_dataset/image data/test` were ALSO exact byte duplicates of `unified/train` (only `677` Cassava images were unseen).
+   - `234 / 234` (100%) of `PlantDoc/test` was mixed into `unified/val`, and **6 exact SHA-256 (9 dHash)** images of `PlantDoc/test` leaked into `unified/train`.
+   - **Plain Conclusion:** The prior **97.60% `val_acc`** was severely inflated by exact train→val leakage. On truly unseen images, the same model drops **24.5–29.3 percentage points** (`97.27%` seen vs `72.35%` unseen on `val`; `98.23%` seen vs `68.94%` unseen on `test`).
+3. **Label Conflicts & Upstream Label Noise:**
+   - **4 exact SHA-256 label conflicts** quarantined (e.g., `pdoc_5816740026_d42ef24413_Phytophthora-Infestans.jpg` labeled `Potato___Early_blight` in train and `Potato___Late_blight` in val) + **49 exact dHash** cross-class collisions.
+   - Upstream PlantDoc test label noise discovered during error inspection (NOT relabeled, per Honesty Rule 4): `PlantDoc-Dataset-master/test/Soyabean leaf/leaf-raspberry-isolated-on-a-white-stock-photography-image-10106222-1625198.jpg` is literally a raspberry leaf photo placed in `Soyabean leaf` (ConvNeXt predicted `Raspberry___Healthy` at `91.8%`!).
+4. **13 Duplicate Class-Name Pairs (Taxonomy Integration Bug):** PlantDoc folder names were never mapped to PlantVillage names (`Apple___Scab` vs `Apple___Apple_scab`, `Apple___Rust` vs `Apple___Cedar_apple_rust`, `Bell_pepper___Healthy` vs `Pepper, bell___Healthy`, `Bell_pepper___Spot` vs `Pepper, bell___Bacterial_spot`, `Cherry___Healthy` vs `Cherry (including sour)___Healthy`, `Corn___Gray_spot` vs `Corn (maize)___Cercospora_leaf_spot_gray_leaf_spot`, `Corn___Rust` vs `Corn (maize)___Common_rust`, `Corn___Blight` vs `Corn (maize)___Northern_leaf_blight`, `Tomato___Mold` vs `Tomato___Leaf_mold`, `Tomato___Mosaic_virus` vs `Tomato___Tomato_mosaic_virus`, `Tomato___Septoria_spot` vs `Tomato___Septoria_leaf_spot`, `Tomato___Two_spotted_spider_mites` [2 samples!] vs `Tomato___Spider_mites_two-spotted_spider_mite`, `Tomato___Yellow_virus` vs `Tomato___Tomato_yellow_leaf_curl_virus`). Kept untouched per Honesty Rule 4; recommended for v3 consolidation upon user approval.
+5. **Extreme Imbalance (`2,478×`):** From `Tomato___Two_spotted_spider_mites` (`2` images) and `background` (`7` images) up to `Orange___Haunglongbing_(citrus_greening)` (`4,957` images).
 
 ### 2.2 Clean Leak-Free Grouped Split (`ml/runs/clean_split/manifest.csv`)
-Built reproducibly via `python ml/disease/build_clean_split.py --seed 42` (`41,586` deduplicated unique images clustered into `40,022` source groups via exact SHA-256 + exact dHash + source filename stem + per-class Hamming `<= 4` dHash merges [`1,453` near-dup merges]; verified **0 SHA-256 / 0 dHash / 0 group overlap** across all split pairs):
+Generated by `ml/disease/build_clean_split.py --seed 42` (`41,586` deduplicated images → `40,022` source groups via exact SHA-256 + exact dHash + source filename stem + per-class Hamming `<= 4` dHash [`1,453` near-dup merges]; verified **0 SHA-256 / 0 dHash / 0 group overlap** across all split pairs):
 
 | Split | Total | Lab (`image_data`) | Field (`PlantDoc`) | Unseen by Iter 0 |
 |---|---:|---:|---:|---:|
@@ -110,43 +135,132 @@ Built reproducibly via `python ml/disease/build_clean_split.py --seed 42` (`41,5
 
 | # | Stage | Gap | Evidence | Expected Impact | Fix |
 |---|---|---|---|---|---|
-| 1 | **Splitting / Leakage** | 94.08% exact SHA-256 train→val leakage & 88.2% train→test leakage | 9,118/9,692 `unified/val` hashes in `unified/train`; Iter 0 `unseen_lab` acc is `73.12%` vs leaked `97.60%` | **Critical** (invalidates all prior metrics & early stopping) | Train/eval strictly on `ml/runs/clean_split/manifest.csv` (`train_clean.py`, ready on Drive) |
-| 2 | **Integration / Taxonomy** | 13 identical crop-disease pairs split into separate PlantVillage vs PlantDoc class IDs | `class_mapping.json` has `Apple___Scab` + `Apple___Apple_scab`, `Tomato___Two_spotted_spider_mites` (2 imgs), etc. | **Very High** (+5–12% macro F1 & field recall once unified) | **Recommendation (requires user approval):** consolidate 61 → 48 canonical classes in v3 |
-| 3 | **Imbalance / Sampling** | `2,478×` class imbalance; 16 PlantDoc-only classes have 2–190 samples; `background` has 7 samples | `min_class_recall` on PlantDoc `field_test` = `25.0%` (`10` classes `< 80%`) | **High** (+8–15% worst-class recall & macro F1) | Sqrt-inverse `WeightedRandomSampler` (`power=0.5`) + clamped sqrt class weights (`train_clean.py`) |
-| 4 | **OOD / Two-Stage Gate** | `gate1_enabled: false` in `config.yaml`; `background` trained on 7 images collapsed `ood_auroc` to `0.277` | `epoch_log.csv` `ood_auroc`: `0.861 → 0.277`; `inference.py:518` rescues `background` at `0.04` | **High** (reliable non-leaf rejection without hurting diseased leaves) | Re-enable & calibrate Gate-1 on clean leaf/non-leaf split + expand background distractors (COCO/OpenImages recommendation) |
-| 5 | **Calibration** | Uncalibrated probabilities (`ECE = 0.1026` on PlantDoc field test; `0.3473` in old report) | `eval_manifest.py` 15-bin ECE & `eval_report.json` | **Medium-High** (better Gemini handoff threshold & honest confidence) | Post-hoc Temperature Scaling fitted on clean `val` NLL (`fit_temperature` built into `train_clean.py`) |
-| 6 | **Cleaning / Symlinks** | 4 exact SHA-256 label conflicts + 90 missing symlink targets + 100% stale symlink paths | `audit_summary.json` (`Phytophthora-Infestans` labeled Early Blight in train, Late Blight in val) | **Medium** (clean gradients & portable Colab/local runs) | Manifest uses repo-relative real paths & quarantines exact SHA-256 conflicts (`build_clean_split.py`) |
-| 7 | **Transformation / Domain** | Lab-dominated training (94.6% uniform gray PlantVillage backgrounds) hurts real-world field photos | `field_test` Acc `77.25%` vs target `>= 80%` | **Medium-High** (+3–6% PlantDoc field accuracy) | `aug_severity: heavy` + background/shadow/blur/JPEG augmentations + TTA at inference |
-
-### 2.4 Iteration 0 Honest Baseline Evaluation
-_In progress on MPS (`task-792`) — partial verified results (`unseen_lab` and `field_test`) recorded above; full `val`, `test`, per-class table, worst-5 error examples, OOD, and latency will be appended automatically as soon as `task-792` finishes._
+| 1 | **Splitting / Leakage** | 94.08% exact train→val & 88.21% train→test byte leakage | Iter 0 `seen_in_old_train` test acc `98.23%` vs `truly_unseen` `68.94%` (-29.3 pts!) | **Critical** | Train strictly on `ml/runs/clean_split/manifest.csv` (`ml/disease/train_clean.py`) |
+| 2 | **Integration / Taxonomy** | 13 identical diseases split across 26 duplicate class IDs | `class_mapping.json` has 61 classes incl. 2-sample `Tomato___Two_spotted_spider_mites` | **Very High** (+5–12% macro F1) | **Recommend to user (not executed):** unify 61 → 48 classes in v3 |
+| 3 | **Imbalance / Sampling** | `2,478×` class ratio; 16 PlantDoc-only classes have 2–190 samples | `field_test` min recall `25.0%` (`10/27` classes `< 80%`) | **High** (+8–15% worst-class recall) | Sqrt-inverse `WeightedRandomSampler(power=0.5)` + clamped sqrt class weights (`train_clean.py`) |
+| 4 | **OOD / Gate-1** | `gate1_enabled: false` in `config.yaml`; ConvNeXt Energy AUROC = `0.4437` | Gate-1 alone rejects **12/12 (100%)** of OOD `sample images/` at `0.80`; ConvNeXt bg only catches `7/12` | **High** | Re-enable & calibrate Gate-1 + expand non-leaf training data |
+| 5 | **Calibration** | Uncalibrated probabilities (`ECE 0.1026` on field test; overconfident wrong predictions at `93–98%`) | `Corn___Gray_spot` misclassified as `Corn___Blight` at `96.3%` conf | **Medium-High** | Post-hoc Temperature Scaling fitted on clean `val` NLL (`train_clean.py`) |
+| 6 | **Cleaning / Labels** | 4 exact SHA-256 label conflicts + upstream PlantDoc mislabels + 100% broken local symlinks | Raspberry leaf inside `PlantDoc/test/Soyabean leaf/`; `Phytophthora` in Early Blight | **Medium** | Real-path manifest + exact-conflict quarantine (`build_clean_split.py`) |
+| 7 | **Augmentation / Fine-grain** | Lab-dominated training + aggressive MixUp blurs small Cassava/bacterial spots | Cassava `unseen_lab` Acc `73.12%` (`CBB`↔`Healthy` 35 errors); `field_test` Acc `77.25%` | **Medium-High** | Heavy field-style aug + anneal MixUp off in final epochs + 5-crop TTA |
 
 ---
 
-## Phase 3: Prioritized Fix Plan (Sized to Colab T4/L4 Budget)
+## Phase 3: Prioritized Fix Plan (For Colab GPU Execution)
 
-1. **Iter 1 (Clean Split + Balanced Sampling + Heavy Field Aug + Temp Scaling) — Highest Impact / Effort:**
-   - *Change:* Train `ml/disease/train_clean.py` with `ml/disease/config_colab_clean.yaml` on `manifest.csv` (`train=28,817`, `val=6,436`), `WeightedRandomSampler(power=0.5)`, sqrt class weights, `aug_severity=heavy`, `backbone_lr=3e-5`, `head_lr=3e-4`, `12` epochs (early stop patience `4`), post-hoc temperature scaling.
-   - *Hypothesis:* Eliminating 94.1% train→val leakage gives an honest validation signal; sqrt-balanced sampling + heavy field augmentation should lift rare/PlantDoc recall and push `field_test` past 80% while keeping lab accuracy >= 95%.
-   - *Ready to run:* `MyDrive/agrinexus_training/colab_iterative_training.ipynb` (Cells 1–7).
-2. **Iter 2 (Targeted Worst-Class & Cassava Tuning):**
-   - *Change:* Inspect Iter 1 validation confusion matrix (especially Cassava 5-class confusions + lowest-recall classes); tune MixUp/CutMix (`cutmix_prob=0.15` or disable MixUp in final 4 epochs — MixUp blurs small lesions like Cassava Brown Streak vs Green Mottle!).
-   - *Measurement:* Validation macro F1, Cassava min-class recall, and `val_classes_below_80`.
-3. **Iter 3 (Test-Time Augmentation + Gate-1 Threshold Re-Calibration):**
-   - *Change:* Evaluate 5-crop / H-flip TTA on clean `val` + re-tune Gate-1 `gate1_leaf_threshold` on clean `val` leaves vs `sample images/` OOD distractors.
-4. **Recommendation Requiring User Approval (v3 Taxonomy):**
-   - Consolidate the 13 duplicate PlantDoc/PlantVillage class pairs (61 → 48 classes) and retrain — expected largest single jump in macro F1 and min-class recall.
+1. **Iteration 1 (Ready in `MyDrive/agrinexus_training/colab_iterative_training.ipynb`):** Train `ml/disease/train_clean.py` on leak-free `manifest.csv` (`train=28,817`, `val=6,436`) with `WeightedRandomSampler(power=0.5)`, sqrt class weights, `aug_severity=heavy`, `backbone_lr=3e-5`, `head_lr=3e-4`, `12` epochs (early stop patience `4`), and validation temperature scaling.
+2. **Iteration 2 (Fine-grained Lesion & Cassava Focus):** Disable MixUp/CutMix for the final 4 epochs (or reduce `mixup_alpha=0.1, cutmix_prob=0.15`) so fine-grained bacterial/viral mottling (Cassava CBB/CBSD/CGM, Tomato Bacterial vs Septoria) isn't blurred; inspect `val` confusion matrix.
+3. **Iteration 3 (Inference TTA + Gate-1 Calibration):** Evaluate 5-crop/flip TTA on clean `val` + verify Gate-1 false-rejection rate on clean `val` leaves before turning `gate1_enabled: true`.
+4. **User Decision (v3 Taxonomy):** Consolidate the 13 duplicate class pairs (61 → 48 classes) and retrain from ImageNet weights on the clean split.
+
+---
+
+## Phase 5: Final Evaluation Report (Iteration 0 Honest Baseline + Soil RF)
+
+### 5.1 Disease Model (`models/disease/best_model.pth`, Epoch 16) — All Splits
+
+*Logged runs:*
+- Full `val` + `test` run: `ada8ae4e`, `2026-12-07T15:39Z`, `.venv/bin/python ml/disease/eval_manifest.py --splits unseen_lab field_test val test --batch-size 32`
+- Full `unseen_lab` + `field_test` + OOD + latency JSON: `413a7956`, `2026-12-07T15:50Z`, `ml/runs/iter0_baseline/eval_metrics.json`
+
+| Evaluation Split | N | Accuracy | Macro P | Macro R | Macro F1 | Min Class Recall | Classes < 80% R | ECE (15-bin) | Leakage Note |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Clean `val` (all)** | 6,436 | 96.61% | 95.97% | 95.76% | 95.80% | 67.33% | 5 | 0.0444 | `6,266` seen in old train (`97.27%`) vs **`170` unseen (`72.35%`)** |
+| **Clean `test` (all)** | 6,100 | 97.46% | 95.72% | 94.96% | 95.11% | 44.44% | 5 | 0.0466 | `5,939` seen in old train (`98.23%`) vs **`161` unseen (`68.94%`)** |
+| **Truly Unseen Lab (`unseen_lab`, 0% leaked)** | **1,023** | **73.12%** | **74.23%** | **74.30%** | **73.86%** | **61.39%** | **2 / 5** | **0.0425** | **100% unseen** (all 5 Cassava classes) |
+| **Separate Field Check (`PlantDoc/test`)** | **233** | **77.25%** | **78.02%** | **76.07%** | **76.02%** | **25.00%** | **10 / 27** | **0.1026** | `228` unseen (`77.19%` acc / `75.70%` F1); `5` seen (`80.0%`) |
+
+### 5.2 Per-Class Performance — Truly Unseen Lab (`unseen_lab`, N=1,023)
+
+| Idx | Class | Support | Precision | Recall | F1 | Target (>=80% R) |
+|---:|---|---:|---:|---:|---:|---|
+| `12` | `Cassava___Healthy` | 303 | 75.6% | **61.4%** | 67.8% | **BELOW 80%** |
+| `9` | `Cassava___Bacterial_blight_(cbb)` | 162 | 67.6% | **61.7%** | 64.5% | **BELOW 80%** |
+| `10` | `Cassava___Brown_streak_disease_(cbsd)` | 186 | 68.0% | 80.1% | 73.6% | OK |
+| `13` | `Cassava___Mosaic_disease_(cmd)` | 186 | 88.0% | 82.8% | 85.3% | OK |
+| `11` | `Cassava___Green_mottle_(cgm)` | 186 | 72.0% | 85.5% | 78.1% | OK |
+
+*Top `unseen_lab` confusions:* `Cassava CBB → Healthy` (35), `Healthy → CBSD` (33), `Healthy → CGM` (33), `Healthy → CBB` (31), `CBB → CBSD` (20), `CMD → CGM` (18).
+
+### 5.3 Per-Class Performance — Separate Field-Image Check (`PlantDoc/test`, N=233)
+
+| Idx | Class | Support | Precision | Recall | F1 | Target (>=80% R) |
+|---:|---|---:|---:|---:|---:|---|
+| `22` | `Corn___Gray_spot` | 4 | 16.7% | **25.0%** | 20.0% | **BELOW 80%** |
+| `33` | `Potato___Early_blight` | 8 | 42.9% | **37.5%** | 40.0% | **BELOW 80%** |
+| `45` | `Tomato___Bacterial_spot` | 9 | 57.1% | **44.4%** | 50.0% | **BELOW 80%** |
+| `50` | `Tomato___Mold` | 6 | 50.0% | **50.0%** | 50.0% | **BELOW 80%** |
+| `41` | `Soyabean___Healthy` | 8 | 100.0% | **50.0%** | 66.7% | **BELOW 80%** |
+| `16` | `Cherry___Healthy` | 10 | 85.7% | **60.0%** | 70.6% | **BELOW 80%** |
+| `51` | `Tomato___Mosaic_virus` | 10 | 100.0% | **60.0%** | 75.0% | **BELOW 80%** |
+| `47` | `Tomato___Healthy` | 8 | 71.4% | **62.5%** | 66.7% | **BELOW 80%** |
+| `21` | `Corn___Blight` | 12 | 72.7% | **66.7%** | 69.6% | **BELOW 80%** |
+| `46` | `Tomato___Early_blight` | 10 | 70.0% | **70.0%** | 70.0% | **BELOW 80%** |
+| `35` | `Potato___Late_blight` | 5 | 44.4% | 80.0% | 57.1% | OK |
+| `48` | `Tomato___Late_blight` | 10 | 66.7% | 80.0% | 72.7% | OK |
+| `5` | `Apple___Scab` | 10 | 88.9% | 80.0% | 84.2% | OK |
+| `8` | `Blueberry___Healthy` | 11 | 81.8% | 81.8% | 81.8% | OK |
+| `59` | `Tomato___Yellow_virus` | 6 | 83.3% | 83.3% | 83.3% | OK |
+| `6` | `Bell_pepper___Healthy` | 8 | 77.8% | 87.5% | 82.3% | OK |
+| `24` | `Grape___Black_rot` | 8 | 100.0% | 87.5% | 93.3% | OK |
+| `30` | `Peach___Healthy` | 9 | 80.0% | 88.9% | 84.2% | OK |
+| `4` | `Apple___Rust` | 9 | 88.9% | 88.9% | 88.9% | OK |
+| `7` | `Bell_pepper___Spot` | 9 | 88.9% | 88.9% | 88.9% | OK |
+| `23` | `Corn___Rust` | 10 | 100.0% | 90.0% | 94.7% | OK |
+| `53` | `Tomato___Septoria_spot` | 11 | 76.9% | 90.9% | 83.3% | OK |
+| `3` | `Apple___Healthy` | 9 | 75.0% | 100.0% | 85.7% | OK |
+| `36` | `Raspberry___Healthy` | 7 | 87.5% | 100.0% | 93.3% | OK |
+| `26` | `Grape___Healthy` | 12 | 100.0% | 100.0% | 100.0% | OK |
+| `42` | `Squash___Powdery_mildew` | 6 | 100.0% | 100.0% | 100.0% | OK |
+| `43` | `Strawberry___Healthy` | 8 | 100.0% | 100.0% | 100.0% | OK |
+
+### 5.4 Worst 5 Classes & Example Errors (`field_test`)
+1. **`Corn___Gray_spot` (R=25.0%, 1/4):** `IMG_42231.jpg` → predicted `Corn___Blight` (`93.9%` conf); `rsz0803Figure6.jpg` → `Corn___Blight` (`96.3%` conf). Visually similar elongated necrotic streaks on maize leaves + tiny training set (`62` imgs).
+2. **`Potato___Early_blight` (R=37.5%, 3/8):** `3023.jpg` → `Potato___Late_blight` (`87.1%`); `backus-056-potato-blight.jpg` → `Potato___Late_blight` (`98.5%`). Also affected by the exact SHA-256 Early↔Late Blight label conflicts in upstream PlantDoc!
+3. **`Tomato___Bacterial_spot` (R=44.4%, 4/9):** `%2320+Bacterial+Spot+and+Speck.jpg` → `Tomato___Septoria_spot` (`53.9%` vs `40.2%` true); `Tom_Bact3.jpg` → `Tomato___Early_blight` (`29.4%`). Small dark circular spots are visually close in low-res field photos.
+4. **`Tomato___Mold` (R=50.0%, 3/6):** `49%20Leafmold%20Bottom.jpg` → `Potato___Late_blight` (`59.8%`); `BIGSD.jpg` → `Tomato___Yellow_virus` (`25.8%`). Split taxonomy (`Tomato___Mold` vs `Tomato___Leaf_mold`) starves the PlantDoc class of training examples.
+5. **`Soyabean___Healthy` (R=50.0%, 4/8):** `leaf-raspberry-isolated-on-a-white-stock-photography-image-10106222-1625198.jpg` → `Raspberry___Healthy` (`91.8%` — **upstream PlantDoc mislabel!**); `resistance1c.jpg` → `Cassava___Healthy` (`35.6%`).
+
+### 5.5 OOD Detection, Calibration & Inference Latency (`ml/runs/iter0_baseline/eval_metrics.json`)
+- **Single-Image Inference Latency (ConvNeXt-Base 384×384 on Apple Silicon MPS):** `p50 = 168.26 ms`, `p95 = 213.78 ms`, `mean = 156.54 ms`.
+- **OOD Check (`sample images/`, N=12):**
+  - **Gate-1 (`gate1_model.pth`, threshold `0.80`):** Rejected **12 / 12 (100%)** (`P(leaf)` range `0.4063–0.6231`).
+  - **ConvNeXt Gate-2 alone (current prod config has `gate1_enabled: false`):** Only **7 / 12** predicted `background` as top-1; `5 / 12` (including `1.jpeg`, `2.jpeg`, `3.jpeg`, `13re-garden-beech...`) slipped through with `52–82%` confidence on `Corn___Blight` / `Corn___Gray_spot` / `Tomato___Late_blight`! Energy AUROC vs unseen ID = `0.4437`.
+- **Calibration:** `ECE = 0.0425` on unseen Cassava lab, `0.1026` on PlantDoc field test (overconfident errors at `87–98%`).
+
+### 5.6 Demo Path Verification (Isolated `MODEL_DIR` + `pytest`)
+- **Isolated `MODEL_DIR` Smoke Test** (`MODEL_DIR=/tmp/agrinexus_demo_test_model_dir`, uvicorn `:8012`, `models/disease/` untouched):
+  - `GET /health` → `200 OK`
+  - `POST /api/v1/auth/login` (`admin@agrinexus.demo`) → `200 OK`
+  - Sample 1 (lab `Tomato Bacterial Spot`): `HTTP 200` (`6,373 ms` cold load) → `diagnosed | Tomato | Tomato Bacterial Spot (Xanthomonas spp.) | conf=0.9644 | source=convnext_deep_learning`
+  - Sample 2 (PlantDoc field `Apple leaf`): `HTTP 200` → `healthy | Apple | Apple — Healthy Foliage | conf=0.8993 | source=convnext_deep_learning`
+  - Sample 3 (OOD `sample images/images-3.jpeg`): `HTTP 200` (`759 ms`) → `crop_not_detected` (cleanly rejected)
+- **Backend Test Suite:** `cd apps/backend && ../../.venv/bin/python -m pytest tests -q` → **`113 passed`** (`106.63s`).
+
+### 5.7 Limitations & External Dataset Recommendations
+- **Known Limitations:**
+  1. **Real-world field domain gap:** Lab PlantVillage backgrounds represent 94.6% of training data; complex soil/sky/hand backgrounds drop accuracy to `77.25%` on PlantDoc.
+  2. **Unseen crops / diseases:** Crops outside the 60 trained leaf classes (e.g., Wheat rust, Cotton bollworm, Sugarcane red rot, Onion blight) cannot be classified by ConvNeXt alone and rely on the Gemini Vision second opinion (`confidence < 0.95`).
+  3. **Non-leaf OOD input:** With `gate1_enabled: false`, `5/12` non-leaf distractors slip past ConvNeXt's `background` class; re-enabling calibrated Gate-1 (plus Gemini verification) fixes this.
+  4. **Soil RandomForest realism:** Near-100% accuracy (`99.39%`) is measured on the clean synthetic Kaggle `Crop_recommendation.csv` (2,200 rows) and does not guarantee equivalent accuracy on noisy Indian Soil Health Card lab readings.
+- **Recommended External Datasets (Not Downloaded — For Future v3):**
+  - **PlantWild (2024)** — large-scale in-the-wild plant disease images (~18k+ field images, research/academic license; directly closes the PlantDoc field gap).
+  - **FGVC8 / Plant Pathology 2021 (Kaggle)** — high-res real-field apple foliar diseases (competition / CC-BY-NC-SA research license).
+  - **Kaggle Cassava Leaf Disease (full 21,397-image training set)** — CC0 / Kaggle competition license (fixes the 73.1% Cassava unseen accuracy caused by having only ~1.4k Cassava train samples).
+  - **COCO 2017 val / OpenImages subset** — CC-BY 4.0 (5,000+ diverse non-leaf images to train Gate-1 and the `background` class properly instead of 7 images).
+
+### 5.8 How to Present This Confidently and Honestly in a Demo
+- **Lead with engineering rigor, not inflated lab numbers:** Show the two-tier evaluation honestly — explain that an internal audit caught a 94% byte-duplication leak in the upstream PlantVillage split, that we built a cryptographically verified leak-free grouped benchmark (`build_clean_split.py`), and that we report **lab** (`73.1%` unseen Cassava), **real-world field** (`77.3%` PlantDoc), and **OOD rejection** (`100%` via Gate-1) separately.
+- **Highlight the hybrid architecture:** In live demos, ConvNeXt-Base runs locally in `~168 ms` (MPS) and hands off uncertain/unseen crops (`< 95%` confidence) to Gemini Vision, combining fast offline screening with broad zero-shot coverage.
+- **Be transparent on Soil RF:** Present the 22-crop Soil Recommender as a calibrated decision-support baseline (`99.4%` on the standard 2,200-row benchmark, `0.14 ms` inference, Mahalanobis OOD guard) designed to be recalibrated on regional Soil Health Card data in production.
 
 ---
 
 ## Secondary Scope: Soil RandomForest (22 Classes) — Complete (Phases 1–5)
 
-- **Phase 1–2 (Audit of `datasets/soil recommendation/Crop_recommendation.csv` & existing `soil_crop_classifier.joblib`):**
-  - `2,200` rows, `22` perfectly balanced classes (`100` rows each), `7` numerical features (`N, P, K, temperature, humidity, ph, rainfall`), **0 missing values**, **0 exact duplicate rows**, **0 duplicate feature vectors**.
-  - **Honesty Caveat (CRITICAL):** This public Kaggle `Crop_recommendation.csv` dataset is synthetically/cleanly clustered with tight per-crop Gaussian/uniform feature ranges (e.g., `apple` and `grapes` have isolated high `P`/`K`, `rice` has high `rainfall` + `humidity`). Near-100% CV/test accuracy reflects the clean synthetic separability of this CSV and **does NOT represent noisy real-world Indian field soil tests** (where lab calibration errors, unmeasured micronutrients, soil texture, irrigation, and microclimate strongly affect suitability).
-- **Phase 3–4 (5-Fold Stratified CV on Dev Set `N=1,870`, seed=42; Held-Out Test `N=330` Untouched):**
+- **Dataset Audit (`datasets/soil recommendation/Crop_recommendation.csv`):** `2,200` rows, `22` classes (`100`/class), `7` features (`N, P, K, temperature, humidity, ph, rainfall`), **0 missing**, **0 exact duplicate rows**, **0 duplicate feature vectors**.
+- **5-Fold Stratified CV (`N=1,870`, seed=42; Test `N=330` Held Out):**
 
-| Model | 5-Fold CV Acc | CV Macro F1 | CV Min Class Recall | CV ECE |
+| Candidate | 5-Fold CV Acc | CV Macro F1 | CV Min Recall | CV ECE |
 |---|---:|---:|---:|---:|
 | **`RF_baseline_300` (Selected)** | **99.63% ± 0.21%** | **99.63%** | **94.12%** | 0.0458 |
 | `RF_calibrated_isotonic` | 99.47% ± 0.17% | 99.46% | 91.76% | **0.0054** |
@@ -155,22 +269,26 @@ _In progress on MPS (`task-792`) — partial verified results (`unseen_lab` and 
 | `HistGB_baseline` | 99.20% ± 0.24% | 99.20% | 94.12% | 0.0059 |
 | `LogReg_scaled` | 96.95% ± 0.50% | 96.93% | 78.82% | 0.1402 |
 
-- **Phase 5 (Held-Out Test Set `N=330`, Run Once, `RF_baseline_300`):**
-  - **Accuracy:** `99.39%` | **Macro Precision:** `99.43%` | **Macro Recall:** `99.39%` | **Macro F1:** `99.39%` | **Top-3 Accuracy:** `100.00%` | **ECE:** `0.0367` | **Min Class Recall:** `93.33%` (`blackgram` 14/15, `rice` 14/15; all other 20 classes 100%) | **Latency:** `0.137 ms/sample`.
-  - **Candidate Artifact (NOT promoted):**
-    - Local: `models/candidates/soil_rf_20261207/soil_crop_classifier.joblib` (`1,523,012 B`, SHA-256 `eb104f0828128748...`)
-    - Drive: `MyDrive/agrinexus_training/candidates/soil_rf_20261207/soil_crop_classifier.joblib`
-    - Metrics JSON: `ml/runs/soil_rf_20261207/metrics.json`
-    - *Note:* If tighter probability calibration is prioritized over a 0.16% CV accuracy margin, `RF_calibrated_isotonic` reduces ECE 8× (`0.0458 → 0.0054`).
+- **Held-Out Test (`N=330`, Run Once):** Acc `99.39%`, Macro P `99.43%`, Macro R `99.39%`, Macro F1 `99.39%`, Top-3 `100.00%`, Min Recall `93.33%` (`blackgram` 14/15, `rice` 14/15; all other 20 classes 100%), ECE `0.0367`, Latency `0.137 ms/sample`.
+- **Candidate Artifact (NOT promoted):** `models/candidates/soil_rf_20261207/soil_crop_classifier.joblib` (mirrored to `MyDrive/agrinexus_training/candidates/soil_rf_20261207/`; full metrics + confusion matrix in `ml/runs/soil_rf_20261207/metrics.json`).
 
 ---
 
 ## Iteration Log (Append-Only)
 
 ### Iteration 0 — Honest Baseline Audit (`models/disease/best_model.pth`, Epoch 16)
-- **Commit:** `ada8ae4e` | **Seed:** `42` | **Command:** `.venv/bin/python ml/disease/eval_manifest.py --splits unseen_lab field_test val test --batch-size 32 --output-dir ml/runs/iter0_baseline`
-- **Status:** `unseen_lab` & `field_test` complete; `val` & `test` finishing on MPS.
-- **Verified Partial Metrics:**
-  - `unseen_lab` (`N=1,023`, 100% unseen by `best_model.pth`): Acc `73.12%`, Macro P `74.23%`, Macro R `74.30%`, Macro F1 `73.86%`, Min Class Recall `61.39%`, ECE `0.0425`.
-  - `field_test` (`PlantDoc/test`, `N=233`, `228` unseen): Acc `77.25%` (`77.19%` on strictly unseen), Macro P `78.02%`, Macro R `76.07%`, Macro F1 `76.02%`, Min Class Recall `25.00%`, `10` classes `< 80%` recall, ECE `0.1026`.
-- **Decision:** Keep as honest baseline; do not promote. Blocked on Colab for Iter 1 GPU training; self-contained Colab notebook + Drive bundle prepared.
+- **Date (UTC):** `2026-12-07T15:50:31Z` | **Commits:** `ada8ae4e` (`val`/`test`), `413a7956` (`unseen_lab`/`field_test`/OOD/latency) | **Seed:** `42`
+- **Hypothesis:** Measure the true, non-leaked accuracy of `models/disease/best_model.pth` after discovering 94.08% train→val byte leakage.
+- **Commands:**
+  - `.venv/bin/python ml/disease/eval_manifest.py --splits unseen_lab field_test val test --batch-size 32 --output-dir ml/runs/iter0_baseline`
+  - `.venv/bin/python ml/disease/eval_manifest.py --splits unseen_lab field_test --batch-size 32 --output-dir ml/runs/iter0_baseline`
+- **Results:**
+  - `unseen_lab` (`N=1,023`): Acc `73.12%`, Macro P `74.23%`, Macro R `74.30%`, Macro F1 `73.86%`, Min Recall `61.39%`, ECE `0.0425`.
+  - `field_test` (`PlantDoc/test`, `N=233`): Acc `77.25%` (`77.19%` unseen), Macro P `78.02%`, Macro R `76.07%`, Macro F1 `76.02%`, Min Recall `25.00%`, `10/27` classes `< 80%` R, ECE `0.1026`.
+  - `val` (`N=6,436`): Acc `96.61%` (`97.27%` seen vs `72.35%` unseen); `test` (`N=6,100`): Acc `97.46%` (`98.23%` seen vs `68.94%` unseen).
+  - OOD (`sample images/`, `N=12`): Gate-1 `12/12` rejected @ `0.80`; ConvNeXt Energy AUROC `0.4437`; Latency (MPS) `p50=168.26ms`, `p95=213.78ms`.
+- **Decision:** Keep as honest baseline; do NOT promote. Exited loop under **Exit Condition C (Colab unreachable after 3/3 probes)**; prepared self-contained Colab notebook + Drive bundle for immediate Iter 1 GPU execution on return.
+
+### Secondary Run `soil_rf_20261207` — 5-Fold CV Model Comparison & Held-Out Test
+- **Date (UTC):** `2026-12-07T15:37:29Z` | **Commit:** `ada8ae4e` → metrics committed in `9aa6d8f5` | **Seed:** `42`
+- **Result:** `RF_baseline_300` won 5-fold CV (`99.63% ± 0.21%`) and achieved `99.39%` acc / `99.39%` macro F1 / `93.33%` min recall / `0.0367` ECE on held-out test (`N=330`). Saved candidate to `models/candidates/soil_rf_20261207/` and Drive (NOT promoted).

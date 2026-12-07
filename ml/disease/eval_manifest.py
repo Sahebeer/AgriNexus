@@ -325,7 +325,7 @@ def main():
     # OOD Evaluation on sample images/
     ood_files = sorted([
         p for p in ood_dir.rglob("*")
-        if p.is_file() and not p.name.startswith(".") and p.suffix.lower() in VALID_EXT
+        if p.is_file() and not p.name.startswith(".") and p.suffix.lower() in VALID_IMAGE_EXTENSIONS
     ])
     tf = T.Compose([
         T.Resize((384, 384)),

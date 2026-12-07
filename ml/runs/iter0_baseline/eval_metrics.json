@@ -1,0 +1,2073 @@
+{
+  "timestamp_utc": "2026-12-07T15:49:25.109305+00:00",
+  "git_commit": "413a7956",
+  "device": "mps",
+  "checkpoint": "models/disease/best_model.pth",
+  "checkpoint_sha256": "9fe3c8c92f1fafdd6e1181ed57784eafb3275b3a05d8c2276dda5a4c06376fd8",
+  "manifest": "ml/runs/clean_split/manifest.csv",
+  "temperature": 1.0,
+  "splits_evaluated": [
+    "unseen_lab",
+    "field_test"
+  ],
+  "results": {
+    "unseen_lab": {
+      "n": 1023,
+      "num_present_classes": 5,
+      "accuracy": 0.7312,
+      "macro_precision": 0.7423,
+      "macro_recall": 0.743,
+      "macro_f1": 0.7386,
+      "min_class_recall": 0.6139,
+      "classes_below_80_recall_count": 2,
+      "classes_below_80_recall": [
+        {
+          "class_idx": 9,
+          "class_name": "Cassava___Bacterial_blight_(cbb)",
+          "precision": 0.6757,
+          "recall": 0.6173,
+          "f1": 0.6452,
+          "support": 162
+        },
+        {
+          "class_idx": 12,
+          "class_name": "Cassava___Healthy",
+          "precision": 0.7561,
+          "recall": 0.6139,
+          "f1": 0.6776,
+          "support": 303
+        }
+      ],
+      "ece_15bin": 0.0425,
+      "mce_15bin": 0.2111,
+      "worst_10_classes": [
+        {
+          "class_idx": 12,
+          "class_name": "Cassava___Healthy",
+          "precision": 0.7561,
+          "recall": 0.6139,
+          "f1": 0.6776,
+          "support": 303
+        },
+        {
+          "class_idx": 9,
+          "class_name": "Cassava___Bacterial_blight_(cbb)",
+          "precision": 0.6757,
+          "recall": 0.6173,
+          "f1": 0.6452,
+          "support": 162
+        },
+        {
+          "class_idx": 10,
+          "class_name": "Cassava___Brown_streak_disease_(cbsd)",
+          "precision": 0.6804,
+          "recall": 0.8011,
+          "f1": 0.7358,
+          "support": 186
+        },
+        {
+          "class_idx": 13,
+          "class_name": "Cassava___Mosaic_disease_(cmd)",
+          "precision": 0.88,
+          "recall": 0.828,
+          "f1": 0.8532,
+          "support": 186
+        },
+        {
+          "class_idx": 11,
+          "class_name": "Cassava___Green_mottle_(cgm)",
+          "precision": 0.7195,
+          "recall": 0.8548,
+          "f1": 0.7813,
+          "support": 186
+        }
+      ],
+      "top_20_confusions": [
+        {
+          "true": "Cassava___Bacterial_blight_(cbb)",
+          "pred": "Cassava___Healthy",
+          "count": 35
+        },
+        {
+          "true": "Cassava___Healthy",
+          "pred": "Cassava___Brown_streak_disease_(cbsd)",
+          "count": 33
+        },
+        {
+          "true": "Cassava___Healthy",
+          "pred": "Cassava___Green_mottle_(cgm)",
+          "count": 33
+        },
+        {
+          "true": "Cassava___Healthy",
+          "pred": "Cassava___Bacterial_blight_(cbb)",
+          "count": 31
+        },
+        {
+          "true": "Cassava___Bacterial_blight_(cbb)",
+          "pred": "Cassava___Brown_streak_disease_(cbsd)",
+          "count": 20
+        },
+        {
+          "true": "Cassava___Mosaic_disease_(cmd)",
+          "pred": "Cassava___Green_mottle_(cgm)",
+          "count": 18
+        },
+        {
+          "true": "Cassava___Brown_streak_disease_(cbsd)",
+          "pred": "Cassava___Healthy",
+          "count": 13
+        },
+        {
+          "true": "Cassava___Brown_streak_disease_(cbsd)",
+          "pred": "Cassava___Bacterial_blight_(cbb)",
+          "count": 10
+        },
+        {
+          "true": "Cassava___Mosaic_disease_(cmd)",
+          "pred": "Cassava___Brown_streak_disease_(cbsd)",
+          "count": 9
+        },
+        {
+          "true": "Cassava___Brown_streak_disease_(cbsd)",
+          "pred": "Cassava___Green_mottle_(cgm)",
+          "count": 8
+        },
+        {
+          "true": "Cassava___Green_mottle_(cgm)",
+          "pred": "Cassava___Healthy",
+          "count": 8
+        },
+        {
+          "true": "Cassava___Green_mottle_(cgm)",
+          "pred": "Cassava___Brown_streak_disease_(cbsd)",
+          "count": 8
+        },
+        {
+          "true": "Cassava___Healthy",
+          "pred": "Peach___Healthy",
+          "count": 8
+        },
+        {
+          "true": "Cassava___Healthy",
+          "pred": "Cassava___Mosaic_disease_(cmd)",
+          "count": 8
+        },
+        {
+          "true": "Cassava___Green_mottle_(cgm)",
+          "pred": "Cassava___Bacterial_blight_(cbb)",
+          "count": 6
+        },
+        {
+          "true": "Cassava___Brown_streak_disease_(cbsd)",
+          "pred": "Cassava___Mosaic_disease_(cmd)",
+          "count": 5
+        },
+        {
+          "true": "Cassava___Bacterial_blight_(cbb)",
+          "pred": "Cassava___Mosaic_disease_(cmd)",
+          "count": 4
+        },
+        {
+          "true": "Cassava___Mosaic_disease_(cmd)",
+          "pred": "Cassava___Healthy",
+          "count": 4
+        },
+        {
+          "true": "Cassava___Green_mottle_(cgm)",
+          "pred": "Cassava___Mosaic_disease_(cmd)",
+          "count": 4
+        },
+        {
+          "true": "Cassava___Bacterial_blight_(cbb)",
+          "pred": "Cassava___Green_mottle_(cgm)",
+          "count": 3
+        }
+      ],
+      "worst_5_error_examples": {
+        "Cassava___Healthy": [
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Healthy/2327104928.jpg",
+            "true": "Cassava___Healthy",
+            "pred": "Cassava___Bacterial_blight_(cbb)",
+            "pred_conf": 0.8821,
+            "true_prob": 0.0093
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Healthy/2329257679.jpg",
+            "true": "Cassava___Healthy",
+            "pred": "Cassava___Bacterial_blight_(cbb)",
+            "pred_conf": 0.8951,
+            "true_prob": 0.0813
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Healthy/2333079073.jpg",
+            "true": "Cassava___Healthy",
+            "pred": "Cassava___Brown_streak_disease_(cbsd)",
+            "pred_conf": 0.5689,
+            "true_prob": 0.0056
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Healthy/2340576702.jpg",
+            "true": "Cassava___Healthy",
+            "pred": "Cassava___Green_mottle_(cgm)",
+            "pred_conf": 0.3764,
+            "true_prob": 0.1049
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Healthy/2344766370.jpg",
+            "true": "Cassava___Healthy",
+            "pred": "Cassava___Brown_streak_disease_(cbsd)",
+            "pred_conf": 0.7205,
+            "true_prob": 0.1372
+          }
+        ],
+        "Cassava___Bacterial_blight_(cbb)": [
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Bacterial Blight (CBB)/2741136173.jpg",
+            "true": "Cassava___Bacterial_blight_(cbb)",
+            "pred": "Cassava___Mosaic_disease_(cmd)",
+            "pred_conf": 0.4657,
+            "true_prob": 0.3891
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Bacterial Blight (CBB)/2753076252.jpg",
+            "true": "Cassava___Bacterial_blight_(cbb)",
+            "pred": "Cassava___Healthy",
+            "pred_conf": 0.5688,
+            "true_prob": 0.363
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Bacterial Blight (CBB)/2776235541.jpg",
+            "true": "Cassava___Bacterial_blight_(cbb)",
+            "pred": "Cassava___Brown_streak_disease_(cbsd)",
+            "pred_conf": 0.8156,
+            "true_prob": 0.0786
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Bacterial Blight (CBB)/2778357931.jpg",
+            "true": "Cassava___Bacterial_blight_(cbb)",
+            "pred": "Cassava___Brown_streak_disease_(cbsd)",
+            "pred_conf": 0.7558,
+            "true_prob": 0.0848
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Bacterial Blight (CBB)/2806638310.jpg",
+            "true": "Cassava___Bacterial_blight_(cbb)",
+            "pred": "Cassava___Brown_streak_disease_(cbsd)",
+            "pred_conf": 0.4715,
+            "true_prob": 0.1567
+          }
+        ],
+        "Cassava___Brown_streak_disease_(cbsd)": [
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Brown Streak Disease (CBSD)/2011205362.jpg",
+            "true": "Cassava___Brown_streak_disease_(cbsd)",
+            "pred": "Cassava___Healthy",
+            "pred_conf": 0.5919,
+            "true_prob": 0.117
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Brown Streak Disease (CBSD)/2021239499.jpg",
+            "true": "Cassava___Brown_streak_disease_(cbsd)",
+            "pred": "Cassava___Green_mottle_(cgm)",
+            "pred_conf": 0.8321,
+            "true_prob": 0.0921
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Brown Streak Disease (CBSD)/2051629821.jpg",
+            "true": "Cassava___Brown_streak_disease_(cbsd)",
+            "pred": "Cassava___Healthy",
+            "pred_conf": 0.2849,
+            "true_prob": 0.2371
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Brown Streak Disease (CBSD)/2057361034.jpg",
+            "true": "Cassava___Brown_streak_disease_(cbsd)",
+            "pred": "Cassava___Bacterial_blight_(cbb)",
+            "pred_conf": 0.9921,
+            "true_prob": 0.0017
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Brown Streak Disease (CBSD)/2058954954.jpg",
+            "true": "Cassava___Brown_streak_disease_(cbsd)",
+            "pred": "Cassava___Green_mottle_(cgm)",
+            "pred_conf": 0.808,
+            "true_prob": 0.059
+          }
+        ],
+        "Cassava___Mosaic_disease_(cmd)": [
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Mosaic Disease (CMD)/1159977136.jpg",
+            "true": "Cassava___Mosaic_disease_(cmd)",
+            "pred": "Cassava___Healthy",
+            "pred_conf": 0.6572,
+            "true_prob": 0.2772
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Mosaic Disease (CMD)/1161877959.jpg",
+            "true": "Cassava___Mosaic_disease_(cmd)",
+            "pred": "Cassava___Green_mottle_(cgm)",
+            "pred_conf": 0.7559,
+            "true_prob": 0.1085
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Mosaic Disease (CMD)/1165463551.jpg",
+            "true": "Cassava___Mosaic_disease_(cmd)",
+            "pred": "Cassava___Green_mottle_(cgm)",
+            "pred_conf": 0.631,
+            "true_prob": 0.101
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Mosaic Disease (CMD)/1166984087.jpg",
+            "true": "Cassava___Mosaic_disease_(cmd)",
+            "pred": "Cassava___Green_mottle_(cgm)",
+            "pred_conf": 0.7982,
+            "true_prob": 0.1182
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Mosaic Disease (CMD)/1167578241.jpg",
+            "true": "Cassava___Mosaic_disease_(cmd)",
+            "pred": "Cassava___Brown_streak_disease_(cbsd)",
+            "pred_conf": 0.6421,
+            "true_prob": 0.197
+          }
+        ],
+        "Cassava___Green_mottle_(cgm)": [
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Green Mottle (CGM)/1902356737.jpg",
+            "true": "Cassava___Green_mottle_(cgm)",
+            "pred": "Cassava___Healthy",
+            "pred_conf": 0.517,
+            "true_prob": 0.1851
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Green Mottle (CGM)/1908512219.jpg",
+            "true": "Cassava___Green_mottle_(cgm)",
+            "pred": "Cassava___Healthy",
+            "pred_conf": 0.2849,
+            "true_prob": 0.2236
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Green Mottle (CGM)/1918702434.jpg",
+            "true": "Cassava___Green_mottle_(cgm)",
+            "pred": "Cassava___Bacterial_blight_(cbb)",
+            "pred_conf": 0.6526,
+            "true_prob": 0.0131
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Green Mottle (CGM)/1933911755.jpg",
+            "true": "Cassava___Green_mottle_(cgm)",
+            "pred": "Cassava___Healthy",
+            "pred_conf": 0.7232,
+            "true_prob": 0.1985
+          },
+          {
+            "file": "leaf_dataset/image data/validation/Cassava/Green Mottle (CGM)/1936198780.jpg",
+            "true": "Cassava___Green_mottle_(cgm)",
+            "pred": "Cassava___Healthy",
+            "pred_conf": 0.6981,
+            "true_prob": 0.1779
+          }
+        ]
+      },
+      "per_class": [
+        {
+          "class_idx": 9,
+          "class_name": "Cassava___Bacterial_blight_(cbb)",
+          "precision": 0.6757,
+          "recall": 0.6173,
+          "f1": 0.6452,
+          "support": 162
+        },
+        {
+          "class_idx": 10,
+          "class_name": "Cassava___Brown_streak_disease_(cbsd)",
+          "precision": 0.6804,
+          "recall": 0.8011,
+          "f1": 0.7358,
+          "support": 186
+        },
+        {
+          "class_idx": 11,
+          "class_name": "Cassava___Green_mottle_(cgm)",
+          "precision": 0.7195,
+          "recall": 0.8548,
+          "f1": 0.7813,
+          "support": 186
+        },
+        {
+          "class_idx": 12,
+          "class_name": "Cassava___Healthy",
+          "precision": 0.7561,
+          "recall": 0.6139,
+          "f1": 0.6776,
+          "support": 303
+        },
+        {
+          "class_idx": 13,
+          "class_name": "Cassava___Mosaic_disease_(cmd)",
+          "precision": 0.88,
+          "recall": 0.828,
+          "f1": 0.8532,
+          "support": 186
+        }
+      ],
+      "confusion_matrix_labels": [
+        "Cassava___Bacterial_blight_(cbb)",
+        "Cassava___Brown_streak_disease_(cbsd)",
+        "Cassava___Green_mottle_(cgm)",
+        "Cassava___Healthy",
+        "Cassava___Mosaic_disease_(cmd)"
+      ],
+      "confusion_matrix": [
+        [
+          100,
+          20,
+          3,
+          35,
+          4
+        ],
+        [
+          10,
+          149,
+          8,
+          13,
+          5
+        ],
+        [
+          6,
+          8,
+          159,
+          8,
+          4
+        ],
+        [
+          31,
+          33,
+          33,
+          186,
+          8
+        ],
+        [
+          1,
+          9,
+          18,
+          4,
+          154
+        ]
+      ],
+      "eval_wall_sec": 44.82,
+      "breakdowns": {}
+    },
+    "field_test": {
+      "n": 233,
+      "num_present_classes": 27,
+      "accuracy": 0.7725,
+      "macro_precision": 0.7802,
+      "macro_recall": 0.7607,
+      "macro_f1": 0.7602,
+      "min_class_recall": 0.25,
+      "classes_below_80_recall_count": 10,
+      "classes_below_80_recall": [
+        {
+          "class_idx": 16,
+          "class_name": "Cherry___Healthy",
+          "precision": 0.8571,
+          "recall": 0.6,
+          "f1": 0.7059,
+          "support": 10
+        },
+        {
+          "class_idx": 21,
+          "class_name": "Corn___Blight",
+          "precision": 0.7273,
+          "recall": 0.6667,
+          "f1": 0.6957,
+          "support": 12
+        },
+        {
+          "class_idx": 22,
+          "class_name": "Corn___Gray_spot",
+          "precision": 0.1667,
+          "recall": 0.25,
+          "f1": 0.2,
+          "support": 4
+        },
+        {
+          "class_idx": 33,
+          "class_name": "Potato___Early_blight",
+          "precision": 0.4286,
+          "recall": 0.375,
+          "f1": 0.4,
+          "support": 8
+        },
+        {
+          "class_idx": 41,
+          "class_name": "Soyabean___Healthy",
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 8
+        },
+        {
+          "class_idx": 45,
+          "class_name": "Tomato___Bacterial_spot",
+          "precision": 0.5714,
+          "recall": 0.4444,
+          "f1": 0.5,
+          "support": 9
+        },
+        {
+          "class_idx": 46,
+          "class_name": "Tomato___Early_blight",
+          "precision": 0.7,
+          "recall": 0.7,
+          "f1": 0.7,
+          "support": 10
+        },
+        {
+          "class_idx": 47,
+          "class_name": "Tomato___Healthy",
+          "precision": 0.7143,
+          "recall": 0.625,
+          "f1": 0.6667,
+          "support": 8
+        },
+        {
+          "class_idx": 50,
+          "class_name": "Tomato___Mold",
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 6
+        },
+        {
+          "class_idx": 51,
+          "class_name": "Tomato___Mosaic_virus",
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 10
+        }
+      ],
+      "ece_15bin": 0.1026,
+      "mce_15bin": 0.868,
+      "worst_10_classes": [
+        {
+          "class_idx": 22,
+          "class_name": "Corn___Gray_spot",
+          "precision": 0.1667,
+          "recall": 0.25,
+          "f1": 0.2,
+          "support": 4
+        },
+        {
+          "class_idx": 33,
+          "class_name": "Potato___Early_blight",
+          "precision": 0.4286,
+          "recall": 0.375,
+          "f1": 0.4,
+          "support": 8
+        },
+        {
+          "class_idx": 45,
+          "class_name": "Tomato___Bacterial_spot",
+          "precision": 0.5714,
+          "recall": 0.4444,
+          "f1": 0.5,
+          "support": 9
+        },
+        {
+          "class_idx": 50,
+          "class_name": "Tomato___Mold",
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 6
+        },
+        {
+          "class_idx": 41,
+          "class_name": "Soyabean___Healthy",
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 8
+        },
+        {
+          "class_idx": 16,
+          "class_name": "Cherry___Healthy",
+          "precision": 0.8571,
+          "recall": 0.6,
+          "f1": 0.7059,
+          "support": 10
+        },
+        {
+          "class_idx": 51,
+          "class_name": "Tomato___Mosaic_virus",
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 10
+        },
+        {
+          "class_idx": 47,
+          "class_name": "Tomato___Healthy",
+          "precision": 0.7143,
+          "recall": 0.625,
+          "f1": 0.6667,
+          "support": 8
+        },
+        {
+          "class_idx": 21,
+          "class_name": "Corn___Blight",
+          "precision": 0.7273,
+          "recall": 0.6667,
+          "f1": 0.6957,
+          "support": 12
+        },
+        {
+          "class_idx": 46,
+          "class_name": "Tomato___Early_blight",
+          "precision": 0.7,
+          "recall": 0.7,
+          "f1": 0.7,
+          "support": 10
+        }
+      ],
+      "top_20_confusions": [
+        {
+          "true": "Corn___Blight",
+          "pred": "Corn___Gray_spot",
+          "count": 4
+        },
+        {
+          "true": "Potato___Early_blight",
+          "pred": "Potato___Late_blight",
+          "count": 4
+        },
+        {
+          "true": "Corn___Gray_spot",
+          "pred": "Corn___Blight",
+          "count": 3
+        },
+        {
+          "true": "Tomato___Bacterial_spot",
+          "pred": "Tomato___Septoria_spot",
+          "count": 3
+        },
+        {
+          "true": "Tomato___Early_blight",
+          "pred": "Potato___Early_blight",
+          "count": 2
+        },
+        {
+          "true": "Cherry___Healthy",
+          "pred": "Peach___Healthy",
+          "count": 2
+        },
+        {
+          "true": "Soyabean___Healthy",
+          "pred": "Blueberry___Healthy",
+          "count": 2
+        },
+        {
+          "true": "Apple___Rust",
+          "pred": "Apple___Healthy",
+          "count": 1
+        },
+        {
+          "true": "Apple___Scab",
+          "pred": "Apple___Rust",
+          "count": 1
+        },
+        {
+          "true": "Apple___Scab",
+          "pred": "Potato___Early_blight",
+          "count": 1
+        },
+        {
+          "true": "Bell_pepper___Healthy",
+          "pred": "Pepper, bell___Healthy",
+          "count": 1
+        },
+        {
+          "true": "Bell_pepper___Spot",
+          "pred": "Tomato___Bacterial_spot",
+          "count": 1
+        },
+        {
+          "true": "Blueberry___Healthy",
+          "pred": "Tomato___Mold",
+          "count": 1
+        },
+        {
+          "true": "Blueberry___Healthy",
+          "pred": "Apple___Healthy",
+          "count": 1
+        },
+        {
+          "true": "Cherry___Healthy",
+          "pred": "Apple___Scab",
+          "count": 1
+        },
+        {
+          "true": "Cherry___Healthy",
+          "pred": "Apple___Healthy",
+          "count": 1
+        },
+        {
+          "true": "Corn___Rust",
+          "pred": "Corn___Gray_spot",
+          "count": 1
+        },
+        {
+          "true": "Grape___Black_rot",
+          "pred": "Grape___Esca_(black_measles)",
+          "count": 1
+        },
+        {
+          "true": "Peach___Healthy",
+          "pred": "Cherry___Healthy",
+          "count": 1
+        },
+        {
+          "true": "Potato___Early_blight",
+          "pred": "Tomato___Early_blight",
+          "count": 1
+        }
+      ],
+      "worst_5_error_examples": {
+        "Corn___Gray_spot": [
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Corn Gray leaf spot/IMG_42231.jpg",
+            "true": "Corn___Gray_spot",
+            "pred": "Corn___Blight",
+            "pred_conf": 0.9391,
+            "true_prob": 0.0195
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Corn Gray leaf spot/rsz0803Figure6.jpg",
+            "true": "Corn___Gray_spot",
+            "pred": "Corn___Blight",
+            "pred_conf": 0.9633,
+            "true_prob": 0.0275
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Corn Gray leaf spot/strom5.jpg",
+            "true": "Corn___Gray_spot",
+            "pred": "Corn___Blight",
+            "pred_conf": 0.7252,
+            "true_prob": 0.2102
+          }
+        ],
+        "Potato___Early_blight": [
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Potato leaf early blight/3023.jpg",
+            "true": "Potato___Early_blight",
+            "pred": "Potato___Late_blight",
+            "pred_conf": 0.8711,
+            "true_prob": 0.104
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Potato leaf early blight/backus-056-potato-blight.jpg",
+            "true": "Potato___Early_blight",
+            "pred": "Potato___Late_blight",
+            "pred_conf": 0.9847,
+            "true_prob": 0.011
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Potato leaf early blight/early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-AXK6AY.jpg",
+            "true": "Potato___Early_blight",
+            "pred": "Tomato___Early_blight",
+            "pred_conf": 0.9058,
+            "true_prob": 0.0752
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Potato leaf early blight/potato-blight-phytophthora-infestans-close-up-of-upper-surface-of-BMMRXC.jpg",
+            "true": "Potato___Early_blight",
+            "pred": "Potato___Late_blight",
+            "pred_conf": 0.9413,
+            "true_prob": 0.0137
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Potato leaf early blight/potatobd001.jpg",
+            "true": "Potato___Early_blight",
+            "pred": "Potato___Late_blight",
+            "pred_conf": 0.7953,
+            "true_prob": 0.174
+          }
+        ],
+        "Tomato___Bacterial_spot": [
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Tomato leaf bacterial spot/%2320+Bacterial+Spot+and+Speck.jpg",
+            "true": "Tomato___Bacterial_spot",
+            "pred": "Tomato___Septoria_spot",
+            "pred_conf": 0.5394,
+            "true_prob": 0.4024
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Tomato leaf bacterial spot/Tom_Bact3.jpg",
+            "true": "Tomato___Bacterial_spot",
+            "pred": "Tomato___Early_blight",
+            "pred_conf": 0.2939,
+            "true_prob": 0.0661
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Tomato leaf bacterial spot/Tom_Bact7.jpg",
+            "true": "Tomato___Bacterial_spot",
+            "pred": "Tomato___Septoria_spot",
+            "pred_conf": 0.9719,
+            "true_prob": 0.0035
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Tomato leaf bacterial spot/Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg",
+            "true": "Tomato___Bacterial_spot",
+            "pred": "Tomato___Septoria_spot",
+            "pred_conf": 0.7179,
+            "true_prob": 0.1653
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Tomato leaf bacterial spot/bact-spot-fig-1.jpg",
+            "true": "Tomato___Bacterial_spot",
+            "pred": "Bell_pepper___Spot",
+            "pred_conf": 0.9205,
+            "true_prob": 0.0478
+          }
+        ],
+        "Tomato___Mold": [
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Tomato mold leaf/49%20Leafmold%20Bottom.jpg",
+            "true": "Tomato___Mold",
+            "pred": "Potato___Late_blight",
+            "pred_conf": 0.5982,
+            "true_prob": 0.0739
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Tomato mold leaf/BIGSD.jpg",
+            "true": "Tomato___Mold",
+            "pred": "Tomato___Yellow_virus",
+            "pred_conf": 0.2578,
+            "true_prob": 0.1489
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Tomato mold leaf/fungus-univ-of-minnesoeta.jpg",
+            "true": "Tomato___Mold",
+            "pred": "Tomato___Late_blight",
+            "pred_conf": 0.3109,
+            "true_prob": 0.0373
+          }
+        ],
+        "Soyabean___Healthy": [
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Soyabean leaf/leaf-raspberry-isolated-on-a-white-stock-photography-image-10106222-1625198.jpg",
+            "true": "Soyabean___Healthy",
+            "pred": "Raspberry___Healthy",
+            "pred_conf": 0.9177,
+            "true_prob": 0.0055
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Soyabean leaf/resistance1c.jpg",
+            "true": "Soyabean___Healthy",
+            "pred": "Cassava___Healthy",
+            "pred_conf": 0.3555,
+            "true_prob": 0.2216
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Soyabean leaf/stock-photo-fresh-soy-leaves-isolated-on-white-94266130.jpg",
+            "true": "Soyabean___Healthy",
+            "pred": "Blueberry___Healthy",
+            "pred_conf": 0.8257,
+            "true_prob": 0.1463
+          },
+          {
+            "file": "leaf_dataset/PlantDoc-Dataset-master/test/Soyabean leaf/stock-photo-fresh-soy-leaves-isolated-on-white-94700095.jpg",
+            "true": "Soyabean___Healthy",
+            "pred": "Blueberry___Healthy",
+            "pred_conf": 0.6964,
+            "true_prob": 0.2582
+          }
+        ]
+      },
+      "per_class": [
+        {
+          "class_idx": 3,
+          "class_name": "Apple___Healthy",
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "support": 9
+        },
+        {
+          "class_idx": 4,
+          "class_name": "Apple___Rust",
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "f1": 0.8889,
+          "support": 9
+        },
+        {
+          "class_idx": 5,
+          "class_name": "Apple___Scab",
+          "precision": 0.8889,
+          "recall": 0.8,
+          "f1": 0.8421,
+          "support": 10
+        },
+        {
+          "class_idx": 6,
+          "class_name": "Bell_pepper___Healthy",
+          "precision": 0.7778,
+          "recall": 0.875,
+          "f1": 0.8235,
+          "support": 8
+        },
+        {
+          "class_idx": 7,
+          "class_name": "Bell_pepper___Spot",
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "f1": 0.8889,
+          "support": 9
+        },
+        {
+          "class_idx": 8,
+          "class_name": "Blueberry___Healthy",
+          "precision": 0.8182,
+          "recall": 0.8182,
+          "f1": 0.8182,
+          "support": 11
+        },
+        {
+          "class_idx": 16,
+          "class_name": "Cherry___Healthy",
+          "precision": 0.8571,
+          "recall": 0.6,
+          "f1": 0.7059,
+          "support": 10
+        },
+        {
+          "class_idx": 21,
+          "class_name": "Corn___Blight",
+          "precision": 0.7273,
+          "recall": 0.6667,
+          "f1": 0.6957,
+          "support": 12
+        },
+        {
+          "class_idx": 22,
+          "class_name": "Corn___Gray_spot",
+          "precision": 0.1667,
+          "recall": 0.25,
+          "f1": 0.2,
+          "support": 4
+        },
+        {
+          "class_idx": 23,
+          "class_name": "Corn___Rust",
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9474,
+          "support": 10
+        },
+        {
+          "class_idx": 24,
+          "class_name": "Grape___Black_rot",
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "support": 8
+        },
+        {
+          "class_idx": 26,
+          "class_name": "Grape___Healthy",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        {
+          "class_idx": 30,
+          "class_name": "Peach___Healthy",
+          "precision": 0.8,
+          "recall": 0.8889,
+          "f1": 0.8421,
+          "support": 9
+        },
+        {
+          "class_idx": 33,
+          "class_name": "Potato___Early_blight",
+          "precision": 0.4286,
+          "recall": 0.375,
+          "f1": 0.4,
+          "support": 8
+        },
+        {
+          "class_idx": 35,
+          "class_name": "Potato___Late_blight",
+          "precision": 0.4444,
+          "recall": 0.8,
+          "f1": 0.5714,
+          "support": 5
+        },
+        {
+          "class_idx": 36,
+          "class_name": "Raspberry___Healthy",
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333,
+          "support": 7
+        },
+        {
+          "class_idx": 41,
+          "class_name": "Soyabean___Healthy",
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 8
+        },
+        {
+          "class_idx": 42,
+          "class_name": "Squash___Powdery_mildew",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "class_idx": 43,
+          "class_name": "Strawberry___Healthy",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 8
+        },
+        {
+          "class_idx": 45,
+          "class_name": "Tomato___Bacterial_spot",
+          "precision": 0.5714,
+          "recall": 0.4444,
+          "f1": 0.5,
+          "support": 9
+        },
+        {
+          "class_idx": 46,
+          "class_name": "Tomato___Early_blight",
+          "precision": 0.7,
+          "recall": 0.7,
+          "f1": 0.7,
+          "support": 10
+        },
+        {
+          "class_idx": 47,
+          "class_name": "Tomato___Healthy",
+          "precision": 0.7143,
+          "recall": 0.625,
+          "f1": 0.6667,
+          "support": 8
+        },
+        {
+          "class_idx": 48,
+          "class_name": "Tomato___Late_blight",
+          "precision": 0.6667,
+          "recall": 0.8,
+          "f1": 0.7273,
+          "support": 10
+        },
+        {
+          "class_idx": 50,
+          "class_name": "Tomato___Mold",
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 6
+        },
+        {
+          "class_idx": 51,
+          "class_name": "Tomato___Mosaic_virus",
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 10
+        },
+        {
+          "class_idx": 53,
+          "class_name": "Tomato___Septoria_spot",
+          "precision": 0.7692,
+          "recall": 0.9091,
+          "f1": 0.8333,
+          "support": 11
+        },
+        {
+          "class_idx": 59,
+          "class_name": "Tomato___Yellow_virus",
+          "precision": 0.8333,
+          "recall": 0.8333,
+          "f1": 0.8333,
+          "support": 6
+        }
+      ],
+      "confusion_matrix_labels": [
+        "Apple___Healthy",
+        "Apple___Rust",
+        "Apple___Scab",
+        "Bell_pepper___Healthy",
+        "Bell_pepper___Spot",
+        "Blueberry___Healthy",
+        "Cherry___Healthy",
+        "Corn___Blight",
+        "Corn___Gray_spot",
+        "Corn___Rust",
+        "Grape___Black_rot",
+        "Grape___Healthy",
+        "Peach___Healthy",
+        "Potato___Early_blight",
+        "Potato___Late_blight",
+        "Raspberry___Healthy",
+        "Soyabean___Healthy",
+        "Squash___Powdery_mildew",
+        "Strawberry___Healthy",
+        "Tomato___Bacterial_spot",
+        "Tomato___Early_blight",
+        "Tomato___Healthy",
+        "Tomato___Late_blight",
+        "Tomato___Mold",
+        "Tomato___Mosaic_virus",
+        "Tomato___Septoria_spot",
+        "Tomato___Yellow_virus"
+      ],
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "eval_wall_sec": 12.89,
+      "breakdowns": {
+        "truly_unseen_by_iter0": {
+          "n": 228,
+          "num_present_classes": 27,
+          "accuracy": 0.7719,
+          "macro_precision": 0.7772,
+          "macro_recall": 0.7583,
+          "macro_f1": 0.757,
+          "min_class_recall": 0.25,
+          "classes_below_80_recall_count": 11,
+          "ece_15bin": 0.1071
+        },
+        "seen_in_old_train": {
+          "n": 5,
+          "num_present_classes": 5,
+          "accuracy": 0.8,
+          "macro_precision": 0.8,
+          "macro_recall": 0.8,
+          "macro_f1": 0.8,
+          "min_class_recall": 0.0,
+          "classes_below_80_recall_count": 1,
+          "ece_15bin": 0.1962
+        }
+      }
+    }
+  },
+  "ood": {
+    "n_ood": 12,
+    "gate1_rejected_at_0_80": 12,
+    "convnext_bg_top1": 7,
+    "details": [
+      {
+        "file": "1.jpeg",
+        "gate1_leaf_prob": 0.5239,
+        "top1_class": "Corn___Gray_spot",
+        "top1_conf": 0.794,
+        "bg_prob": 0.002,
+        "energy": -6.8173,
+        "entropy_bits": 1.4333
+      },
+      {
+        "file": "13re-garden-beech-05-kqcp-mediumSquareAt3X.jpg",
+        "gate1_leaf_prob": 0.5887,
+        "top1_class": "Tomato___Late_blight",
+        "top1_conf": 0.72,
+        "bg_prob": 0.1019,
+        "energy": -6.4349,
+        "entropy_bits": 1.811
+      },
+      {
+        "file": "2.jpeg",
+        "gate1_leaf_prob": 0.4063,
+        "top1_class": "Corn___Blight",
+        "top1_conf": 0.5199,
+        "bg_prob": 0.0009,
+        "energy": -6.1736,
+        "entropy_bits": 2.6491
+      },
+      {
+        "file": "3.jpeg",
+        "gate1_leaf_prob": 0.4781,
+        "top1_class": "Corn___Blight",
+        "top1_conf": 0.8218,
+        "bg_prob": 0.0011,
+        "energy": -5.8744,
+        "entropy_bits": 1.6015
+      },
+      {
+        "file": "Screenshot 2026-08-31 at 12.07.56\u202fAM.png",
+        "gate1_leaf_prob": 0.4458,
+        "top1_class": "Tomato___Septoria_spot",
+        "top1_conf": 0.129,
+        "bg_prob": 0.0022,
+        "energy": -4.7722,
+        "entropy_bits": 4.9678
+      },
+      {
+        "file": "dataset-card.jpg",
+        "gate1_leaf_prob": 0.531,
+        "top1_class": "background",
+        "top1_conf": 0.778,
+        "bg_prob": 0.778,
+        "energy": -7.0492,
+        "entropy_bits": 1.2887
+      },
+      {
+        "file": "images-2.jpeg",
+        "gate1_leaf_prob": 0.5282,
+        "top1_class": "background",
+        "top1_conf": 0.9837,
+        "bg_prob": 0.9837,
+        "energy": -9.4194,
+        "entropy_bits": 0.1754
+      },
+      {
+        "file": "images-3.jpeg",
+        "gate1_leaf_prob": 0.6231,
+        "top1_class": "background",
+        "top1_conf": 0.9942,
+        "bg_prob": 0.9942,
+        "energy": -10.0943,
+        "entropy_bits": 0.0722
+      },
+      {
+        "file": "images.jpeg",
+        "gate1_leaf_prob": 0.6053,
+        "top1_class": "background",
+        "top1_conf": 0.7862,
+        "bg_prob": 0.7862,
+        "energy": -6.7637,
+        "entropy_bits": 1.4399
+      },
+      {
+        "file": "istockphoto-483451251-612x612.jpg",
+        "gate1_leaf_prob": 0.5127,
+        "top1_class": "background",
+        "top1_conf": 0.9244,
+        "bg_prob": 0.9244,
+        "energy": -7.4686,
+        "entropy_bits": 0.6855
+      },
+      {
+        "file": "istockphoto-928917010-612x612.jpg",
+        "gate1_leaf_prob": 0.4907,
+        "top1_class": "background",
+        "top1_conf": 0.8538,
+        "bg_prob": 0.8538,
+        "energy": -8.9988,
+        "entropy_bits": 0.7702
+      },
+      {
+        "file": "photo-1516705198897-92e9f77eff6c.avif",
+        "gate1_leaf_prob": 0.5937,
+        "top1_class": "background",
+        "top1_conf": 0.9754,
+        "bg_prob": 0.9754,
+        "energy": -8.7988,
+        "entropy_bits": 0.2562
+      }
+    ],
+    "energy_auroc_vs_unseen_id": 0.4437
+  },
+  "latency_ms": {
+    "device": "mps",
+    "p50": 168.26,
+    "p95": 213.78,
+    "mean": 156.54
+  }
+}
