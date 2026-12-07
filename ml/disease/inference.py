@@ -209,6 +209,8 @@ class DiseaseInferenceEngine:
         self.confidence_threshold: float = float(ood_cfg.get("confidence_threshold", 0.60))
         self.image_size: int = int(model_cfg.get("image_size", 384))
         self.num_classes: int = int(model_cfg.get("num_classes", num_classes))
+        self.temperature: float = max(0.05, float(model_cfg.get("temperature", 1.0)))
+        self.tta_mode: str = str(model_cfg.get("tta_mode", "none")).strip().lower()
         self.background_idx: int = self.num_classes - 1  # 60
 
         # ── MODEL_DIR env override (flat or disease/ subdir) ────────────────
@@ -392,14 +394,15 @@ class DiseaseInferenceEngine:
     def predict(
         self,
         img_pil: Image.Image,
-        use_tta: bool = False,
+        use_tta: Optional[bool] = None,
     ) -> Dict[str, Any]:
         """
         Executes dual-gate inference on a single PIL image.
 
         Args:
             img_pil: RGB or grayscale PIL image to classify.
-            use_tta: If True, averages predictions over 10-view TTA ensemble.
+            use_tta: True forces 10-view TTA, False forces single-crop, None uses
+                config.yaml's model.tta_mode ("hflip" 2-view or "none").
 
         Returns:
             Structured result dictionary matching plan.md Script 6 output schema.
@@ -456,23 +459,30 @@ class DiseaseInferenceEngine:
         # ── Gate 2: ConvNeXt-Base 61-Class Classifier ────────────────────────
         try:
             with torch.no_grad():
-                if use_tta:
+                if use_tta is True:
                     tta_tensor = self._preprocess_tta(img_pil)  # (10, 3, H, W)
                     with torch.amp.autocast(device_type=self.device.type, dtype=torch.float16,
                                             enabled=(self.device.type in ("cuda", "mps"))):
                         tta_logits = self.model(tta_tensor)  # (10, 61)
-                    # Average softmax probabilities across 10 views
-                    tta_probs = F.softmax(tta_logits.float(), dim=-1)  # (10, 61)
+                    # Average temperature-calibrated probabilities across 10 views
+                    tta_probs = F.softmax(tta_logits.float() / self.temperature, dim=-1)  # (10, 61)
                     probs = tta_probs.mean(dim=0)  # (61,)
-                    # Reconstruct a representative logits tensor for energy score
                     logits_for_energy = tta_logits.mean(dim=0)  # (61,)
+                elif use_tta is None and self.tta_mode == "hflip":
+                    tensor = self._preprocess(img_pil)  # (1, 3, H, W)
+                    hflip_batch = torch.cat([tensor, torch.flip(tensor, dims=[-1])], dim=0)  # (2, 3, H, W)
+                    with torch.amp.autocast(device_type=self.device.type, dtype=torch.float16,
+                                            enabled=(self.device.type in ("cuda", "mps"))):
+                        hflip_logits = self.model(hflip_batch)  # (2, 61)
+                    logits_for_energy = hflip_logits.float().mean(dim=0)  # (61,)
+                    probs = F.softmax(logits_for_energy / self.temperature, dim=-1)  # (61,)
                 else:
                     tensor = self._preprocess(img_pil)  # (1, 3, H, W)
                     with torch.amp.autocast(device_type=self.device.type, dtype=torch.float16,
                                             enabled=(self.device.type in ("cuda", "mps"))):
                         logits_1d = self.model(tensor)  # (1, 61)
                     logits_for_energy = logits_1d[0]  # (61,)
-                    probs = F.softmax(logits_for_energy.float(), dim=-1)  # (61,)
+                    probs = F.softmax(logits_for_energy.float() / self.temperature, dim=-1)  # (61,)
 
             # OOD Scores
             energy_score = float(compute_energy_score(logits_for_energy.float(), T=1.0).item())

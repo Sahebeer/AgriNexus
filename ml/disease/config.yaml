@@ -9,9 +9,12 @@ model:
   image_size: 384
   drop_path_rate: 0.3
   pretrained: true
+  temperature: 0.8234
+  tta_mode: "hflip"
   class_mapping: "models/disease/class_mapping.json"
 
 ood:
+  # Keep false until Gate-1 is retrained (val audit showed 0.0% real-leaf acceptance at 0.80)
   gate1_enabled: false
   gate1_leaf_threshold: 0.80
   energy_threshold: -2.0

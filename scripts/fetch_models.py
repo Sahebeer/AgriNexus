@@ -30,8 +30,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 ARTIFACTS: Dict[str, Dict[str, object]] = {
     "best_model.pth": {
-        "sha256": "9fe3c8c92f1fafdd6e1181ed57784eafb3275b3a05d8c2276dda5a4c06376fd8",
-        "bytes": 1051972329,
+        "sha256": "bfdcb25824bf5dcf52f4eaff9d6bdeec6ba6dc2261ebc480283af9496967673a",
+        "bytes": 350644521,
         "required": True,
     },
     "gate1_model.pth": {
