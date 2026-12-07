@@ -56,6 +56,8 @@ datasets/
 ml/**/checkpoints/
 apps/backend/app/services/vision/models/*.joblib
 ml/datasets/raw/
+ml/runs/audit_cache/
+ml/runs/*/manifest.csv
 
 # Environment Variables & Secrets
 .env

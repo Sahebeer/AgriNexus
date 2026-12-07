@@ -1,0 +1,37 @@
+# AgriNexus AI — Clean Leak-Free Iterative Fine-Tuning Config (Colab T4 / L4 / A100)
+# Trains strictly on ml/runs/clean_split/manifest.csv (0 SHA-256 / 0 dHash / 0 group leakage).
+
+model:
+  name: "agrinexus_disease_v3_convnext_clean"
+  backbone: "convnext_base"
+  gate1_backbone: "mobilenet_v3_small"
+  num_classes: 61
+  image_size: 384
+  drop_path_rate: 0.3
+  pretrained: true
+  class_mapping: "models/disease/class_mapping.json"
+
+training:
+  epochs: 12
+  batch_size: 32
+  aug_severity: "heavy"
+  balanced_sampler: true
+  sampler_power: 0.5         # sqrt-inverse sampling to lift rare PlantDoc/minor classes
+  mixup_alpha: 0.2
+  cutmix_alpha: 1.0
+  cutmix_prob: 0.3
+  label_smoothing: 0.05
+  focal_gamma: 2.0
+  focal_weight: 0.4
+  ce_weight: 0.6
+  layer_lr_decay: 0.85
+  head_lr: 0.0003
+  backbone_lr: 0.00003
+  eta_min: 0.000001
+  weight_decay_backbone: 0.05
+  weight_decay_head: 0.0001
+  grad_clip_norm: 1.0
+  seed: 42
+  amp_dtype: "float16"       # safe on T4, L4, and A100
+  early_stopping_patience: 4
+  early_stopping_min_delta: 0.001
