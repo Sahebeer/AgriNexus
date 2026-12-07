@@ -53,13 +53,13 @@
 | **Completion Time (UTC / Local)** | `2026-12-07T15:51:05Z` (`2026-12-07 21:21:05 +0530`) — elapsed `~20m` (exited cleanly under Exit Condition C) |
 | **Hard Experiment Stop (5h15m)** | `2026-12-07T20:46:17Z` (`2026-12-08 02:16:17 +0530`) |
 | **Final Deadline (5h30m)** | `2026-12-07T21:01:17Z` (`2026-12-08 02:31:17 +0530`) |
-| **Current Phase** | **Phase 5 Complete** (Exit Condition C: Colab BLOCKED after 3/3 probes) |
-| **Iteration Number** | `0` (Disease honest baseline complete; Soil RF candidate complete) |
-| **Colab Runtime Status** | **BLOCKED (3/3 probes failed)** — Drive sync active; self-contained notebook + bundle staged on Drive |
-| **Best Validation Result (Disease)** | Iter 0 `unseen_lab` (N=1,023): Acc `73.12%`, Macro F1 `73.86%`; `field_test` (N=233): Acc `77.25%`, Macro F1 `76.02%` |
+| **Current Phase** | **Phase 4 — Iteration 1 Active on Colab Pro Tesla T4** |
+| **Iteration Number** | `1` (Timing probe complete; launching Iter 1 on clean 0-leakage split) |
+| **Colab Runtime Status** | **CONNECTED (Colab Pro — Tesla T4, 15.64 GB VRAM, 253 GB disk, PyTorch 2.14.1+cu130, timm 1.0.29, albumentations 2.0.8)** at `https://colab.research.google.com/drive/1gOSkwkc4Lex54DOkH7ybWJc1dkhQloPy`. Drive mounted. Timing probe: GPU compute `4.9m/ep @ 224`, `13.3m/ep @ 384`; real 1-ep w/ heavy CPU Albumentations `19.5m/ep` (CPU-bottlenecked) → switching to fast OpenCV/GPU field aug + 224→384 progressive resizing to fit 3 full iterations within deadline. |
+| **Best Validation Result (Disease)** | Timing Probe Ep 1 (0% leaked clean val, N=6,430): Acc `88.48%`, Macro F1 `79.16%` (`lab` `90.48%`/`88.14%`, `field` `54.47%`/`52.93%`) |
 | **Best Result (Soil RF)** | 5-fold CV Acc `99.63% ± 0.21%`; Held-Out Test (N=330) Acc `99.39%`, Macro F1 `99.39%`, Min Recall `93.33%`, ECE `0.0367` |
-| **Last Heartbeat (UTC)** | `2026-12-07T15:51:05Z` |
-| **Next Action** | Await user return to run `MyDrive/agrinexus_training/colab_iterative_training.ipynb` on Colab GPU and decide on 61→48 taxonomy consolidation. |
+| **Last Heartbeat (UTC)** | `2026-12-07T17:02:30Z` |
+| **Next Action** | Run Iteration 1 (`iter1_clean_224_fastaug`, 8 epochs @ 224x224 from clean ImageNet weights, sqrt-balanced sampling, fast field aug, mixup off last 2 epochs) in background on Colab logging to Drive; then progressive-resize fine-tune to 384x384 in Iteration 2. |
 
 ---
 
