@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 1.0,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate answer accurately provides the maximum farmer premium rates for Kharif (2%), Rabi (1.5%), and commercial/horticultural crops (5%) matching the authoritative reference perfectly.",
+  "judge_error": null
+}

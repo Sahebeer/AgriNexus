@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 1.0,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate answer accurately provides the exact nutrient percentages (N, P, K) for Urea, DAP, and MOP as stated in the authoritative reference.",
+  "judge_error": null
+}

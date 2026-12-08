@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 1.0,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate answer accurately and thoroughly provides the recommended fungicide (Tricyclazole 75% WP @ 0.6 g/L or 120 g per acre), correct dosage, and aligns completely with the authoritative refere",
+  "judge_error": null
+}

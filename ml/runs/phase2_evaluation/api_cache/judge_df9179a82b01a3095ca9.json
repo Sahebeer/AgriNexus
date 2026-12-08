@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 1.0,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate accurately provides the names of the recommended chemicals (Propiconazole 25% EC and Tebuconazole 25.9% EC), their exact dosages (1 ml per liter of water, 200 ml per acre), and mentions ",
+  "judge_error": null
+}

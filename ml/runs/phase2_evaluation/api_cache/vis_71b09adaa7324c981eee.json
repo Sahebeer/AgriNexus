@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "tomato",
+    "crop_confidence": 0.98,
+    "disease": "spider_mites",
+    "disease_name": "Tomato Spider Mites (Tetranychus urticae)",
+    "disease_confidence": 0.95,
+    "type": "Pest Infestation",
+    "severity": "Medium",
+    "supported": true,
+    "message": "Definitive diagnosis: Tomato Spider Mites (Tetranychus urticae) at 95% confidence.",
+    "description": "The leaf exhibits fine stippling and yellowing across the upper surface, characteristic of feeding damage by two-spotted spider mites which pierce plant cells to suck sap. Fine webbing may be visible on the underside.",
+    "treatment": "Chemical: Apply Abamectin 1.8% EC at 0.5 ml/L or Spiromesifen 240 SC at 0.6 ml/L. Organic: Spray Neem oil (5 ml/L) or insecticidal potassium salts of fatty acids thoroughly covering leaf undersides.",
+    "prevention": "Maintain adequate soil moisture to reduce plant stress, avoid excessive nitrogen fertilization, encourage beneficial predatory mites (Phytoseiulus persimilis), and monitor regularly using sticky traps.",
+    "top3_predictions": [
+      {
+        "name": "Tomato Spider Mites (Tetranychus urticae)",
+        "confidence": 0.95
+      },
+      {
+        "name": "Tomato Early Blight (Alternaria solani)",
+        "confidence": 0.03
+      },
+      {
+        "name": "Tomato Powdery Mildew",
+        "confidence": 0.02
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 3340.17
+}

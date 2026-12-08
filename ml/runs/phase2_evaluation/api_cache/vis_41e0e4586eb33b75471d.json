@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "citrus",
+    "crop_confidence": 0.95,
+    "disease": "citrus_greening",
+    "disease_name": "Citrus Greening (Huanglongbing / HLB)",
+    "disease_confidence": 0.88,
+    "type": "Bacterial Pathogen (Candidatus Liberibacter asiaticus)",
+    "severity": "High",
+    "supported": true,
+    "message": "Definitive diagnosis: Citrus Greening (Huanglongbing / HLB) at 88% confidence.",
+    "description": "The leaf shows asymmetrical yellowing (chlorosis) and mottled patterns across the blade, characteristic of Citrus Greening disease transmitted by the Asian citrus psyllid.",
+    "treatment": "Chemical: Apply foliar sprays of zinc and manganese micronutrients to temporarily mask symptoms. Control vector with Imidacloprid (0.5 g/L). Organic: Neem oil spray (5 ml/L) for vector control and compost tea application to improve tree vigor.",
+    "prevention": "Remove and destroy infected trees to prevent pathogen spread, use certified disease-free nursery stock, and manage Asian citrus psyllid populations aggressively.",
+    "top3_predictions": [
+      {
+        "name": "Citrus Greening (Huanglongbing / HLB)",
+        "confidence": 0.88
+      },
+      {
+        "name": "Zinc Deficiency",
+        "confidence": 0.08
+      },
+      {
+        "name": "Citrus Canker",
+        "confidence": 0.04
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2527.8
+}

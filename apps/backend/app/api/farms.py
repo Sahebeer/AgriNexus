@@ -108,7 +108,9 @@ class EarthIntelligenceForecastOut(BaseModel):
     crop_stress_index: float
     irrigation_demand_index: float
     disease_risk_index: float
-    yield_trend: float
+    yield_trend: Optional[float] = None
+    yield_forecast_status: str = "uncalibrated"
+    data_classification: str = "estimated"
     soil_fertility_index: float
     explanation: str
     created_at: Any

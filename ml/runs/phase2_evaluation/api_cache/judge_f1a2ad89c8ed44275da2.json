@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 1.0,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate answer accurately provides the low, medium, and high thresholds for available Nitrogen, Phosphorus, and Potassium according to the authoritative reference and retrieved context.",
+  "judge_error": null
+}

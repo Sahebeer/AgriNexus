@@ -85,13 +85,19 @@ def generate_and_save(
     """
     Generate a smart shopping list from crop parameters and persist it to the database.
     """
-    data = generate_shopping_list(
-        crop=payload.crop,
-        farm_size=payload.farm_size,
-        soil_type=payload.soil_type or "",
-        season=payload.season or "",
-        growth_stage=payload.growth_stage or "",
-    )
+    try:
+        data = generate_shopping_list(
+            crop=payload.crop,
+            farm_size=payload.farm_size,
+            soil_type=payload.soil_type or "",
+            season=payload.season or "",
+            growth_stage=payload.growth_stage or "",
+        )
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(exc),
+        )
 
     db_list = ShoppingList(
         user_id=current_user.id,
@@ -117,6 +123,7 @@ def generate_and_save(
             unit_cost=item["unit_cost"],
             total_cost=item["total_cost"],
             is_purchased=False,
+            notes=item.get("notes", ""),
         ))
 
     db.commit()

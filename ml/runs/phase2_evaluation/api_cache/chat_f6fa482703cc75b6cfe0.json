@@ -1,0 +1,23 @@
+{
+  "answer": "Under the Soil Health Card scheme, the standardized fertility rating thresholds for available Nitrogen (N), Phosphorus (P), and Potassium (K) in Indian soils are as follows (source: **Ministry of Agriculture and Farmers Welfare, Govt. of India / Soil Health Card guidelines**):\n\n1. **Available Nitrogen (N) - Alkaline Permanganate Method:**\n   * **Low:** < 280 kg/ha (< 112 kg/acre)\n   * **Medium:** 280 – 560 kg/ha (112 – 224 kg/acre)\n   * **High:** > 560 kg/ha (> 224 kg/acre)\n\n2. **Available Phosphorus (P) - Olsen Method (for neutral to alkaline soils) or Bray's Method:**\n   * **Low:** < 10 kg/ha (< 4 kg/acre)\n   * **Medium:** 10 – 25 kg/ha (4 – 10 kg/acre)\n   * **High:** > 25 kg/ha (> 10 kg/acre)\n\n3. **Available Potassium (K) - Ammonium Acetate Method:**\n   * **Low:** < 108 kg/ha (< 43 kg/acre)\n   * **Medium:** 108 – 280 kg/ha (43 – 112 kg/acre)\n   * **High:** > 280 kg/ha (> 112 kg/acre)\n\n*Note: These generalized thresholds are evaluated against local soil test results on a Soil Health Card to customize fertilizer recommendations for specific crops.*",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": false,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [],
+    "retrieval_latency_ms": 0.0,
+    "context_audit": {
+      "intents": [
+        "soil"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 1276.2
+  }
+}

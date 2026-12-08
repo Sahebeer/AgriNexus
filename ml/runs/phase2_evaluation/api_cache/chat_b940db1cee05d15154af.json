@@ -1,0 +1,39 @@
+{
+  "answer": "Based on verified guidelines from **ICAR-IIWBR (Indian Institute of Wheat and Barley Research)**, the recommended chemical control for yellow rust (stripe rust) in wheat is as follows:\n\n* **Fungicide Options & Dosage:** \n  * Spray **Propiconazole 25% EC** at a concentration of 0.1% (i.e., **1 ml per litre of water**; approximately **200 ml in 200 litres of water per acre**).\n  * **OR** Spray **Tebuconazole 25.9% EC** at **1 ml per litre of water**.\n* **Timing & Conditions:** Apply immediately upon the first symptom detection (bright yellow-orange pustules arranged in linear stripes between leaf veins) during clear, dry weather.",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": true,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [
+      {
+        "kb_id": "wheat_yellow_rust",
+        "score": 12.9684,
+        "source_name": "ICAR-IIWBR (Indian Institute of Wheat and Barley Research)"
+      },
+      {
+        "kb_id": "wheat",
+        "score": 6.5075,
+        "source_name": "ICAR-IIWBR (Indian Institute of Wheat and Barley Research) & MoA&FW Soil Health Card"
+      },
+      {
+        "kb_id": "frost_protection",
+        "score": 5.0816,
+        "source_name": "India Meteorological Department (IMD) Agromet Advisory Services"
+      }
+    ],
+    "retrieval_latency_ms": 0.546,
+    "context_audit": {
+      "intents": [
+        "disease"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 1887.79
+  }
+}

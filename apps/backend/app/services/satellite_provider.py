@@ -69,7 +69,7 @@ class DemoSatelliteProvider(SatelliteProvider):
         center_lat, center_lon = get_polygon_centroid(boundary_coordinates)
 
         zones = partition_farm_into_zones(boundary_coordinates, num_zones=6, crop=crop)
-        barren_parcels = detect_nearby_barren_land(center_lat, center_lon, radius_km=2.0)
+        barren_parcels = detect_nearby_barren_land(center_lat, center_lon, radius_km=2.0, mode="simulation")
 
         # Calculate mean NDVI from zones
         mean_ndvi = round(sum(z["ndvi"] for z in zones) / len(zones), 2)
@@ -197,20 +197,49 @@ class RealSentinel2Provider(SatelliteProvider):
         provenance = {
             "area": "computed (pyproj WGS84 geodesic)",
             "crop": "user input",
-            "zones": "demo", "moisture_index": "demo", "barren_land": "demo",
-            "ai_reasoning": "rule-based on fields above",
+            "zones": "unavailable",
+            "moisture_index": "unavailable",
+            "barren_land": "unavailable",
+            "ai_reasoning": "rule-based on observed fields",
         }
-        if series["status"] != "real":
-            base["source"] = "demo"
-            base["is_demo"] = True
-            base["satellite_source"] = (
-                f"DEMO DATA: real Sentinel-2 unavailable ({series['status']}). "
-                f"{'; '.join(series['notes'][:2])}"
+        # Fetch real ESA WorldCover + multi-date Sentinel-2 barren land screening
+        c_lat, c_lon = base["center"]
+        try:
+            real_barren = detect_nearby_barren_land(c_lat, c_lon, radius_km=1.5, mode="live")
+            base["barren_land"] = real_barren
+            provenance["barren_land"] = (
+                f"esa-worldcover-2021-v200 + multi-date sentinel-2 ({len(real_barren)} candidate parcel(s))"
             )
-            provenance.update({"ndvi_mean": "demo", "growth_history": "demo", "zones": "none (no real scene)"})
-            # Never show the fixed template zones as if they described this field.
+        except Exception as exc:
+            logger.warning("Real barren land screening failed: %s", exc)
+            base["barren_land"] = []
+
+        base["crop_confidence"] = None
+        if series["status"] != "real":
+            # Never silently present demo NDVI/zones as real observations in LIVE mode
+            base["source"] = "unavailable"
+            base["is_demo"] = False
+            base["ndvi_mean"] = None
+            base["moisture_index"] = None
+            base["health_score"] = None
+            base["health_status"] = "Unavailable"
             base["zones"] = []
+            base["growth_history"] = []
+            base["satellite_source"] = (
+                f"Sentinel-2 L2A unavailable ({series['status']}). "
+                f"{'; '.join(series.get('notes', [])[:2])}"
+            )
+            provenance.update({"ndvi_mean": "unavailable", "growth_history": "unavailable", "zones": "unavailable"})
             base["data_provenance"] = provenance
+            base["ai_reasoning"] = generate_ai_farm_reasoning(
+                crop=base["crop"],
+                area_hectares=base["area_hectares"],
+                ndvi_current=None,
+                moisture_score=None,
+                zones=[],
+                barren_parcels=base["barren_land"],
+                provenance=provenance,
+            )
             return base
 
         obs = series["observations"]
@@ -235,6 +264,8 @@ class RealSentinel2Provider(SatelliteProvider):
         zones_real = self._apply_real_zones(base, geom, latest)
         if zones_real:
             provenance["zones"] = f"sentinel-2 per-zone NDVI/NDWI, scene {latest['scene_id']}"
+        else:
+            base["zones"] = []
         ndwi_now = latest.get("ndwi")
         if ndwi_now is not None:
             # NDWI (-1..1) rescaled to 0-100 for the existing tile; it is a canopy/surface
@@ -242,6 +273,9 @@ class RealSentinel2Provider(SatelliteProvider):
             base["moisture_index"] = round((ndwi_now + 1.0) * 50.0, 1)
             base["ndwi"] = round(ndwi_now, 3)
             provenance["moisture_index"] = f"sentinel-2 NDWI {ndwi_now:.2f} rescaled to 0-100"
+        else:
+            base["moisture_index"] = None
+            base["ndwi"] = None
         base["ndvi_mean"] = round(ndvi_now, 3)
         base["growth_history"] = history
         base["growth_stage"] = f"Latest clear scene {latest['date']}"
@@ -250,7 +284,7 @@ class RealSentinel2Provider(SatelliteProvider):
         base["satellite_source"] = (
             f"Sentinel-2 L2A via Element84 Earth Search | scene {latest['scene_id']} "
             f"({latest['date']}) | cloud {latest['scene_cloud_pct']:.1f}% | "
-            f"valid px {latest['valid_pixel_pct']:.0f}% | barren land: demo"
+            f"valid px {latest['valid_pixel_pct']:.0f}% | barren land: ESA WorldCover + S2"
         )
         base["ndvi_provenance"] = {
             "source": latest["source"], "date": latest["date"], "scene_id": latest["scene_id"],
@@ -261,26 +295,23 @@ class RealSentinel2Provider(SatelliteProvider):
                            "health_score": "derived from sentinel-2 NDVI"})
         base["data_provenance"] = provenance
         reasoning = generate_ai_farm_reasoning(
-            crop=base["crop"], area_hectares=base["area_hectares"], ndvi_current=ndvi_now,
-            moisture_score=base["moisture_index"], zones=base["zones"], barren_parcels=base["barren_land"])
-        # Barren-land (and zone figures, if per-zone stats failed) are still synthetic: tag those sentences.
-        demo_words = ("underutilized", "barren", "parcel") + (() if zones_real else ("sector", "zone", "moisture"))
-        for key in ("observed", "inferred", "recommended"):
-            reasoning[key] = [f"[demo layer] {b}" if any(w in b.lower() for w in demo_words) else b
-                              for b in reasoning.get(key, [])]
-        if ndwi_now is not None:
-            reasoning["observed"] = [
-                (f"Sentinel-2 water index (NDWI) is {ndwi_now:.2f}, shown as {base['moisture_index']:.0f}/100 "
-                 f"(negative NDWI = dry canopy/soil surface; not a soil-moisture probe)."
-                 if "root-zone dielectric moisture" in b.lower() else b)
-                for b in reasoning["observed"]]
-        # Keep only the first (NDVI-based) sentence; the rest is derived from demo zones.
-        first = reasoning["summary"].split(f"{ndvi_now:.2f}. ")[0] + f"{ndvi_now:.2f}"
-        reasoning["summary"] = first + (
-            f". Field-mean NDVI is measured by Sentinel-2 ({latest['date']}); "
-            + ("zone colours are per-zone Sentinel-2 NDVI; barren-land layer is still demo data."
-               if zones_real else "zone, moisture and barren-land layers are still demo data."))
+            crop=base["crop"],
+            area_hectares=base["area_hectares"],
+            ndvi_current=ndvi_now,
+            moisture_score=base["moisture_index"],
+            zones=base["zones"] if zones_real else [],
+            barren_parcels=base["barren_land"],
+            provenance=provenance,
+        )
         base["ai_reasoning"] = reasoning
+        base["efficiency_recommendations"] = generate_efficiency_roadmap(
+            crop=base["crop"],
+            area_hectares=base["area_hectares"],
+            ndvi_current=ndvi_now,
+            moisture_score=base["moisture_index"],
+            zones=base["zones"] if zones_real else [],
+            barren_parcels=base["barren_land"],
+        )
         return base
 
     @staticmethod

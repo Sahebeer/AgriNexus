@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "healthy",
+    "crop": "cassava",
+    "crop_confidence": 0.95,
+    "disease": "healthy",
+    "disease_name": "Healthy Cassava Foliage",
+    "disease_confidence": 0.92,
+    "type": "None",
+    "severity": "None",
+    "supported": true,
+    "message": "Foliage healthy: Healthy Cassava Foliage at 92% confidence.",
+    "description": "The cassava canopy shows vibrant green palmate leaves with characteristic reddish petioles and strong structural integrity. No prominent chlorosis, necrosis, or pest symptoms are visible.",
+    "treatment": "Chemical: None required. Organic: Maintain standard soil fertility and organic compost applications.",
+    "prevention": "Ensure proper spacing for airflow, practice crop rotation, and monitor regularly for common pests like spider mites or whiteflies.",
+    "top3_predictions": [
+      {
+        "name": "Healthy Cassava Foliage",
+        "confidence": 0.92
+      },
+      {
+        "name": "Cassava Green Spider Mite Damage",
+        "confidence": 0.06
+      },
+      {
+        "name": "Cassava Mosaic Disease",
+        "confidence": 0.02
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 1685.17
+}

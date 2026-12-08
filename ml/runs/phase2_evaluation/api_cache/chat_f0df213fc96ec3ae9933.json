@@ -1,0 +1,39 @@
+{
+  "answer": "AgriNexus AI आपकी सेवा में है। \n\nपीएम-किसान (PM-KISAN - Pradhan Mantri Kisan Samman Nidhi) योजना के तहत [Ministry of Agriculture & Farmers Welfare, Govt. of India] के सत्यापित नियमों के अनुसार:\n\n- **वार्षिक राशि:** पात्र भूमिधारक किसान परिवारों को **₹6,000 प्रति वर्ष** की प्रत्यक्ष आय सहायता (Direct Income Support) दी जाती है।\n- **किस्तें:** यह राशि **3 समान किस्तों में (हर 4 महीने पर ₹2,000)** सीधे लाभार्थियों के आधार-सीडेड बैंक खातों में डायरेक्ट बेनिफिट ट्रांसफर (DBT) के माध्यम से भेजी जाती है।\n\n**आवश्यक शर्तें:** इसके लाभ के लिए भूमि रिकॉर्ड सीडिंग, आधार-बैंक खाता सीडिंग और e-KYC पूरा होना अनिवार्य है (जिसे pmkisan.gov.in या नजदीki CSC के माध्यम से किया जा सकता है)।\n\nक्या इस योजना या किसी अन्य कृषि विषय से जुड़ा आपका कोई और सवाल है?",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": true,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [
+      {
+        "kb_id": "pm_kisan",
+        "score": 41.5474,
+        "source_name": "Ministry of Agriculture & Farmers Welfare, Govt. of India"
+      },
+      {
+        "kb_id": "pmfby",
+        "score": 4.2183,
+        "source_name": "Ministry of Agriculture & Farmers Welfare — PMFBY Portal"
+      },
+      {
+        "kb_id": "kcc_credit",
+        "score": 3.8605,
+        "source_name": "Reserve Bank of India (RBI) & MoA&FW Modified Interest Subvention Scheme (MISS)"
+      }
+    ],
+    "retrieval_latency_ms": 0.34,
+    "context_audit": {
+      "intents": [
+        "general"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 1033.16
+  }
+}

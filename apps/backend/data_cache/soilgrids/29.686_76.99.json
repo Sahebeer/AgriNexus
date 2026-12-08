@@ -1,0 +1,8 @@
+{
+  "status": "unavailable",
+  "source": "ISRIC SoilGrids 2.0 (maps.isric.org WCS)",
+  "lat": 29.6857,
+  "lon": 76.9905,
+  "reason": "SoilGrids has no valid pixels here (built-up or water mask).",
+  "site_name": "karnal_haryana"
+}

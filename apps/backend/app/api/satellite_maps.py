@@ -139,9 +139,11 @@ def get_nearby_barren_land(
     lat: float = Query(..., description="Center latitude"),
     lon: float = Query(..., description="Center longitude"),
     radius_km: float = Query(2.0, description="Search radius in kilometers"),
+    mode: Optional[str] = Query(None, description="Execution mode: live | replay | simulation"),
     current_user: User = Depends(deps.get_current_active_user),
 ) -> Any:
     """
-    Discovers candidate unutilized or barren land parcels surrounding the specified coordinates.
+    Discovers candidate unutilized or barren land parcels surrounding the specified coordinates
+    using ESA WorldCover 10m + multi-date Sentinel-2 L2A (or explicit simulation mode).
     """
-    return detect_nearby_barren_land(center_lat=lat, center_lon=lon, radius_km=radius_km)
+    return detect_nearby_barren_land(center_lat=lat, center_lon=lon, radius_km=radius_km, mode=mode)

@@ -55,64 +55,80 @@ def parse_gps_coordinates(coords_str: str):
     return None, None
 
 
-def fetch_soilgrids_baseline(lat: float, lon: float) -> dict:
+def fetch_soilgrids_baseline(lat: float, lon: float, mode: Optional[str] = None) -> dict:
     """
-    Queries ISRIC SoilGrids REST API v2.0 to fetch native soil physical attributes.
-    Ref: https://rest.isric.org/soilgrids/v2.0/docs
+    Fetches modeled 0–30 cm soil physical/chemical estimates from ISRIC SoilGrids 2.0 WCS
+    via ``app.services.realdata.soilgrids.get_soil_estimate``.
+
+    Honors explicit DataMode (live | replay | simulation):
+      - Never silently substitutes coordinate-seeded synthetic soil defaults in live/replay mode.
+      - Never invents plant-available N, P, or K values (SoilGrids provides total N in g/kg,
+        not plant-available NPK in mg/kg).
+      - Synthetic defaults are returned ONLY when mode='simulation', explicitly labeled simulated.
     """
-    url = "https://rest.isric.org/soilgrids/v2.0/properties/query"
-    params = {
-        "lat": lat,
-        "lon": lon,
-        "property": ["clay", "silt", "nitrogen", "phh2o", "soc"],
-        "depth": "0-5cm",
-        "value": "mean"
+    from app.services.realdata.soilgrids import get_soil_estimate
+
+    est = get_soil_estimate(lat, lon, mode=mode)
+    status = est.get("status", "unavailable")
+    top = est.get("topsoil_0_30cm") or {}
+
+    if status == "simulated":
+        return {
+            "status": "simulated",
+            "classification": "simulated",
+            "is_simulated": True,
+            "source": est.get("source"),
+            "clay": top.get("clay_pct"),
+            "silt": top.get("silt_pct"),
+            "sand": top.get("sand_pct"),
+            "ph": top.get("ph_h2o"),
+            "organic_carbon": round(top["soc_g_kg"] / 10.0, 2) if top.get("soc_g_kg") is not None else None,
+            "total_nitrogen_g_kg": None,
+            "nitrogen_available_mg_kg": None,
+            "phosphorus_available_mg_kg": None,
+            "potassium_available_mg_kg": None,
+            "texture_class_usda": est.get("texture_class_usda"),
+        }
+
+    if status != "estimated":
+        return {
+            "status": "unavailable",
+            "classification": "unavailable",
+            "is_simulated": False,
+            "source": est.get("source", "ISRIC SoilGrids 2.0 (maps.isric.org WCS)"),
+            "reason": est.get("reason", "SoilGrids estimate unavailable at this location."),
+            "clay": None,
+            "silt": None,
+            "sand": None,
+            "ph": None,
+            "organic_carbon": None,
+            "total_nitrogen_g_kg": None,
+            "nitrogen_available_mg_kg": None,
+            "phosphorus_available_mg_kg": None,
+            "potassium_available_mg_kg": None,
+            "rf_compatibility": est.get("rf_compatibility"),
+        }
+
+    return {
+        "status": "estimated",
+        "classification": "estimated",
+        "is_simulated": False,
+        "source": est.get("source"),
+        "cache": est.get("cache"),
+        "depth_interval": "0-30cm",
+        "clay": top.get("clay_pct"),
+        "silt": top.get("silt_pct"),
+        "sand": top.get("sand_pct"),
+        "ph": top.get("ph_h2o"),
+        "organic_carbon": round(top["soc_g_kg"] / 10.0, 2) if top.get("soc_g_kg") is not None else None,
+        "total_nitrogen_g_kg": top.get("total_nitrogen_g_kg"),
+        # Explicitly None: SoilGrids does not measure plant-available N/P/K required by RandomForest
+        "nitrogen_available_mg_kg": None,
+        "phosphorus_available_mg_kg": None,
+        "potassium_available_mg_kg": None,
+        "texture_class_usda": est.get("texture_class_usda"),
+        "rf_compatibility": est.get("rf_compatibility"),
     }
-    try:
-        res = requests.get(url, params=params, timeout=5)
-        if res.status_code == 200:
-            data = res.json()
-            properties = data.get("properties", {})
-            layers = properties.get("layers", [])
-            result = {}
-            for layer in layers:
-                name = layer.get("name")
-                depths = layer.get("depths", [])
-                if depths:
-                    val = depths[0].get("values", {}).get("mean")
-                    if val is not None:
-                        # Scale back to standard unit (SoilGrids returns mapped ints)
-                        if name == "phh2o":
-                            result["ph"] = val / 10.0
-                        elif name == "soc":
-                            result["organic_carbon"] = val / 10.0  # decigrams/kg -> % approx
-                        elif name == "nitrogen":
-                            result["nitrogen"] = val / 100.0       # cg/kg -> mg/kg
-                        else:
-                            result[name] = float(val)
-            # Fill missing
-            seed_factor = abs(int(lat * 100 + lon * 100))
-            for k, fallback in SOILGRIDS_FALLBACK.items():
-                if k not in result:
-                    if k == "ph":
-                        result[k] = round(fallback + (seed_factor % 11 - 5) / 10.0, 1)
-                    elif k == "nitrogen":
-                        result[k] = fallback + (seed_factor % 21 - 10)
-                    elif k == "organic_carbon":
-                        result[k] = round(fallback + (seed_factor % 5 - 2) / 10.0, 2)
-                    else:
-                        result[k] = fallback
-            return result
-        else:
-            raise ValueError(f"SoilGrids returned status code {res.status_code}")
-    except Exception as e:
-        logger.warning(f"SoilGrids query failed, using baseline: {e}")
-        seed_factor = abs(int(lat * 100 + lon * 100))
-        fb = SOILGRIDS_FALLBACK.copy()
-        fb["ph"] = round(fb["ph"] + (seed_factor % 11 - 5) / 10.0, 1)  # -0.5 to +0.5
-        fb["nitrogen"] = fb["nitrogen"] + (seed_factor % 21 - 10)  # -10 to +10
-        fb["organic_carbon"] = round(fb["organic_carbon"] + (seed_factor % 5 - 2) / 10.0, 2)
-        return fb
 
 
 def fetch_openmeteo_agro_data(lat: float, lon: float) -> dict:
@@ -262,14 +278,26 @@ def resolve_state_from_gps(lat: float, lon: float) -> Optional[str]:
         return best_state
     return None
 
-def ingest_automated_farm_data(db: Session, farm_id: int) -> SatelliteObservation:
+def ingest_automated_farm_data(
+    db: Session,
+    farm_id: int,
+    mode: Optional[str] = None,
+) -> Optional[SatelliteObservation]:
     """
-    Core pipeline function:
-    1. Fetches coordinates, crop parameters, and sowing info from Database.
-    2. Gathers downscaled soil chemistry & weather telemetry from remote open APIs.
-    3. Auto-creates/seeds missing SoilReports to ensure central source of truth (DEMO users only).
-    4. Calculates Sentinel-2 vegetation curves and caches observations.
+    Core telemetry ingestion pipeline:
+    1. Fetches coordinates, boundary, crop parameters, and sowing info from Database.
+    2. In LIVE/REPLAY mode: retrieves real Sentinel-2 L2A historical NDVI/NDWI via
+       `app.services.realdata.sentinel2` (Element84 Earth Search STAC, cloud-masked, cached).
+       Never silently substitutes synthetic curves when real imagery is unavailable.
+    3. In explicit SIMULATION mode: uses the synthetic DAS growth curve and explicitly
+       tags `source="simulated"`.
     """
+    from app.services.realdata.provenance import DataMode, resolve_data_mode
+    from app.services.realdata.geometry import parse_field_geometry
+    from app.services.realdata.sentinel2 import get_vegetation_series
+    from shapely.geometry import box
+
+    active_mode = resolve_data_mode(mode)
     farm = db.query(Farm).filter(Farm.id == farm_id).first()
     if not farm:
         raise ValueError(f"Farm ID {farm_id} does not exist.")
@@ -278,115 +306,123 @@ def ingest_automated_farm_data(db: Session, farm_id: int) -> SatelliteObservatio
     is_demo = is_demo_user(user)
 
     lat, lon = parse_gps_coordinates(farm.gps_coordinates)
-    
-    # If no coordinates and it is NOT a demo account, do not auto-seed or resolve anything!
-    if lat is None or lon is None:
-        if not is_demo:
-            logger.info(f"Skipping automated telemetry ingestion for non-demo Farm ID {farm_id} due to missing GPS coordinates.")
-            return None
-        
-        # Resolve state centroid coordinates for fallback for demo users
-        from app.services.weather import STATE_COORDINATES
-        normalized_state = farm.state.strip().title() if farm.state else "Punjab"
-        if normalized_state in STATE_COORDINATES:
-            lat, lon = STATE_COORDINATES[normalized_state]
-        else:
-            lat, lon = 30.9012, 75.8568  # default Ludhiana base coordinates for demo fallbacks
-
-    # 1. Fetch SoilGrids and Open-Meteo
-    soil_base = fetch_soilgrids_baseline(lat, lon)
-    weather_base = fetch_openmeteo_agro_data(lat, lon)
-
-    # 2. Check if a recent SoilReport exists.
-    recent_report = (
-        db.query(SoilReport)
-        .filter(SoilReport.farm_id == farm_id)
-        .order_by(SoilReport.test_date.desc())
-        .first()
-    )
-
-    # ONLY auto-seed missing SoilReports for DEMO accounts!
-    if not recent_report and is_demo:
-        texture_map = "Loamy"
-        if soil_base.get("clay", 25.0) > 35:
-            texture_map = "Clayey"
-        elif soil_base.get("sand", 35.0) > 50:
-            texture_map = "Sandy"
-
-        # Calculate deterministic pseudo-random values based on GPS coordinates
-        seed_factor = abs(int(lat * 10000 + lon * 10000))
-        ph = round(6.0 + (seed_factor % 15) / 10.0, 1)
-        nitrogen = round(110.0 + (seed_factor % 50), 1)
-        phosphorus = round(20.0 + (seed_factor % 20), 1)
-        potassium = round(120.0 + (seed_factor % 100), 1)
-        organic_carbon = round(0.4 + (seed_factor % 4) / 10.0, 2)
-        soil_moisture = round(15.0 + (seed_factor % 15), 1)
-        temperature = round(20.0 + (seed_factor % 10), 1)
-        humidity = round(50.0 + (seed_factor % 30), 1)
-
-        recent_report = SoilReport(
-            farm_id=farm_id,
-            ph=soil_base.get("ph", ph),
-            nitrogen=soil_base.get("nitrogen", nitrogen),
-            phosphorus=phosphorus,
-            potassium=potassium,
-            organic_carbon=soil_base.get("organic_carbon", organic_carbon),
-            soil_moisture=weather_base.get("soil_moisture", soil_moisture),
-            electrical_conductivity=round(0.8 + (seed_factor % 10) / 10.0, 1),
-            temperature=weather_base.get("temperature", temperature),
-            humidity=humidity,
-            soil_texture=texture_map,
-            test_date=date.today(),
-            source="lab",  # automated lab reference data
-        )
-        db.add(recent_report)
-        db.commit()
-
-    # 3. Compute current satellite metrics (Sentinel Hub Process/Statistical API with cloud masking)
-    ndvi, ndwi = None, None
+    geom = None
     if farm.boundary_geojson:
         try:
-            poly = json.loads(farm.boundary_geojson)
-            if isinstance(poly, dict) and "type" in poly and "coordinates" in poly:
-                telemetry = fetch_sentinelhub_telemetry(poly)
-                if telemetry:
-                    ndvi, ndwi = telemetry
-                    logger.info(f"Successfully fetched Sentinel Hub satellite stats for farm {farm.name}: NDVI={ndvi}, NDWI={ndwi}")
+            geom = parse_field_geometry(farm.boundary_geojson)
         except Exception as e:
-            logger.warning(f"Failed to parse boundary GeoJSON or query Sentinel Hub: {e}")
+            logger.warning("Invalid boundary_geojson for farm %s: %s", farm_id, e)
 
-    # Fallback to crop growth curve model if real imagery could not be queried
-    if ndvi is None or ndwi is None:
+    if geom is None and lat is not None and lon is not None:
+        # ~150m box around GPS point for Sentinel-2 extraction
+        d_lat = 150.0 / 111320.0
+        d_lon = 150.0 / max(111320.0 * math.cos(math.radians(lat)), 1e-6)
+        geom = box(lon - d_lon, lat - d_lat, lon + d_lon, lat + d_lat)
+
+    # Explicit SIMULATION mode ONLY
+    if active_mode == DataMode.SIMULATION:
         ndvi, ndwi = compute_satellite_indices(farm.current_crop, farm.sowing_date)
-        logger.info(f"Resolved indices using crop growth curve model for farm {farm.name}: NDVI={ndvi}, NDWI={ndwi}")
-
-    # 4. Save to observations database (prevent duplicates for same day)
-    existing_obs = (
-        db.query(SatelliteObservation)
-        .filter(
-            SatelliteObservation.farm_id == farm_id,
-            SatelliteObservation.observation_date == date.today()
+        existing_obs = (
+            db.query(SatelliteObservation)
+            .filter(
+                SatelliteObservation.farm_id == farm_id,
+                SatelliteObservation.observation_date == date.today(),
+                SatelliteObservation.source == "simulated",
+            )
+            .first()
         )
-        .first()
-    )
-
-    if existing_obs:
-        existing_obs.ndvi = ndvi
-        existing_obs.ndwi = ndwi
-        db.commit()
-        return existing_obs
-    else:
+        if existing_obs:
+            existing_obs.ndvi = ndvi
+            existing_obs.ndwi = ndwi
+            db.commit()
+            return existing_obs
         obs = SatelliteObservation(
             farm_id=farm_id,
             observation_date=date.today(),
             ndvi=ndvi,
             ndwi=ndwi,
-            cloud_cover=5.0,
-            source="cdse_sentinel2"
+            cloud_cover=0.0,
+            source="simulated",
+            satellite="Sentinel-2 (SIMULATION)",
+            processing_status="simulated",
         )
         db.add(obs)
         db.commit()
         return obs
+
+    if geom is None:
+        logger.info("No boundary or GPS coordinates for farm %s; real Sentinel-2 ingestion skipped.", farm_id)
+        return None
+
+    # LIVE or REPLAY mode: reuse real Sentinel-2 pipeline
+    if active_mode == DataMode.REPLAY:
+        # Query only existing real cached observations in DB
+        return (
+            db.query(SatelliteObservation)
+            .filter(
+                SatelliteObservation.farm_id == farm_id,
+                SatelliteObservation.ndvi.isnot(None),
+                SatelliteObservation.source != "simulated",
+            )
+            .order_by(SatelliteObservation.observation_date.desc())
+            .first()
+        )
+
+    # LIVE mode: fetch real historical Sentinel-2 L2A time series
+    try:
+        series = get_vegetation_series(geom, farm_id=farm_id, db=db)
+    except Exception as e:
+        logger.warning("Real Sentinel-2 series fetch failed for farm %s: %s", farm_id, e)
+        series = {"status": "error", "observations": []}
+
+    real_obs_list = series.get("observations") or []
+    if series.get("status") != "real" or not real_obs_list:
+        logger.info("No real Sentinel-2 observations available for farm %s (no synthetic fallback).", farm_id)
+        return None
+
+    latest_saved: Optional[SatelliteObservation] = None
+    for item in real_obs_list[-12:]:
+        obs_dt = date.fromisoformat(item["date"])
+        ndvi_val = item["ndvi"]["mean"]
+        ndwi_val = item.get("ndwi")
+        cloud_val = float(item.get("scene_cloud_pct") or 0.0)
+        scene_id = item.get("scene_id")
+
+        existing_obs = (
+            db.query(SatelliteObservation)
+            .filter(
+                SatelliteObservation.farm_id == farm_id,
+                SatelliteObservation.observation_date == obs_dt,
+                SatelliteObservation.source == "sentinel-2-l2a",
+            )
+            .first()
+        )
+        if existing_obs:
+            existing_obs.ndvi = ndvi_val
+            existing_obs.ndwi = ndwi_val
+            existing_obs.cloud_cover = cloud_val
+            existing_obs.raw_asset_reference = scene_id
+            latest_saved = existing_obs
+        else:
+            new_obs = SatelliteObservation(
+                farm_id=farm_id,
+                observation_date=obs_dt,
+                ndvi=ndvi_val,
+                ndwi=ndwi_val,
+                cloud_cover=cloud_val,
+                source="sentinel-2-l2a",
+                satellite="Sentinel-2 L2A",
+                acquisition_date=obs_dt,
+                processing_status="calibrated_boa_scl_masked",
+                raw_asset_reference=scene_id,
+            )
+            db.add(new_obs)
+            latest_saved = new_obs
+
+    db.commit()
+    if latest_saved:
+        db.refresh(latest_saved)
+    return latest_saved
 
 def get_sentinelhub_token() -> Optional[str]:
     client_id = os.getenv("SENTINEL_HUB_CLIENT_ID")

@@ -1,0 +1,39 @@
+{
+  "answer": "Namaste! Main AgriNexus AI hoon, aapka precision agronomy advisor. Aapke sawaal ka jawaab Ministry of Agriculture & Farmers Welfare (MoA&FW) Fertilizer Control aur ICAR-STCR guidelines ke verified facts ke anusaar neeche diya gaya hai:\n\n1. **Urea (Neem-Coated Urea):** \n   - Isme **46% Nitrogen (N)** hoti hai. (Source: MoA&FW Fertilizer Control & ICAR-STCR Guidelines)\n   - *Note:* Yeh nitrification ko dheema karta hai aur leaching ya volatilization se hone wale nuksaan ko ghataata hai.\n\n2. **DAP (Diammonium Phosphate):** \n   - Isme **18% Nitrogen (N)** aur **46% Phosphorus ($P_2O_5$)** hoti hai. (Source: MoA&FW Fertilizer Control & ICAR-STCR Guidelines)\n   - *Note:* Isko aam taur par buwaai (basal dose) ke samay jadon ke paas diya jata hai.\n\n3. **MOP (Muriate of Potash):** \n   - Isme **60% Potassium ($K_2O$)** hota hai. (Source: MoA&FW Fertilizer Control & ICAR-STCR Guidelines)\n   - *Note:* Yeh drought (\nsookhe) se ladne ki taakat, tano ki mazbooti aur daano/mewon ki quality ko behtar banata hai.\n\nAgar aapko kisi khaas fasal ke liye inke istemal ya dosage ke baare mein kuch aur poochna ho, toh zaroor batayein!",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": true,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [
+      {
+        "kb_id": "fertilizer",
+        "score": 30.4797,
+        "source_name": "MoA&FW Fertilizer Control & ICAR-STCR Guidelines"
+      },
+      {
+        "kb_id": "organic_farming",
+        "score": 8.0261,
+        "source_name": "National Centre for Organic and Natural Farming (NCONF) & PKVY"
+      },
+      {
+        "kb_id": "heatwave_advisory",
+        "score": 6.9437,
+        "source_name": "IMD AgroMet & ICAR-IIWBR Heat Stress Advisories"
+      }
+    ],
+    "retrieval_latency_ms": 0.39,
+    "context_audit": {
+      "intents": [
+        "soil"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 2395.27
+  }
+}

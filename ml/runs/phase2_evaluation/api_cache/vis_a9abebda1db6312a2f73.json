@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "cassava",
+    "crop_confidence": 0.95,
+    "disease": "cassava_brown_streak_disease",
+    "disease_name": "Cassava Brown Streak Disease (CBSD)",
+    "disease_confidence": 0.88,
+    "type": "Viral Pathogen",
+    "severity": "Medium",
+    "supported": true,
+    "message": "Definitive diagnosis: Cassava Brown Streak Disease (CBSD) at 88% confidence.",
+    "description": "Cassava Brown Streak Disease is caused by ipomoviruses transmitted by whiteflies and infected planting materials. It leads to characteristic chlorosis along the leaf veins and necrotic brown lesions on stems and tubers.",
+    "treatment": "Chemical: Apply insecticidal sprays (e.g., Imidacloprid at 0.5 g/L) to control whitefly vector populations. Organic: Spray neem oil (5 ml/L) weekly to deter whiteflies and manage vector spreading.",
+    "prevention": "Use certified disease-free planting stems, rogue out symptomatic plants immediately, and plant resistant cassava cultivars.",
+    "top3_predictions": [
+      {
+        "name": "Cassava Brown Streak Disease (CBSD)",
+        "confidence": 0.88
+      },
+      {
+        "name": "Cassava Mosaic Disease (CMD)",
+        "confidence": 0.08
+      },
+      {
+        "name": "Cassava Bacterial Blight",
+        "confidence": 0.04
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2169.15
+}

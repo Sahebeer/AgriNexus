@@ -1,0 +1,23 @@
+{
+  "answer": "Namaste! Main AgriNexus AI hoon, aapka precision agronomy aur agricultural schemes advisor. \n\nPradhan Mantri Fasal Bima Yojana (PMFBY) ke tahat kisanon ko jo premium dena hota hai, uske niyam **CACP (Commission for Agricultural Costs and Prices)** aur **Ministry of Agriculture & Farmers Welfare** dwara nirdharit kiye gaye hain. Iske anusar kisanon ke liye premium rates is prakar hain:\n\n1. **Kharif Crops (Kharif faslein):** Sabhi kharif faslon ke liye kisanon ko kul beeme (sum insured) ka **2%** premium dena hota hai.\n2. **Rabi Crops (Rabi faslein):** Sabhi rabi faslon ke liye kisanon ko kul beeme (sum insured) ka **1.5%** premium dena hota hai.\n3. **Commercial & Horticultural Crops (Vyavsayik aur Bagwani faslein):** Inke liye kisanon ko kul beeme ka **5%** premium dena hota hai.\n\nBaki ka bacha hua premium ka bhugtan kendra aur rajya sarkar dwara subsidy ke roop mein kiya jata hai taaki kisanon par aarthik bojh kam ho sake. \n\nKya aapko apni kisi vishesh fasl ke liye PMFBY ke tahat sum insured ya application process ke baare mein aur jaankari chahiye?",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": false,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [],
+    "retrieval_latency_ms": 0.0,
+    "context_audit": {
+      "intents": [
+        "finance"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 1475.67
+  }
+}

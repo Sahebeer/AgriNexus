@@ -1,0 +1,83 @@
+{
+  "split": "val_only_disjoint_from_test",
+  "seed": 42,
+  "n_val": 200,
+  "standalone_val_acc_pct": 92.0,
+  "lab_val_acc_pct": 97.5,
+  "field_val_acc_pct": 83.75,
+  "mean_latency_ms": 158.17,
+  "threshold_sweep": [
+    {
+      "threshold": 0.5,
+      "accepted_count": 194,
+      "routed_to_gemini_count": 6,
+      "fallback_rate_pct": 3.0,
+      "convnext_acc_above_tau_pct": 92.27,
+      "errors_captured_for_gemini_pct": 6.25,
+      "errors_missed_above_tau": 15
+    },
+    {
+      "threshold": 0.6,
+      "accepted_count": 189,
+      "routed_to_gemini_count": 11,
+      "fallback_rate_pct": 5.5,
+      "convnext_acc_above_tau_pct": 93.12,
+      "errors_captured_for_gemini_pct": 18.75,
+      "errors_missed_above_tau": 13
+    },
+    {
+      "threshold": 0.7,
+      "accepted_count": 185,
+      "routed_to_gemini_count": 15,
+      "fallback_rate_pct": 7.5,
+      "convnext_acc_above_tau_pct": 94.05,
+      "errors_captured_for_gemini_pct": 31.25,
+      "errors_missed_above_tau": 11
+    },
+    {
+      "threshold": 0.75,
+      "accepted_count": 182,
+      "routed_to_gemini_count": 18,
+      "fallback_rate_pct": 9.0,
+      "convnext_acc_above_tau_pct": 93.96,
+      "errors_captured_for_gemini_pct": 31.25,
+      "errors_missed_above_tau": 11
+    },
+    {
+      "threshold": 0.8,
+      "accepted_count": 179,
+      "routed_to_gemini_count": 21,
+      "fallback_rate_pct": 10.5,
+      "convnext_acc_above_tau_pct": 94.41,
+      "errors_captured_for_gemini_pct": 37.5,
+      "errors_missed_above_tau": 10
+    },
+    {
+      "threshold": 0.85,
+      "accepted_count": 176,
+      "routed_to_gemini_count": 24,
+      "fallback_rate_pct": 12.0,
+      "convnext_acc_above_tau_pct": 94.32,
+      "errors_captured_for_gemini_pct": 37.5,
+      "errors_missed_above_tau": 10
+    },
+    {
+      "threshold": 0.9,
+      "accepted_count": 172,
+      "routed_to_gemini_count": 28,
+      "fallback_rate_pct": 14.0,
+      "convnext_acc_above_tau_pct": 95.35,
+      "errors_captured_for_gemini_pct": 50.0,
+      "errors_missed_above_tau": 8
+    },
+    {
+      "threshold": 0.95,
+      "accepted_count": 166,
+      "routed_to_gemini_count": 34,
+      "fallback_rate_pct": 17.0,
+      "convnext_acc_above_tau_pct": 96.39,
+      "errors_captured_for_gemini_pct": 62.5,
+      "errors_missed_above_tau": 6
+    }
+  ]
+}

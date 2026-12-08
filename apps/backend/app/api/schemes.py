@@ -26,6 +26,11 @@ class MatchResponse(BaseModel):
     documents: List[str]
     helpline: str = ""
     portal_url: str = ""
+    source_reference: str = ""
+    last_verified: str = ""
+    eligibility_status: str = "potentially_eligible"
+    disclaimer: str = ""
+    additional_conditions: List[str] = []
     checklist: List[CriterionMatch]
     match_score: int
 

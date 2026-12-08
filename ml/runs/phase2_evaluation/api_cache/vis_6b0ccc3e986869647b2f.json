@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "peach",
+    "crop_confidence": 0.92,
+    "disease": "peach_shot_hole",
+    "disease_name": "Peach Shot Hole / Bacterial Canker (Stnerocarpella / Xanthomonas)",
+    "disease_confidence": 0.88,
+    "type": "Bacterial/Fungal Complex",
+    "severity": "Medium",
+    "supported": true,
+    "message": "Definitive diagnosis: Peach Shot Hole / Bacterial Canker (Stnerocarpella / Xanthomonas) at 88% confidence.",
+    "description": "The peach leaf displays circular necrotic spots with surrounding chlorotic halos, characteristic of shot-hole disease or bacterial spot, where infected tissue drops out leaving characteristic perforations.",
+    "treatment": "Chemical: Apply copper-based bactericides (e.g., Copper Hydroxide 2.0 g/L) during dormant and early spring periods. Organic: Use neem oil or Bacillus subtilis sprays to suppress bacterial and fungal activity.",
+    "prevention": "Prune infected twigs during dry weather, ensure good orchard ventilation, and clear fallen leaves to reduce overwintering inoculum.",
+    "top3_predictions": [
+      {
+        "name": "Peach Shot Hole / Bacterial Spot",
+        "confidence": 0.88
+      },
+      {
+        "name": "Peach Leaf Curl",
+        "confidence": 0.08
+      },
+      {
+        "name": "Healthy Peach Foliage",
+        "confidence": 0.04
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 1527.98
+}

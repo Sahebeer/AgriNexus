@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "tomato",
+    "crop_confidence": 0.98,
+    "disease": "yellow_leaf_curl",
+    "disease_name": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+    "disease_confidence": 0.96,
+    "type": "Viral Pathogen",
+    "severity": "High",
+    "supported": true,
+    "message": "Definitive diagnosis: Tomato Yellow Leaf Curl Virus (TYLCV) at 96% confidence.",
+    "description": "Tomato Yellow Leaf Curl Virus (TYLCV) is a severe begomovirus transmitted by the silverleaf whitefly (Bemisia tabaci). Infected tomato plants exhibit pronounced upward curling of leaves, severe stunting, yellowing along leaf margins, and significant reduction in fruit yield due to flower drop.",
+    "treatment": "Chemical: Apply insecticides targeting whitefly vectors such as Imidacloprid (0.5 g/L) or Acetamiprid (0.2 g/L) to suppress vector populations. Note that antiviral chemicals are ineffective once the plant is infected; treatment focuses on vector control.",
+    "prevention": "Use virus-resistant tomato varieties, install insect-proof netting in greenhouses, deploy yellow sticky traps for whitefly monitoring, and remove and destroy infected crop debris immediately.",
+    "top3_predictions": [
+      {
+        "name": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+        "confidence": 0.96
+      },
+      {
+        "name": "Tomato Mosaic Virus (ToMV)",
+        "confidence": 0.03
+      },
+      {
+        "name": "Tomato Spotted Wilt Virus (TSWV)",
+        "confidence": 0.01
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2646.93
+}

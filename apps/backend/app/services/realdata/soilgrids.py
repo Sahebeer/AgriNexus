@@ -20,13 +20,20 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
+from app.services.realdata.provenance import DataClassification, DataMode, resolve_data_mode
+
 logger = logging.getLogger(__name__)
+
+SOILGRIDS_DISK_CACHE_DIR = Path(__file__).resolve().parents[3] / "data_cache" / "soilgrids"
+MAX_NEAREST_CACHE_KM = 5.0
 
 WCS_URL = "https://maps.isric.org/mapserv"
 SOURCE_LABEL = "ISRIC SoilGrids 2.0 (maps.isric.org WCS)"
@@ -213,31 +220,196 @@ def fetch_soil_estimate(lat: float, lon: float) -> Dict[str, Any]:
     }
 
 
-def get_soil_estimate(lat: float, lon: float, db=None) -> Dict[str, Any]:
-    """Cached (SoilGrids is a static product, so no TTL)."""
+def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def load_cached_soil_estimate_from_disk(
+    lat: float,
+    lon: float,
+    max_distance_km: float = MAX_NEAREST_CACHE_KM,
+    cache_dir: Optional[Path] = None,
+) -> Optional[Dict[str, Any]]:
+    """Lookup a cached real historical ISRIC SoilGrids 2.0 WCS snapshot on disk within max_distance_km."""
+    base = cache_dir or SOILGRIDS_DISK_CACHE_DIR
+    if not base.exists():
+        return None
+    best: Optional[Tuple[float, Dict[str, Any]]] = None
+    for fpath in sorted(base.glob("*.json")):
+        try:
+            payload = json.loads(fpath.read_text(encoding="utf-8"))
+            if payload.get("status") != "estimated":
+                continue
+            plat, plon = float(payload["lat"]), float(payload["lon"])
+            dist = _haversine_km(lat, lon, plat, plon)
+            if dist <= max_distance_km and (best is None or dist < best[0]):
+                best = (dist, payload)
+        except Exception:
+            continue
+    if best is None:
+        return None
+    dist_km, payload = best
+    copy_payload = dict(payload)
+    copy_payload["cache"] = "disk_hit"
+    copy_payload["cache_distance_km"] = round(dist_km, 3)
+    return copy_payload
+
+
+def check_rf_feature_compatibility(soil_estimate: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Verify measurement units, depth intervals, and feature compatibility between an
+    ISRIC SoilGrids 2.0 modeled estimate and the Crop Recommendation RandomForest model.
+
+    The Soil RandomForest requires 7 features:
+      N (plant-available mg/kg), P (mg/kg), K (mg/kg), ph, temperature (°C), humidity (%), rainfall (mm).
+    ISRIC SoilGrids 2.0 provides modeled 0–30 cm pH (H2O), SOC (g/kg), texture (%), bulk density,
+    CEC, and TOTAL soil nitrogen (g/kg) — NOT plant-available N, P, or K in mg/kg.
+    """
+    top = soil_estimate.get("topsoil_0_30cm") or {}
+    units = soil_estimate.get("units") or {}
+    issues: List[str] = []
+    compatible_features: Dict[str, Any] = {}
+
+    if top.get("ph_h2o") is not None:
+        compatible_features["ph"] = {
+            "value": top["ph_h2o"],
+            "unit": units.get("ph_h2o", "pH"),
+            "depth": "0-30cm",
+            "classification": "estimated",
+        }
+    else:
+        issues.append("pH (ph_h2o) unavailable from SoilGrids.")
+
+    issues.append(
+        "SoilGrids reports total_nitrogen (g/kg), NOT plant-available N (mg/kg); do NOT substitute into RandomForest N."
+    )
+    issues.append(
+        "SoilGrids does NOT provide plant-available Phosphorus (P) or Potassium (K); lab soil test is mandatory for RF inference."
+    )
+
+    return {
+        "rf_ready": False,
+        "compatible_features": compatible_features,
+        "missing_required_features": ["N (available mg/kg)", "P (available mg/kg)", "K (available mg/kg)", "temperature", "humidity", "rainfall"],
+        "depth_interval": "0-30cm (depth-weighted from 0-5, 5-15, 15-30cm)",
+        "is_lab_measurement": False,
+        "classification": DataClassification.ESTIMATED.value if soil_estimate.get("status") == "estimated" else DataClassification.UNAVAILABLE.value,
+        "compatibility_issues": issues,
+    }
+
+
+def _simulated_soil_baseline(lat: float, lon: float) -> Dict[str, Any]:
+    """Explicitly labeled coordinate-seeded synthetic soil profile ONLY for SIMULATION mode."""
+    seed_factor = abs(int(lat * 100 + lon * 100))
+    return {
+        "status": "simulated",
+        "classification": DataClassification.SIMULATED.value,
+        "is_simulated": True,
+        "source": "agrinexus_synthetic_simulation",
+        "lat": round(lat, 3),
+        "lon": round(lon, 3),
+        "topsoil_0_30cm": {
+            "ph_h2o": round(6.4 + (seed_factor % 11 - 5) / 10.0, 1),
+            "soc_g_kg": round(6.0 + (seed_factor % 5 - 2), 2),
+            "clay_pct": 25.0,
+            "silt_pct": 40.0,
+            "sand_pct": 35.0,
+            "total_nitrogen_g_kg": None,
+        },
+        "texture_class_usda": "loam",
+        "suggested_app_texture": "Loamy",
+        "notes": ["SYNTHETIC SIMULATION MODE ONLY: Do not use for real agronomy or RandomForest inference."],
+        "fetched_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def get_soil_estimate(lat: float, lon: float, db=None, mode: Optional[str] = None) -> Dict[str, Any]:
+    """
+    Retrieve ISRIC SoilGrids 2.0 estimate honoring explicit DataMode:
+      - simulation: returns explicitly labeled synthetic profile.
+      - replay: reads strictly from DB or disk cache of real historical SoilGrids WCS snapshots.
+      - live (default): checks DB cache -> disk cache -> live ISRIC SoilGrids 2.0 WCS;
+                        returns explicit 'unavailable' if unreachable (NEVER silent synthetic fallback).
+    """
+    active_mode = resolve_data_mode(mode)
+    lat_r, lon_r = round(lat, 3), round(lon, 3)
+
+    if active_mode == DataMode.SIMULATION:
+        return _simulated_soil_baseline(lat_r, lon_r)
+
     from app.models.vegetation import SoilEstimateCache
     from app.db.database import SessionLocal
 
-    lat_r, lon_r = round(lat, 3), round(lon, 3)
     own = db is None
     db = db or SessionLocal()
     try:
-        hit = db.query(SoilEstimateCache).filter(SoilEstimateCache.lat == lat_r,
-                                                 SoilEstimateCache.lon == lon_r).first()
+        hit = db.query(SoilEstimateCache).filter(
+            SoilEstimateCache.lat == lat_r,
+            SoilEstimateCache.lon == lon_r,
+        ).first()
         if hit:
             payload = json.loads(hit.payload)
             payload["cache"] = "hit"
+            payload.setdefault("classification", DataClassification.ESTIMATED.value)
+            payload["is_simulated"] = False
+            payload["rf_compatibility"] = check_rf_feature_compatibility(payload)
             return payload
+
+        disk_hit = load_cached_soil_estimate_from_disk(lat_r, lon_r)
+        if disk_hit is not None:
+            disk_hit.setdefault("classification", DataClassification.ESTIMATED.value)
+            disk_hit["is_simulated"] = False
+            disk_hit["rf_compatibility"] = check_rf_feature_compatibility(disk_hit)
+            return disk_hit
+
+        if active_mode == DataMode.REPLAY:
+            return {
+                "status": "unavailable",
+                "classification": DataClassification.UNAVAILABLE.value,
+                "is_simulated": False,
+                "source": SOURCE_LABEL,
+                "lat": lat_r,
+                "lon": lon_r,
+                "cache": "miss",
+                "reason": "No cached real historical SoilGrids snapshot available in replay mode.",
+            }
+
         payload = fetch_soil_estimate(lat_r, lon_r)
+        payload["is_simulated"] = False
+        payload["classification"] = (
+            DataClassification.ESTIMATED.value
+            if payload.get("status") == "estimated"
+            else DataClassification.UNAVAILABLE.value
+        )
+        payload["rf_compatibility"] = check_rf_feature_compatibility(payload)
         if payload["status"] == "estimated":
             db.add(SoilEstimateCache(lat=lat_r, lon=lon_r, payload=json.dumps(payload)))
             db.commit()
+            try:
+                SOILGRIDS_DISK_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                (SOILGRIDS_DISK_CACHE_DIR / f"{lat_r}_{lon_r}.json").write_text(
+                    json.dumps(payload, indent=2), encoding="utf-8"
+                )
+            except Exception:
+                pass
         payload["cache"] = "miss"
         return payload
     except Exception as exc:
         logger.warning("soilgrids_failed: %s", exc)
-        return {"status": "unavailable", "source": SOURCE_LABEL, "lat": lat_r, "lon": lon_r,
-                "reason": f"SoilGrids request failed: {exc}"}
+        return {
+            "status": "unavailable",
+            "classification": DataClassification.UNAVAILABLE.value,
+            "is_simulated": False,
+            "source": SOURCE_LABEL,
+            "lat": lat_r,
+            "lon": lon_r,
+            "reason": f"SoilGrids request failed: {exc}",
+        }
     finally:
         if own:
             db.close()

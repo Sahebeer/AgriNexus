@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "healthy",
+    "crop": "soybean",
+    "crop_confidence": 0.99,
+    "disease": "healthy",
+    "disease_name": "Healthy",
+    "disease_confidence": 0.99,
+    "type": "None",
+    "severity": "None",
+    "supported": true,
+    "message": "Foliage healthy: Healthy at 99% confidence.",
+    "description": "The soybean leaves appear vibrant green, fully turgid, and show no signs of chlorosis, necrosis, lesions, or pest damage.",
+    "treatment": "Chemical: None required. Organic: None required.",
+    "prevention": "Maintain standard agronomic practices, crop rotation, and balanced soil fertility to sustain plant health.",
+    "top3_predictions": [
+      {
+        "name": "Healthy",
+        "confidence": 0.99
+      },
+      {
+        "name": "Soybean Downy Mildew",
+        "confidence": 0.005
+      },
+      {
+        "name": "Soybean Frogeye Leaf Spot",
+        "confidence": 0.005
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2859.91
+}

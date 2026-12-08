@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 1.0,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate answer accurately states the premium rates for Kharif (2.0%) and Rabi (1.5%) crops as specified in the reference and context, along with additional correct context details.",
+  "judge_error": null
+}

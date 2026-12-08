@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 0.5,
+  "answer_relevance": 0.5,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate answer dumps raw context data rather than directly answering the user's question in conversational Hindi about which pesticide to spray for late blight in potato and tomato. However, the",
+  "judge_error": null
+}

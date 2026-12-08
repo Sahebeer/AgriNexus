@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "apple",
+    "crop_confidence": 0.98,
+    "disease": "apple_rust",
+    "disease_name": "Apple Cedar Rust (Gymnosporangium juniperi-virginianae)",
+    "disease_confidence": 0.95,
+    "type": "Fungal Pathogen",
+    "severity": "Medium",
+    "supported": true,
+    "message": "Definitive diagnosis: Apple Cedar Rust (Gymnosporangium juniperi-virginianae) at 95% confidence.",
+    "description": "Apple cedar rust is a fungal disease requiring two different hosts (apple and juniper) to complete its life cycle. Symptoms on apple leaves include bright yellow-orange spots that eventually develop tiny dark dots and raised pustules on the underside.",
+    "treatment": "Chemical: Apply fungicides containing Myclobutanil (1.2 g/L) or Mancozeb (2.5 g/L) at tight cluster to petal fall stages. Organic: Use sulfur-based sprays or copper fungicides preventative applications; remove nearby alternate juniper hosts within a 1-mile radius if possible.",
+    "prevention": "Plant resistant apple varieties (e.g., Freedom, Liberty, Enterprise). Inspect orchards regularly and remove galls from nearby ornamental junipers before spring spore release.",
+    "top3_predictions": [
+      {
+        "name": "Apple Cedar Rust (Gymnosporangium juniperi-virginianae)",
+        "confidence": 0.95
+      },
+      {
+        "name": "Apple Scab (Venturia inaequalis)",
+        "confidence": 0.03
+      },
+      {
+        "name": "Apple Alternaria Leaf Blotch",
+        "confidence": 0.02
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2644.88
+}

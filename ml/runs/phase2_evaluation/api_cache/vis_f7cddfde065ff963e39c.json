@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "healthy",
+    "crop": "apple",
+    "crop_confidence": 0.95,
+    "disease": "healthy",
+    "disease_name": "Healthy Apple Foliage",
+    "disease_confidence": 0.92,
+    "type": "None",
+    "severity": "None",
+    "supported": true,
+    "message": "Foliage healthy: Healthy Apple Foliage at 92% confidence.",
+    "description": "The apple leaves appear green, vibrant, and free of significant chlorosis, necrosis, fungal lesions, or pest damage. Standard minor surface variations fall well within normal healthy parameters.",
+    "treatment": "Chemical: None required. Organic: Maintain standard balanced nutrition and organic mulch layers.",
+    "prevention": "Continue standard orchard sanitation, adequate spacing for proper airflow, and preventative monitoring for common pests like aphids and apple scab.",
+    "top3_predictions": [
+      {
+        "name": "Healthy Apple Foliage",
+        "confidence": 0.92
+      },
+      {
+        "name": "Apple Scab (Venturia inaequalis - Early Stage)",
+        "confidence": 0.06
+      },
+      {
+        "name": "Powdery Mildew (Podosphaera leucotricha - Early Stage)",
+        "confidence": 0.02
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 13588.47
+}

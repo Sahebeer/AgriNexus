@@ -1,0 +1,78 @@
+{
+  "status": "estimated",
+  "label": "estimated, ~250 m resolution",
+  "source": "ISRIC SoilGrids 2.0 (maps.isric.org WCS)",
+  "lat": 20.0788,
+  "lon": 74.1115,
+  "layers": [
+    {
+      "depth": "0-5cm",
+      "ph_h2o": 7.2,
+      "soc_g_kg": 13.9,
+      "clay_pct": 42.9,
+      "sand_pct": 23.3,
+      "silt_pct": 34.0,
+      "bulk_density_kg_dm3": 1.54,
+      "total_nitrogen_g_kg": 1.64,
+      "cec_cmol_kg": 33.6
+    },
+    {
+      "depth": "5-15cm",
+      "ph_h2o": 7.2,
+      "soc_g_kg": 10.6,
+      "clay_pct": 41.7,
+      "sand_pct": 24.1,
+      "silt_pct": 34.2,
+      "bulk_density_kg_dm3": 1.56,
+      "total_nitrogen_g_kg": 1.34,
+      "cec_cmol_kg": 33.3
+    },
+    {
+      "depth": "15-30cm",
+      "ph_h2o": 7.2,
+      "soc_g_kg": 7.6,
+      "clay_pct": 41.4,
+      "sand_pct": 24.3,
+      "silt_pct": 34.5,
+      "bulk_density_kg_dm3": 1.55,
+      "total_nitrogen_g_kg": 1.01,
+      "cec_cmol_kg": 33.3
+    }
+  ],
+  "topsoil_0_30cm": {
+    "ph_h2o": 7.2,
+    "soc_g_kg": 9.65,
+    "clay_pct": 41.75,
+    "sand_pct": 24.07,
+    "silt_pct": 34.32,
+    "bulk_density_kg_dm3": 1.55,
+    "total_nitrogen_g_kg": 1.23,
+    "cec_cmol_kg": 33.35
+  },
+  "units": {
+    "ph_h2o": "pH",
+    "soc_g_kg": "g/kg",
+    "clay_pct": "%",
+    "sand_pct": "%",
+    "silt_pct": "%",
+    "bulk_density_kg_dm3": "kg/dm3",
+    "total_nitrogen_g_kg": "g/kg",
+    "cec_cmol_kg": "cmol(c)/kg"
+  },
+  "texture_class_usda": "clay",
+  "suggested_app_texture": "Clayey",
+  "sampling": {
+    "methods": [
+      "median of valid pixels within ~750 m"
+    ],
+    "min_valid_pixels": 35
+  },
+  "errors": [],
+  "notes": [
+    "Modelled estimate from global soil maps; not a soil test.",
+    "total_nitrogen is total soil N (g/kg), not plant-available N (kg/ha).",
+    "Farmer-entered or lab N/P/K/pH always take precedence and are never overwritten."
+  ],
+  "fetched_at": "2026-12-07T23:48:51.909640+00:00",
+  "site_name": "nashik_maharashtra"
+}

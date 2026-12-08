@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "cassava",
+    "crop_confidence": 0.95,
+    "disease": "cassava_mosaic_disease",
+    "disease_name": "Cassava Mosaic Virus (CMD)",
+    "disease_confidence": 0.89,
+    "type": "Viral Pathogen",
+    "severity": "Medium",
+    "supported": true,
+    "message": "Definitive diagnosis: Cassava Mosaic Virus (CMD) at 89% confidence.",
+    "description": "Cassava Mosaic Virus causes characteristic leaf chlorosis, mosaic patterns, yellowing, and leaf distortion. It is primarily transmitted by whiteflies and infected planting materials.",
+    "treatment": "Chemical: Apply insecticidal soaps or systemic insecticides like Imidacloprid (0.5 ml/L) to control whitefly vector populations. Organic: Spray Neem oil (5 ml/L) to deter vectors.",
+    "prevention": "Use virus-free certified stem cuttings, remove and destroy infected plants immediately to reduce inoculum, and implement crop rotation.",
+    "top3_predictions": [
+      {
+        "name": "Cassava Mosaic Virus (CMD)",
+        "confidence": 0.89
+      },
+      {
+        "name": "Cassava Bacterial Blight",
+        "confidence": 0.08
+      },
+      {
+        "name": "Cassava Brown Streak Disease",
+        "confidence": 0.03
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 1776.77
+}

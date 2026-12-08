@@ -1,0 +1,39 @@
+{
+  "answer": "Namaste! AgriNexus AI ki taraf\n se aapka swagat hai. Aloo aur tamatar mein pacheti jhulsa (Late Blight — *Phytophthora infestans*) ek gambhir fungal bimari hai jo thande aur nami wale mausam mein tezi se phailti hai. \n\n**ICAR-CPRI (Central Potato Research Institute) aur ICAR-IIHR** ke plant protection guidelines ke anusaar, late blight ke niyantran ke liye aap nimnalikhit rasayanik (chemical) davaiyon ka upyog kar sakte hain:\n\n### Prathmik / Nivarak (Preventive) Upay:\n* **Mancozeb 75% WP:** 2 se 2.5 gram prati litre pani mein mila kar spray karein.\n* Ya **Chlorothalonil 75% WP:** 2 gram prati litre pani mein mila kar spray karein.\n\n### Sakriya / Active Late Blight ke Upchar (Curative):\nAgar bimari lag chuki hai, toh inmein se kisi ek ka upyog karein:\n* **Cymoxanil 8% + Mancozeb 64% WP:** 2.5 gram prati litre pani.\n* Ya **Metalaxyl-M + Mancozeb:** 2.5 gram prati litre pani.\n* Ya **Azoxystrobin:** 1 ml prati litre pani.\n\n### Sanskritik aur Jaivik (Cultural & Organic) Sujhav:\n1. **Sinchai (Irrigation):** Overhead (upar se chhidkaw wali) sinchai ke bajay drip ya furrow (naali) sinchai ka upyog karein taaki patte sukhe rahein aur fafund na phaile.\n2. **Safai:** Roggrast (infected) paudhe ke hisso ya kachre ko hata kar nasht kar dein.\n3. **Mitti ka Upchar:** Mitti mein *Trichoderma viride* ka upyog karein.\n\n* [UNAVAILABLE] चूकि aapka farm profile record yahan uplabdh nahi hai, isliye kripya apne kshetr ke mausam aur bimari ki gambhirta ko dekhte hue hi khurak (dosage) ka chunav karein. \n\nKya aapko iske alawa khad, sinchai ya kisi aur fasal ki samasya par jankari chahiye?",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": true,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [
+      {
+        "kb_id": "blight",
+        "score": 28.7485,
+        "source_name": "ICAR-CPRI & ICAR-IIHR Plant Protection Guidelines"
+      },
+      {
+        "kb_id": "potato",
+        "score": 15.4045,
+        "source_name": "ICAR-CPRI (Central Potato Research Institute)"
+      },
+      {
+        "kb_id": "tomato",
+        "score": 13.6928,
+        "source_name": "ICAR-IIHR (Indian Institute of Horticultural Research)"
+      }
+    ],
+    "retrieval_latency_ms": 0.509,
+    "context_audit": {
+      "intents": [
+        "disease"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 2855.3
+  }
+}

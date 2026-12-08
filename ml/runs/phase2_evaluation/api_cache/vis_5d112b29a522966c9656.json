@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "corn",
+    "crop_confidence": 0.95,
+    "disease": "corn_common_rust",
+    "disease_name": "Corn Common Rust (Puccinia sorghi)",
+    "disease_confidence": 0.92,
+    "type": "Fungal Pathogen",
+    "severity": "Medium",
+    "supported": true,
+    "message": "Definitive diagnosis: Corn Common Rust (Puccinia sorghi) at 92% confidence.",
+    "description": "Common rust in corn is characterized by elongated, cinnamon-brown to dark brown pustules on both upper and lower leaf surfaces, which eventually turn black as teliospores form. Secondary necrotic lesions may also appear under severe stress.",
+    "treatment": "Chemical: Apply fungicides such as Propiconazole or Azoxystrobin at 0.5-1.0 L/ha when pustules first appear. Organic: Spray with neem oil or copper-based fungicides to inhibit spore germination.",
+    "prevention": "Plant resistant corn hybrids, practice crop rotation, and avoid excessive nitrogen fertilization which can promote succulent tissue susceptible to infection.",
+    "top3_predictions": [
+      {
+        "name": "Corn Common Rust (Puccinia sorghi)",
+        "confidence": 0.92
+      },
+      {
+        "name": "Corn Southern Rust",
+        "confidence": 0.06
+      },
+      {
+        "name": "Corn Gray Leaf Spot",
+        "confidence": 0.02
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2337.51
+}

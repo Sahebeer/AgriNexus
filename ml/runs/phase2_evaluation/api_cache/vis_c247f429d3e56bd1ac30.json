@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "cassava",
+    "crop_confidence": 0.95,
+    "disease": "cassava_brown_leaf_spot",
+    "disease_name": "Cassava Brown Leaf Spot (Cercospora henningsii)",
+    "disease_confidence": 0.91,
+    "type": "Fungal Pathogen",
+    "severity": "Medium",
+    "supported": true,
+    "message": "Definitive diagnosis: Cassava Brown Leaf Spot (Cercospora henningsii) at 91% confidence.",
+    "description": "Cassava brown leaf spot, caused by the fungus Cercospora henningsii, is characterized by brown, angular spots bordered by veins on the upper and lower leaf surfaces, often accompanied by yellowing (chlorosis) of the surrounding tissue, leading to premature defoliation.",
+    "treatment": "Chemical: Apply Mancozeb 80% WP at 2.5 g/L or Chlorothalonil 75% WP at 2.0 g/L of water at 14-day intervals during wet weather. Organic: Spray Neem oil (5 ml/L) or copper-based fungicides to inhibit fungal spore germination.",
+    "prevention": "Use disease-free planting stakes, practice crop rotation, ensure proper plant spacing for canopy aeration, and promptly collect and destroy infected fallen leaves.",
+    "top3_predictions": [
+      {
+        "name": "Cassava Brown Leaf Spot (Cercospora henningsii)",
+        "confidence": 0.91
+      },
+      {
+        "name": "Cassava Bacterial Blight (Xanthomonas axonopodis)",
+        "confidence": 0.06
+      },
+      {
+        "name": "Cassava Green Mite Damage",
+        "confidence": 0.03
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2385.97
+}

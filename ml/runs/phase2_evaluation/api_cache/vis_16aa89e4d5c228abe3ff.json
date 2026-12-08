@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "healthy",
+    "crop": "cassava",
+    "crop_confidence": 0.95,
+    "disease": "healthy",
+    "disease_name": "Healthy Cassava Plant",
+    "disease_confidence": 0.92,
+    "type": "None",
+    "severity": "None",
+    "supported": true,
+    "message": "Foliage healthy: Healthy Cassava Plant at 92% confidence.",
+    "description": "The cassava plant displays vibrant green, palmately lobed leaves with no visible signs of nutrient deficiency, chlorosis, necrosis, or pest/pathogen damage.",
+    "treatment": "Chemical: None required. Organic: None required.",
+    "prevention": "Maintain proper soil fertility, practice crop rotation, use certified disease-free planting materials, and monitor regularly for early signs of pests or disease.",
+    "top3_predictions": [
+      {
+        "name": "Healthy Cassava Plant",
+        "confidence": 0.92
+      },
+      {
+        "name": "Cassava Mosaic Disease (CMD)",
+        "confidence": 0.06
+      },
+      {
+        "name": "Cassava Bacterial Blight (CBB)",
+        "confidence": 0.02
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2344.77
+}

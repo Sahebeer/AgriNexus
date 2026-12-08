@@ -322,6 +322,147 @@ EVENT_TYPE_COLORS = {
     "Post-Harvest":     "violet",
 }
 
+# Authoritative agronomic reference metadata (ICAR institutes & SAU Packages of Practices)
+CROP_SCHEDULE_METADATA: Dict[str, Dict[str, Any]] = {
+    "Rice": {
+        "season": "Kharif (Irrigated Transplanted)",
+        "regions": "Indo-Gangetic Plains, Eastern & Southern India",
+        "duration_days": 120,
+        "source_reference": "ICAR-NRRI / PAU Package of Practices for Kharif Crops (Transplanted Paddy)",
+        "last_verified": "2026-12-08",
+    },
+    "Wheat": {
+        "season": "Rabi (Irrigated Timely Sown)",
+        "regions": "North-Western & Central Plains Zone (NWPZ / CZ)",
+        "duration_days": 130,
+        "source_reference": "ICAR-IIWBR / PAU Package of Practices for Rabi Crops (Wheat)",
+        "last_verified": "2026-12-08",
+    },
+    "Cotton": {
+        "season": "Kharif (Irrigated Bt Hybrid)",
+        "regions": "North, Central & South Cotton Growing Zones",
+        "duration_days": 160,
+        "source_reference": "ICAR-CICR / TNAU Crop Production Guide (Bt Cotton)",
+        "last_verified": "2026-12-08",
+    },
+    "Tomato": {
+        "season": "Kharif / Rabi (Transplanted Hybrid)",
+        "regions": "Pan-India (Irrigated / Drip Cultivation)",
+        "duration_days": 115,
+        "source_reference": "ICAR-IIHR Production Technology of Tomato",
+        "last_verified": "2026-12-08",
+    },
+    "Potato": {
+        "season": "Rabi (Plains) / Kharif (Hills)",
+        "regions": "Indo-Gangetic Plains (UP, WB, Bihar, Punjab)",
+        "duration_days": 100,
+        "source_reference": "ICAR-CPRI Package of Practices for Potato Cultivation",
+        "last_verified": "2026-12-08",
+    },
+    "Mustard": {
+        "season": "Rabi (Irrigated / Limited Irrigation)",
+        "regions": "Rajasthan, UP, MP, Haryana, Punjab",
+        "duration_days": 95,
+        "source_reference": "ICAR-DRMR Package of Practices for Rapeseed-Mustard",
+        "last_verified": "2026-12-08",
+    },
+    "Corn": {
+        "season": "Kharif / Rabi (Single-Cross Hybrid Maize)",
+        "regions": "Pan-India Maize Growing Regions",
+        "duration_days": 115,
+        "source_reference": "ICAR-IIMR Maize Production Technology",
+        "last_verified": "2026-12-08",
+    },
+    "Sugarcane": {
+        "season": "Annual (Spring / Autumn Planted)",
+        "regions": "Sub-tropical (UP, Bihar, Punjab) & Tropical (MH, KA, TN)",
+        "duration_days": 300,
+        "source_reference": "ICAR-IISR / ICAR-SBI Sugarcane Production Guide",
+        "last_verified": "2026-12-08",
+    },
+    "Soybean": {
+        "season": "Kharif (Rainfed / Supplemental Irrigation)",
+        "regions": "Central India (MP, Maharashtra, Rajasthan)",
+        "duration_days": 95,
+        "source_reference": "ICAR-IISR (Indore) Soybean Package of Practices",
+        "last_verified": "2026-12-08",
+    },
+    "Chickpeas (Gram)": {
+        "season": "Rabi (Rainfed / Conserved Moisture)",
+        "regions": "Central & Northern India (MP, MH, RJ, UP)",
+        "duration_days": 95,
+        "source_reference": "ICAR-IIPR Chickpea Production Technology",
+        "last_verified": "2026-12-08",
+    },
+    "Groundnut": {
+        "season": "Kharif / Rabi-Summer",
+        "regions": "Gujarat, Andhra Pradesh, Rajasthan, Tamil Nadu, Karnataka",
+        "duration_days": 95,
+        "source_reference": "ICAR-DGR Groundnut Package of Practices",
+        "last_verified": "2026-12-08",
+    },
+    "Onion": {
+        "season": "Rabi / Late Kharif (Transplanted)",
+        "regions": "Maharashtra, MP, Karnataka, Gujarat, Bihar",
+        "duration_days": 95,
+        "source_reference": "ICAR-DOGR Onion Production Technology",
+        "last_verified": "2026-12-08",
+    },
+    "Apple": {
+        "season": "Temperate Perennial (Spring Bud-Break to Autumn Harvest)",
+        "regions": "Western Himalayas (HP, J&K, Uttarakhand)",
+        "duration_days": 180,
+        "source_reference": "ICAR-CITH / YSPUHF Package of Practices for Fruit Crops (Apple)",
+        "last_verified": "2026-12-08",
+    },
+}
+
+DEFAULT_SCHEDULE_METADATA: Dict[str, Any] = {
+    "season": "General",
+    "regions": "Pan-India (Generic Fallback)",
+    "duration_days": 105,
+    "source_reference": "Generic ICAR / KVK baseline crop-cycle template (consult local KVK for crop-specific schedule)",
+    "last_verified": "2026-12-08",
+}
+
+_CROP_SCHEDULE_ALIASES: Dict[str, str] = {
+    "paddy": "Rice",
+    "maize": "Corn",
+    "chickpea": "Chickpeas (Gram)",
+    "chickpeas": "Chickpeas (Gram)",
+    "gram": "Chickpeas (Gram)",
+    "peanut": "Groundnut",
+    "rapeseed": "Mustard",
+    "soyabean": "Soybean",
+}
+
+
+def resolve_schedule_crop(crop: str) -> str:
+    """Resolve case-insensitive crop names and common aliases to canonical schedule keys."""
+    cleaned = (crop or "").strip()
+    if cleaned in CROP_SCHEDULES:
+        return cleaned
+    lower = cleaned.lower()
+    if lower in _CROP_SCHEDULE_ALIASES:
+        return _CROP_SCHEDULE_ALIASES[lower]
+    for canonical in CROP_SCHEDULES:
+        if canonical.lower() == lower:
+            return canonical
+    return cleaned
+
+
+def get_schedule_metadata(crop: str) -> Dict[str, Any]:
+    """Return agronomic provenance, seasonal, and regional applicability metadata for a crop."""
+    canonical = resolve_schedule_crop(crop)
+    is_fallback = canonical not in CROP_SCHEDULES
+    meta = CROP_SCHEDULE_METADATA.get(canonical, DEFAULT_SCHEDULE_METADATA)
+    return {
+        "crop": canonical if not is_fallback else (crop or "").strip(),
+        "is_fallback": is_fallback,
+        "recommendation_type": "generic_fallback" if is_fallback else "curated_agronomic_schedule",
+        **meta,
+    }
+
 
 def generate_calendar_events(
     crop: str,
@@ -329,18 +470,31 @@ def generate_calendar_events(
 ) -> list[dict]:
     """
     Generate a list of calendar events from the DAS schedule table.
-    Returns list of dicts ready for DB insertion.
+    Returns list of dicts ready for DB insertion. Unsupported crops are
+    explicitly labeled as generic fallback recommendations.
     """
-    schedule = CROP_SCHEDULES.get(crop, DEFAULT_SCHEDULE)
+    if not isinstance(sow_date, date):
+        raise ValueError("sow_date must be a valid datetime.date instance")
+    canonical = resolve_schedule_crop(crop)
+    is_fallback = canonical not in CROP_SCHEDULES
+    schedule = CROP_SCHEDULES.get(canonical, DEFAULT_SCHEDULE)
     events = []
     for das, event_type, title, description in schedule:
         event_date = sow_date + timedelta(days=das)
+        labeled_desc = (
+            f"[Generic Fallback Recommendation] {description} "
+            "(Unsupported crop — verify crop-specific timing with local KVK.)"
+            if is_fallback
+            else description
+        )
         events.append({
-            "event_type":     event_type,
-            "title":          title,
-            "description":    description,
-            "scheduled_date": event_date,
-            "das":            das,
-            "is_completed":   False,
+            "event_type":          event_type,
+            "title":               title,
+            "description":         labeled_desc,
+            "scheduled_date":      event_date,
+            "das":                 das,
+            "is_completed":        False,
+            "is_fallback":         is_fallback,
+            "recommendation_type": "generic_fallback" if is_fallback else "curated_agronomic_schedule",
         })
     return events

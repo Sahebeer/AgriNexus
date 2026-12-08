@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "corn",
+    "crop_confidence": 0.98,
+    "disease": "northern_corn_leaf_blight",
+    "disease_name": "Northern Corn Leaf Blight (Setosphaeria turcica)",
+    "disease_confidence": 0.95,
+    "type": "Fungal Pathogen",
+    "severity": "Medium-High",
+    "supported": true,
+    "message": "Definitive diagnosis: Northern Corn Leaf Blight (Setosphaeria turcica) at 95% confidence.",
+    "description": "Characterized by long, elliptical, cigar-shaped grayish-green or tan lesions running parallel to the leaf veins. These lesions often develop dark olive-colored spores during humid weather conditions.",
+    "treatment": "Chemical: Apply fungicides containing Difenoconazole + Propiconazole (1.0 ml/L) or Azoxystrobin (1.2 ml/L) at the onset of symptoms. Organic: Spray Neem oil (5 ml/L) or copper-based fungicides to inhibit spore germination.",
+    "prevention": "Plant resistant corn hybrids, practice crop rotation with non-host crops (like soybeans), till under infected crop residue to reduce primary inoculum, and ensure proper plant spacing for good air circulation.",
+    "top3_predictions": [
+      {
+        "name": "Northern Corn Leaf Blight (Setosphaeria turcica)",
+        "confidence": 0.95
+      },
+      {
+        "name": "Gray Leaf Spot (Cercospora zeae-maydis)",
+        "confidence": 0.04
+      },
+      {
+        "name": "Stewart's Wilt",
+        "confidence": 0.01
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 3275.27
+}

@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "tomato",
+    "crop_confidence": 0.95,
+    "disease": "yellow_leaf_curl_virus",
+    "disease_name": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+    "disease_confidence": 0.91,
+    "type": "Viral Pathogen",
+    "severity": "High",
+    "supported": true,
+    "message": "Definitive diagnosis: Tomato Yellow Leaf Curl Virus (TYLCV) at 91% confidence.",
+    "description": "The leaf shows characteristic upward curling, puckering, and thickening of the lamina along with marginal chlorosis, typical symptoms caused by Tomato Yellow Leaf Curl Virus transmitted by whiteflies.",
+    "treatment": "Chemical: Apply Imidacloprid (0.5 ml/L) or Acetamiprid (0.3 g/L) to control the whitefly vector. Organic: Spray Neem Oil (5 ml/L) or insecticidal soaps weekly.",
+    "prevention": "Use virus-resistant crop varieties, install yellow sticky traps for whitefly monitoring, and use reflective mulches or net houses to exclude vectors.",
+    "top3_predictions": [
+      {
+        "name": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+        "confidence": 0.91
+      },
+      {
+        "name": "Tomato Mosaic Virus (ToMV)",
+        "confidence": 0.06
+      },
+      {
+        "name": "Tomato Leaf Mold",
+        "confidence": 0.03
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2161.64
+}

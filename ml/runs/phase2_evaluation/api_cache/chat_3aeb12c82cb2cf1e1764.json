@@ -1,0 +1,23 @@
+{
+  "answer": "Namaste! As AgriNexus AI, your evidence-grounded precision agronomy advisor, I am here to help you with agricultural schemes and economics.\n\nAccording to verified guidelines from the **Pradhan Mantri Fasal Bima Yojana (PMFBY)** under the Ministry of Agriculture and Farmers Welfare, Government of India, the maximum farmer premium rates to be paid by farmers are uniformly capped across the country to make crop insurance affordable:\n\n1. **Kharif Crops:** Maximum **2%** of the sum insured (or actuarial rate, whichever is less) for all food grain and oilseed crops.\n2. **Rabi Crops:** Maximum **1.5%** of the sum insured (or actuarial rate, whichever is less) for all food grain and oilseed crops.\n3. **Commercial / Horticultural Crops:** Maximum **5%** of the sum insured (or actuarial rate, whichever is less) for annual commercial and horticultural crops.\n\nThe balance of the actuarial premium is shared equally between the Central and State Governments (and 90:10 for North-Eastern states) to ensure full claim payouts against unpreventable natural risks. \n\nSource: **PMFBY Operational Guidelines, Ministry of Agriculture and Farmers Welfare, Govt. of India**. \n\nPlease let me know if you need assistance with claim reporting timelines, enrollment procedures, or calculating the sum insured for your specific crops!",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": false,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [],
+    "retrieval_latency_ms": 0.0,
+    "context_audit": {
+      "intents": [
+        "finance"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 1526.09
+  }
+}

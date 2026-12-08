@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 1.0,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate answer accurately provides the recommended fungicides (Mancozeb 75% WP, Cymoxanil + Mancozeb, Metalaxyl + Mancozeb) with correct dosages as stated in the reference answer, and includes r",
+  "judge_error": null
+}

@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 1.0,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate answer accurately and completely answers the question using information directly supported by both the authoritative reference and the retrieved context (\u20b96,000 per year in 3 equal insta",
+  "judge_error": null
+}

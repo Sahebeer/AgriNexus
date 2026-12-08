@@ -1,0 +1,39 @@
+{
+  "answer": "Namaste! Main AgriNexus AI hoon, aapka precision agronomy advisor. \n\nPMFBY (Pradhan Mantri Fasal Bima Yojana) ke niyamों ke anusaar, kisanon ko Sum Insured (beema rashi) ka निम्नलिखित premium dena hota hai (Source: Ministry of Agriculture & Farmers Welfare — PMFBY Portal):\n\n* **Kharif crops (Foodgrains aur Oilseeds):** Maximum **2.0%** of Sum Insured.\n* **Rabi crops (Foodgrains aur Oilseeds):** Maximum **1.5%** of Sum Insured.\n* **Annual Commercial / Horticultural crops:** Maximum **5.0%** of Sum Insured.\n\nBaki ka jo actuarial premium hota hai, uska bacha hua hissa Central aur State Governments dwara subsidize kiya jata hai. \n\nKya aapko PMFBY ke tahat claims, coverage ya reporting (jaise 72 ghante ke andar Krishi Rakshak helpline 14447 par suchna dena) ke baare mein kuch aur jankari chahiye?",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": true,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [
+      {
+        "kb_id": "pmfby",
+        "score": 36.7102,
+        "source_name": "Ministry of Agriculture & Farmers Welfare — PMFBY Portal"
+      },
+      {
+        "kb_id": "pm_kisan",
+        "score": 5.6464,
+        "source_name": "Ministry of Agriculture & Farmers Welfare, Govt. of India"
+      },
+      {
+        "kb_id": "kcc_credit",
+        "score": 5.2012,
+        "source_name": "Reserve Bank of India (RBI) & MoA&FW Modified Interest Subvention Scheme (MISS)"
+      }
+    ],
+    "retrieval_latency_ms": 0.286,
+    "context_audit": {
+      "intents": [
+        "finance"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 1307.34
+  }
+}

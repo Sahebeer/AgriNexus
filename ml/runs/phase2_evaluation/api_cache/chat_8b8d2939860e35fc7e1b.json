@@ -1,0 +1,23 @@
+{
+  "answer": "नमस्ते! AgriNexus AI आपका स्वागत करता है। \n\nपीएम किसान सम्मान निधि योजना (PM-Kisan) के अंतर्गत भारत सरकार द्वारा किसानों को आर्थिक सहायता प्रदान की जाती है:\n\n* **वार्षिक राशि:** किसानों को सालाना **₹6,000** की वित्तीय सहायता मिलती है।\n* **किस्तें (Installments):** यह राशि हर 4 महीने के अंतराल पर **₹2,000 की 3 समान किस्तों** में सीधे किसानों के बैंक खातों में डीबीटी (DBT) के माध्यम से भेजी जाती है।\n\n*(स्रोत: आधिकारिक पीएम किसान योजना दिशानिर्देश - PM Kisan Guidelines)*\n\nक्या आपको इस योजना के लिए पात्रता, पंजीकरण (Registration), या अपने आवेदन की स्थिति (Status) चेक करने से जुड़ी कोई अन्य जानकारी चाहिए?",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": false,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [],
+    "retrieval_latency_ms": 0.0,
+    "context_audit": {
+      "intents": [
+        "general"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 2216.96
+  }
+}

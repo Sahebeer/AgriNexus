@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "cassava",
+    "crop_confidence": 0.95,
+    "disease": "cassava_mosaic_disease",
+    "disease_name": "Cassava Mosaic Disease (CMD)",
+    "disease_confidence": 0.89,
+    "type": "Viral Pathogen",
+    "severity": "Medium",
+    "supported": true,
+    "message": "Definitive diagnosis: Cassava Mosaic Disease (CMD) at 89% confidence.",
+    "description": "Cassava Mosaic Disease causes characteristic mosaic patterns, yellowing, chlorosis, and distortion on leaves, severely impacting photosynthetic area and overall tuber yield.",
+    "treatment": "Chemical: Not applicable for viral infections. Control whitefly vectors using Imidacloprid (0.5 ml/L). Organic: Neem oil spray (5 ml/L) to manage whitefly populations.",
+    "prevention": "Use virus-free certified planting materials, resistant varieties, and rogue out infected plants immediately to prevent secondary spread.",
+    "top3_predictions": [
+      {
+        "name": "Cassava Mosaic Disease (CMD)",
+        "confidence": 0.89
+      },
+      {
+        "name": "Cassava Brown Streak Disease",
+        "confidence": 0.08
+      },
+      {
+        "name": "Nutrient Deficiency (Magnesium)",
+        "confidence": 0.03
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 1765.61
+}

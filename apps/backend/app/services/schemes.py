@@ -2,9 +2,15 @@ from typing import List, Dict, Any
 
 # ─────────────────────────────────────────────────────────────────────────────
 # COMPREHENSIVE INDIA AGRICULTURAL SCHEMES DATABASE
-# Sources: agriwelfare.gov.in, pmkisan.gov.in, myscheme.gov.in, state portals
-# Last Updated: July 2026
+# Sources: agriwelfare.gov.in, pmkisan.gov.in, rbi.org.in, pib.gov.in, myscheme.gov.in, state portals
+# Last Verified: 2026-12-08
 # ─────────────────────────────────────────────────────────────────────────────
+SCHEMES_LAST_VERIFIED = "2026-12-08"
+ELIGIBILITY_DISCLAIMER = (
+    "Preliminary screening based only on state, landholding size, and crop. "
+    "This indicates potential eligibility, not official approval or guaranteed benefits; "
+    "verify all statutory criteria and apply on the official government portal."
+)
 SCHEMES_DATABASE = [
 
     # ─── CENTRAL GOVERNMENT SCHEMES ─────────────────────────────────────────
@@ -87,10 +93,11 @@ SCHEMES_DATABASE = [
         "scope": "National",
         "description": (
             "Short-term revolving credit for crop cultivation, post-harvest expenses, farm maintenance, "
-            "and allied activities at highly subsidized interest rates (4% effective rate for timely repayment). "
-            "No collateral required for loans up to ₹1.6 Lakhs."
+            "and allied activities at subsidized interest rates (7% nominal; 4% effective for prompt repayment "
+            "under Modified Interest Subvention Scheme up to ₹3 Lakh). RBI raised the collateral-free limit "
+            "to ₹2 Lakh per borrower (effective Jan 1, 2025; up to ₹3 Lakh with formal recovery tie-ups)."
         ),
-        "benefits": "Credit up to ₹3 Lakh @ 4% effective interest p.a. Flexible repayment tied to crop cycle.",
+        "benefits": "Collateral-free up to ₹2 Lakh (₹3 Lakh with tie-up); 4% effective interest p.a. on prompt repayment up to ₹3 Lakh.",
         "helpline": "1800-180-1111 (SBI) / Bank Branch",
         "portal_url": "https://www.nabard.org/content1.aspx?id=572",
         "documents": ["Land records copy", "Identity Proof (Voter ID / Aadhaar)", "3-year cultivation history", "Passport-size photos"],
@@ -156,11 +163,12 @@ SCHEMES_DATABASE = [
         "category": "Organic Farming Subsidy",
         "scope": "National",
         "description": (
-            "Promotes chemical-free organic farming through cluster-based certification. Provides financial "
-            "assistance of ₹50,000 per hectare over 3 years (₹31,000 directly to farmer; remainder via agencies) "
-            "for organic inputs, composting, and certification under PGS-India."
+            "Promotes chemical-free organic farming through cluster-based certification (typically 20-ha clusters). "
+            "Under revised MoA&FW guidelines, provides financial assistance of ₹31,500 per hectare over 3 years "
+            "(₹15,000/ha direct DBT for organic inputs, ₹9,000 training/capacity building, ₹4,500 marketing/packaging, "
+            "and ₹3,000 PGS-India certification & residue analysis)."
         ),
-        "benefits": "₹50,000/hectare over 3 years (₹31,000 directly). Includes training + certification support.",
+        "benefits": "₹31,500/hectare over 3 years (₹15,000/ha direct DBT for organic inputs + training, marketing, and PGS-India certification).",
         "helpline": "1800-180-1551",
         "portal_url": "https://pgsindia-ncof.gov.in/PKVY/Index.aspx",
         "documents": ["Cluster group membership certificate", "Land ownership records", "Pledge for organic conversion", "Soil test"],
@@ -275,10 +283,11 @@ SCHEMES_DATABASE = [
         "scope": "National",
         "description": (
             "The CCI intervenes in the cotton market when prices fall below the MSP declared by CCEA. "
-            "Farmers can sell to CCI procurement centers at guaranteed MSP rates (₹7,121 per quintal for medium staple in 2024). "
-            "Payment is directly credited within 72 hours of mandi procurement."
+            "Farmers can sell FAQ-grade kapas at CCI procurement centers at CCEA-approved MSP rates "
+            "(Cotton Season 2026–27: ₹8,267/quintal for Medium Staple and ₹8,667/quintal for Long Staple, "
+            "approved May 13, 2026). Payment is credited directly to Aadhaar-linked bank accounts."
         ),
-        "benefits": "Guaranteed MSP of ₹7,121/quintal (Medium Staple) or ₹7,521/quintal (Long Staple) FY2024-25. Direct bank credit.",
+        "benefits": "Guaranteed MSP of ₹8,267/quintal (Medium Staple) or ₹8,667/quintal (Long Staple) for Cotton Season 2026–27. Direct bank credit.",
         "helpline": "1800-222-222 (CCI Toll-Free)",
         "portal_url": "https://cotcorp.org.in/",
         "documents": ["CCI Mandi procurement card", "Girdawari / crop registration record", "Bank linked to Aadhaar"],
@@ -296,10 +305,11 @@ SCHEMES_DATABASE = [
         "category": "Minimum Support Price (MSP)",
         "scope": "National",
         "description": (
-            "Statutory guaranteed floor price for sugarcane supplied to sugar mills, based on a basic sugar recovery "
-            "rate of 10.25%. FRP for 2024-25 is ₹340/quintal. Mill factories must pay within 14 days; unpaid amounts attract 15% interest."
+            "Statutory guaranteed floor price for sugarcane supplied to sugar mills under the Sugarcane (Control) Order, 1966, "
+            "linked to a basic sugar recovery rate of 10.25%. CCEA-approved FRP for Sugar Season 2026–27 (May 5, 2026) "
+            "is ₹365/quintal (minimum floor ₹338.30/quintal below 9.5% recovery). Mills must pay within 14 days."
         ),
-        "benefits": "Statutory price of ₹340/quintal (FY2024-25). Interest @15% on delayed mill payments.",
+        "benefits": "Statutory FRP of ₹365/quintal at 10.25% recovery (Sugar Season 2026–27; ₹338.30/qtl floor). Interest @15% on delayed mill payments.",
         "helpline": "011-23388040 (DFPD)",
         "portal_url": "https://dfpd.gov.in/",
         "documents": ["Sugar mill supply slip (cane receipt)", "Land ownership record", "Bank Passbook"],
@@ -711,6 +721,43 @@ SCHEMES_DATABASE = [
 ]
 
 
+# Additional statutory criteria not captured by (state, farm_size, crops) alone
+SCHEME_ADDITIONAL_CONDITIONS: Dict[str, List[str]] = {
+    "pm_kisan": [
+        "Excludes institutional landholders, income-tax payers, serving/retired govt officers (above Group D), and constitutional post holders.",
+        "Mandatory e-KYC and Aadhaar-seeded bank account required.",
+    ],
+    "pmfby": [
+        "Crop and district/taluka must be notified by the respective State Government for the active season.",
+        "Enrollment must be completed before seasonal cut-off dates.",
+    ],
+    "pm_kisan_maan_dhan": [
+        "Entry age strictly 18–40 years; excludes NPS/ESIC/EPFO beneficiaries and income-tax payers.",
+    ],
+    "kcc": [
+        "Subject to bank KYC, land/tenancy verification, and creditworthiness assessment.",
+    ],
+    "pkvy_organic": [
+        "Requires participation in a recognized farmer cluster (typically 20 ha) outside North-Eastern states (covered under MOVCDNER).",
+    ],
+    "namo_drone_didi": [
+        "Eligible only to selected DAY-NRLM Women Self-Help Groups (SHGs), not individual male farmers.",
+    ],
+    "pmddky": [
+        "Targeted specifically at 100 notified low-productivity districts identified under Union Budget 2025–26.",
+    ],
+    "fpo_scheme": [
+        "Applies to registered Farmer Producer Organizations (FPOs) with minimum member thresholds, not individual farmers.",
+    ],
+    "cotton_msp_cci": [
+        "Applies to Fair Average Quality (FAQ) kapas sold at notified CCI procurement centers with e-registration.",
+    ],
+    "sugarcane_frp": [
+        "Applies to sugarcane delivered to registered sugar mills; state-advised prices (SAP) may exceed FRP in some states.",
+    ],
+}
+
+
 def get_recommended_schemes(
     user_state: str,
     farm_size: float,
@@ -718,11 +765,16 @@ def get_recommended_schemes(
 ) -> List[Dict[str, Any]]:
     """
     Match farmer's profile against the full schemes database.
-    Returns matching schemes with eligibility checklist and match score.
+    Returns potentially eligible schemes with eligibility checklist, match score,
+    source provenance, and non-approval disclaimer.
     """
+    import math
+    if farm_size is None or not math.isfinite(farm_size) or farm_size < 0:
+        raise ValueError("farm_size must be a finite non-negative number (hectares)")
+
     recommended = []
 
-    normalized_crops = [c.strip().title() for c in active_crops if c.strip()]
+    normalized_crops = [c.strip().title() for c in active_crops if c and c.strip()]
     normalized_state = user_state.strip().title() if user_state else ""
 
     for scheme in SCHEMES_DATABASE:
@@ -781,6 +833,7 @@ def get_recommended_schemes(
             }
         ]
 
+        portal_url = scheme.get("portal_url", "https://agriwelfare.gov.in/")
         recommended.append({
             "id": scheme["id"],
             "name": scheme["name"],
@@ -791,7 +844,12 @@ def get_recommended_schemes(
             "benefits": scheme["benefits"],
             "documents": scheme["documents"],
             "helpline": scheme.get("helpline", "1800-180-1551"),
-            "portal_url": scheme.get("portal_url", "https://agriwelfare.gov.in/"),
+            "portal_url": portal_url,
+            "source_reference": scheme.get("source_reference", f"{scheme['agency']} ({portal_url})"),
+            "last_verified": scheme.get("last_verified", SCHEMES_LAST_VERIFIED),
+            "eligibility_status": "potentially_eligible",
+            "disclaimer": ELIGIBILITY_DISCLAIMER,
+            "additional_conditions": SCHEME_ADDITIONAL_CONDITIONS.get(scheme["id"], []),
             "checklist": checklist,
             "match_score": match_score
         })

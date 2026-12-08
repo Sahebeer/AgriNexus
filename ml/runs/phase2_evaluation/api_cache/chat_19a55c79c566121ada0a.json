@@ -1,0 +1,23 @@
+{
+  "answer": "Namaste! Aloo (potato) aur tamatar (tomato) mein pacheti jhulsa yaani **Late Blight** ek bahut hi gambhir fungal rog hai jo *Phytophthora infestans* ke karan hota hai. Iske niyantran ke liye aapko turant kadam uthane honge.\n\n**ICAR aur Krishi Vigyan Kendra (KVK)** ke sifarish ke anusaar, iske bachav aur niyantran ke liye yeh dawayen (fungicides) upyog ki ja sakti hain:\n\n1. **Nivarak (Preventive) Chhidkaw ke liye (Jab rog shuru hi hua ho):**\n   * **Mancozeb 75% WP:** Iski matra **2.5 gram prati litre pani** mein milakar chhidkaw karein. Yeh rog ko aage badhne se rokta hai.\n\n2. **Upcharatmak (Curative) Chhidkaw ke liye (Jab rog thoda fail chuka ho):**\n   * **Cymoxanil 8% + Mancozeb 64% WP** (Jaise Curzate) ya **Metalaxyl 8% + Mancozeb 64% WP** (Jaise Ridomil Gold): Inki matra **2.5 gram prati litre pani** mein milakar chhidkaw karein. Yeh sankramit paudhon mein daakhil hokar fafund ko khatam karte hain.\n   * **Dimethomorph 50% WP:** Iski matra **1 se 1.5 gram prati litre pani** mein milakar bhi prayog ki ja sakti hai.\n\n**Kuch zaroori sawdhaniyan ([OBSERVED / KVK Guidelines]):**\n* Spray karte samay dhyan rakhein ki khet mein nami (moisture) bahut zyada na ho aur mausam saaf ho.\n* Har 10 se 12 din ke antral par mausam ke anusar doosra chhidkaw karein.\n* Agar aalu ki fasal hai, toh zameen mein mitti chadha dein taaki fafund kandon (tubers) tak na pahunch sake.\n\nKya aapke khet mein abhi rog ki shuruaat hai ya yeh zyada fail chuka hai? Iske alawa, agar aapko apni mitti ya sinchai (irrigation) se judi koi aur jankari chahiye toh zaroor batayein.",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": false,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [],
+    "retrieval_latency_ms": 0.0,
+    "context_audit": {
+      "intents": [
+        "disease"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 2711.44
+  }
+}

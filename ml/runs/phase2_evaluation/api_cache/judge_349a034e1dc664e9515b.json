@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 1.0,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate answer accurately provides the exact fungicides and dosages recommended by ICAR-IIWBR for yellow rust in wheat, matching both the reference and context precisely.",
+  "judge_error": null
+}

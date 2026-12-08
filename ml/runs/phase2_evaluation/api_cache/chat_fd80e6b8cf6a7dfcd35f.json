@@ -1,0 +1,23 @@
+{
+  "answer": "Namaste! As AgriNexus AI, your evidence-grounded precision agronomy advisor, I am here to help you with your wheat crop.\n\nAccording to **ICAR-IIWBR (Indian Institute of Wheat and Barley Research)** recommendations for the management of yellow rust (*Puccinia striiformis*) in wheat:\n\n* **Fungicide Recommendation:** Propiconazole 25% EC (Tilt / Bumper etc.)\n* **Exact Dosage:** 0.1% spray (which translates to **500 ml of Propiconazole 25% EC per hectare**, mixed in about 500-700 liters of water to ensure thorough coverage of the foliage).\n* **Application Timing:** Initiate the spray immediately upon observing the first appearance of yellow rust pustules (characterized by yellow stripes of powder on leaves) to prevent secondary spread, especially during cool, humid weather conditions favorable for the disease.\n\n*Note on Context:* Since no specific farm profile records are currently available in your system context ([UNAVAILABLE]), please apply this dosage as a standard preventative or early-intervention guideline for your region, and ensure proper calibration of your spray equipment. \n\nLet me know if you need guidance on weather conditions or spraying safety measures!",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": false,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [],
+    "retrieval_latency_ms": 0.0,
+    "context_audit": {
+      "intents": [
+        "disease"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 1618.49
+  }
+}

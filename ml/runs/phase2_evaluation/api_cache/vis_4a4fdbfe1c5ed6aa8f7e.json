@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "healthy",
+    "crop": "cassava",
+    "crop_confidence": 0.95,
+    "disease": "healthy",
+    "disease_name": "Healthy",
+    "disease_confidence": 0.92,
+    "type": "None",
+    "severity": "Low",
+    "supported": true,
+    "message": "Foliage healthy: Healthy at 92% confidence.",
+    "description": "The cassava foliage appears vibrant and green with characteristic palmate leaves and reddish petioles. There are minor mechanical or insect feeding notches, but no systemic disease symptoms or major pathogen infections are visible.",
+    "treatment": "Chemical: None required. Organic: None required.",
+    "prevention": "Maintain optimal soil fertility, ensure proper weeding, and monitor regularly for signs of cassava mosaic disease or bacterial blight vectors.",
+    "top3_predictions": [
+      {
+        "name": "Healthy",
+        "confidence": 0.92
+      },
+      {
+        "name": "Cassava Brown Streak Disease",
+        "confidence": 0.05
+      },
+      {
+        "name": "Cassava Mosaic Virus",
+        "confidence": 0.03
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2724.41
+}

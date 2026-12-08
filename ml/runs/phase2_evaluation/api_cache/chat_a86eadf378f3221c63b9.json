@@ -1,0 +1,39 @@
+{
+  "answer": "ICAR-IIWBR (भारतीय गेहूं एवं जौ अनुसंधान संस्थान) के प्रमाणित दिशा-निर्देशों के अनुसार, गेहूं में **पीला रतुआ (Yellow/Stripe Rust)** रोग के पहले लक्षण दिखते ही (जब पत्तियों पर रेखीय कतारों में चमकीले पीले-नारंगी फफोले दिखाई दें और उंगली पर पीला पाउडर लगे), साफ और सूखे मौसम में निम्नलिखित में से किसी एक फफूनाशक की संस्तुति की जाती है:\n\n1. **प्रोपिकोनाजोल 25% ई.सी. (Propiconazole 25% EC):** 0.1% की दर से (यानी **1 मिलीलीटर प्रति लीटर पानी**; लगभग **200 मिलीलीटर दवा 200 लीटर पानी में प्रति एकड़**)।\n2. **टेबुकोनाजोल 25.9% ई.सी. (Tebuconazole 25.9% EC):** **1 मिलीलीटर प्रति लीटर पानी** की दर से।\n\n**बचाव व रोकथाम के उपाय:**\n* रोग के प्रति सहनशील अनुशंसित किस्में (जैसे DBW-187, DBW-222, DBW-303, HD-3226) उगाएं। \n* तराई या पहाड़ी क्षेत्रों के हॉटस्पॉट में संवेदनशील किस्मों की बुआई से बचें।",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": true,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [
+      {
+        "kb_id": "wheat_yellow_rust",
+        "score": 33.8723,
+        "source_name": "ICAR-IIWBR (Indian Institute of Wheat and Barley Research)"
+      },
+      {
+        "kb_id": "wheat",
+        "score": 15.9677,
+        "source_name": "ICAR-IIWBR (Indian Institute of Wheat and Barley Research) & MoA&FW Soil Health Card"
+      },
+      {
+        "kb_id": "yellow_leaves",
+        "score": 5.8351,
+        "source_name": "ICAR Soil Science & Plant Nutrition Extension Guides"
+      }
+    ],
+    "retrieval_latency_ms": 0.159,
+    "context_audit": {
+      "intents": [
+        "disease"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 1845.54
+  }
+}

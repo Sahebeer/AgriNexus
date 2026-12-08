@@ -1,0 +1,23 @@
+{
+  "answer": "Namaste! Main AgriNexus AI hoon, aapka precision agronomy advisor. \n\nUrea, DAP (Di-ammonium Phosphate), aur MOP (Muriate of Potash / Potash) mein nutrients (Nitrogen, Phosphorus, Potash) ka percentage is prakar hai:\n\n1. **Urea:** \n   - **Nitrogen (N):** 46% \n   - *(Source: ICAR standard fertilizer specifications)*\n\n2. **DAP (Di-ammonium Phosphate):** \n   - **Nitrogen (N):** 18%\n   - **Phosphorus (P₂O₅):** 46%\n   - *(Source: ICAR standard fertilizer specifications)*\n\n3. **MOP (Muriate of Potash / Potassium Chloride):** \n   - **Potassium (K₂O):** 60%\n   - *(Source: ICAR standard fertilizer specifications)*\n\nKya aapko in khad (fertilizers) ke application dose ya timing ke baare mein kuch aur jankari chahiye?",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": false,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [],
+    "retrieval_latency_ms": 0.0,
+    "context_audit": {
+      "intents": [
+        "soil"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 1455.66
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "answer": "ICAR-NRRI (National Rice Research Institute, Cuttack) के प्रमाणित दिशानिर्देशों के अनुसार, धान में झोंका रोग (ब्लास्ट - *Pyricularia / Magnaporthe oryzae*, जिसके लक्षण पत्तियों पर धुरी/हीरे के आकार के धूसर-सफेद केंद्र और गहरे भूरे रंग के किनारे होते हैं) के नियंत्रण के लिए निम्नलिखित फफूंदनाशी और खुराक उपयोगी है:\n\n* **रासायनिक नियंत्रण (Chemical Control):** \n  * **Tricyclazole 75% WP:** 0.6 ग्राम प्रति लीटर पानी (यानी 200 लीटर पानी में 120 ग्राम प्रति एकड़) की दर से घोल बनाकर छिड़काव करें।\n  * **विकल्प (Alternative):** Isoprothiolane 40% EC @ 1.5 मिलीलीटर प्रति लीटर पानी।\n  * **छिड़काव का समय:** रोग के शुरुआती लक्षण दिखाई देते ही तुरंत छिड़काव करें और यदि रोग बना रहे तो बालियां निकलते समय (panicle emergence) इसे दोहराएं।\n\n* **सांस्कृतिक नियंत्रण (Cultural Control):**\n  * अत्यधिक नाइट्रोजन उर्वरक के ऊपरी प्रयोग (top-dressing) से बचें; नाइट्रोजन को विभाजित मात्रा (split N application) में दें।\n  * संक्रमित पुआल को जलाएं या खाद बनाएं।",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": true,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [
+      {
+        "kb_id": "rice_blast",
+        "score": 35.3224,
+        "source_name": "ICAR-NRRI (National Rice Research Institute, Cuttack)"
+      },
+      {
+        "kb_id": "rice",
+        "score": 18.4499,
+        "source_name": "ICAR-NRRI (National Rice Research Institute) & MoA&FW Soil Health Card"
+      },
+      {
+        "kb_id": "msp_cacp",
+        "score": 4.7588,
+        "source_name": "Commission for Agricultural Costs and Prices (CACP) / PIB Govt. of India (2025–26)"
+      }
+    ],
+    "retrieval_latency_ms": 0.174,
+    "context_audit": {
+      "intents": [
+        "disease"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 1541.76
+  }
+}

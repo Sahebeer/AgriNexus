@@ -1,0 +1,435 @@
+{
+  "generated_at_utc": "2026-12-08T00:07:28.806316+00:00",
+  "datasets": [
+    {
+      "name": "Sentinel-1 Radiometrically Terrain Corrected (RTC) C-Band SAR",
+      "provider": "Microsoft Planetary Computer STAC",
+      "collection": "sentinel-1-rtc",
+      "license": "Copernicus Sentinel Data Terms (Open Access)",
+      "resolution": "10m ground range (gamma0 linear power, VV & VH)",
+      "role": "Primary live SAR observation source"
+    },
+    {
+      "name": "Sentinel-2 Level-2A (BOA Reflectance + SCL)",
+      "provider": "Element84 Earth Search STAC (AWS Open Data)",
+      "collection": "sentinel-2-l2a",
+      "license": "Copernicus Sentinel Data Terms (Open Access)",
+      "resolution": "10m (Red, NIR, Green, Blue) / 20m (SWIR16, SCL)",
+      "role": "Primary live optical vegetation & barren-land persistence source"
+    },
+    {
+      "name": "ESA WorldCover 10m 2021 v200",
+      "provider": "Microsoft Planetary Computer STAC",
+      "collection": "esa-worldcover",
+      "license": "CC-BY 4.0",
+      "resolution": "10m (11 classes)",
+      "role": "Barren-land screening exclusion mask (algorithm input)"
+    },
+    {
+      "name": "Esri / Impact Observatory 10m Annual Land Cover (2023)",
+      "provider": "Microsoft Planetary Computer STAC",
+      "collection": "io-lulc-annual-v02",
+      "license": "CC-BY 4.0 (Impact Observatory / Microsoft / Esri)",
+      "resolution": "10m annual (9 classes)",
+      "role": "Independent external reference product for barren-land cross-validation (NOT used as algorithm input)"
+    }
+  ],
+  "benchmark_sites": [
+    {
+      "site_id": "punjab_ludhiana_cropland",
+      "name": "Ludhiana Irrigated Cropland",
+      "region": "Punjab",
+      "zone": "Trans-Gangetic Plain",
+      "crop": "Wheat/Rice",
+      "center": [
+        30.825,
+        75.785
+      ],
+      "polygon": [
+        [
+          75.7835,
+          30.8235
+        ],
+        [
+          75.7865,
+          30.8235
+        ],
+        [
+          75.7865,
+          30.8265
+        ],
+        [
+          75.7835,
+          30.8265
+        ],
+        [
+          75.7835,
+          30.8235
+        ]
+      ]
+    },
+    {
+      "site_id": "haryana_karnal_wheat_rice",
+      "name": "Karnal Irrigated Cropland",
+      "region": "Haryana",
+      "zone": "Trans-Gangetic Plain",
+      "crop": "Wheat/Paddy",
+      "center": [
+        29.685,
+        76.92
+      ],
+      "polygon": [
+        [
+          76.9185,
+          29.6835
+        ],
+        [
+          76.9215,
+          29.6835
+        ],
+        [
+          76.9215,
+          29.6865
+        ],
+        [
+          76.9185,
+          29.6865
+        ],
+        [
+          76.9185,
+          29.6835
+        ]
+      ]
+    },
+    {
+      "site_id": "up_meerut_sugarcane",
+      "name": "Meerut Sugarcane Belt",
+      "region": "Uttar Pradesh",
+      "zone": "Upper Gangetic Plain",
+      "crop": "Sugarcane/Wheat",
+      "center": [
+        29.08,
+        77.62
+      ],
+      "polygon": [
+        [
+          77.6185,
+          29.0785
+        ],
+        [
+          77.6215,
+          29.0785
+        ],
+        [
+          77.6215,
+          29.0815
+        ],
+        [
+          77.6185,
+          29.0815
+        ],
+        [
+          77.6185,
+          29.0785
+        ]
+      ]
+    },
+    {
+      "site_id": "mp_sehore_soybean",
+      "name": "Sehore Malwa Plateau",
+      "region": "Madhya Pradesh",
+      "zone": "Central Plateau",
+      "crop": "Soybean/Wheat",
+      "center": [
+        23.18,
+        77.05
+      ],
+      "polygon": [
+        [
+          77.0485,
+          23.1785
+        ],
+        [
+          77.0515,
+          23.1785
+        ],
+        [
+          77.0515,
+          23.1815
+        ],
+        [
+          77.0485,
+          23.1815
+        ],
+        [
+          77.0485,
+          23.1785
+        ]
+      ]
+    },
+    {
+      "site_id": "maharashtra_nashik_rural",
+      "name": "Nashik Rural Farmland",
+      "region": "Maharashtra",
+      "zone": "Western Plateau",
+      "crop": "Grapes/Onion",
+      "center": [
+        20.145,
+        74.06
+      ],
+      "polygon": [
+        [
+          74.0585,
+          20.1435
+        ],
+        [
+          74.0615,
+          20.1435
+        ],
+        [
+          74.0615,
+          20.1465
+        ],
+        [
+          74.0585,
+          20.1465
+        ],
+        [
+          74.0585,
+          20.1435
+        ]
+      ]
+    },
+    {
+      "site_id": "maharashtra_vidarbha_cotton",
+      "name": "Yavatmal Rainfed Cotton",
+      "region": "Maharashtra",
+      "zone": "Western Plateau (Black Soil)",
+      "crop": "Cotton/Soybean",
+      "center": [
+        20.38,
+        78.18
+      ],
+      "polygon": [
+        [
+          78.1785,
+          20.3785
+        ],
+        [
+          78.1815,
+          20.3785
+        ],
+        [
+          78.1815,
+          20.3815
+        ],
+        [
+          78.1785,
+          20.3815
+        ],
+        [
+          78.1785,
+          20.3785
+        ]
+      ]
+    },
+    {
+      "site_id": "karnataka_dharwad_deccan",
+      "name": "Dharwad Deccan Plateau",
+      "region": "Karnataka",
+      "zone": "Southern Plateau",
+      "crop": "Jowar/Cotton",
+      "center": [
+        15.49,
+        75.08
+      ],
+      "polygon": [
+        [
+          75.0785,
+          15.4885
+        ],
+        [
+          75.0815,
+          15.4885
+        ],
+        [
+          75.0815,
+          15.4915
+        ],
+        [
+          75.0785,
+          15.4915
+        ],
+        [
+          75.0785,
+          15.4885
+        ]
+      ]
+    },
+    {
+      "site_id": "tn_thanjavur_delta",
+      "name": "Thanjavur Cauvery Delta",
+      "region": "Tamil Nadu",
+      "zone": "East Coast Delta",
+      "crop": "Paddy",
+      "center": [
+        10.82,
+        79.18
+      ],
+      "polygon": [
+        [
+          79.1785,
+          10.8185
+        ],
+        [
+          79.1815,
+          10.8185
+        ],
+        [
+          79.1815,
+          10.8215
+        ],
+        [
+          79.1785,
+          10.8215
+        ],
+        [
+          79.1785,
+          10.8185
+        ]
+      ]
+    },
+    {
+      "site_id": "ap_guntur_coastal",
+      "name": "Guntur Coastal Plains",
+      "region": "Andhra Pradesh",
+      "zone": "East Coast Plains",
+      "crop": "Chilli/Cotton",
+      "center": [
+        16.25,
+        80.38
+      ],
+      "polygon": [
+        [
+          80.3785,
+          16.2485
+        ],
+        [
+          80.3815,
+          16.2485
+        ],
+        [
+          80.3815,
+          16.2515
+        ],
+        [
+          80.3785,
+          16.2515
+        ],
+        [
+          80.3785,
+          16.2485
+        ]
+      ]
+    },
+    {
+      "site_id": "gujarat_rajkot_saurashtra",
+      "name": "Rajkot Saurashtra Dryland",
+      "region": "Gujarat",
+      "zone": "Gujarat Plains & Hills",
+      "crop": "Groundnut/Cotton",
+      "center": [
+        22.22,
+        70.65
+      ],
+      "polygon": [
+        [
+          70.6485,
+          22.2185
+        ],
+        [
+          70.6515,
+          22.2185
+        ],
+        [
+          70.6515,
+          22.2215
+        ],
+        [
+          70.6485,
+          22.2215
+        ],
+        [
+          70.6485,
+          22.2185
+        ]
+      ]
+    },
+    {
+      "site_id": "rajasthan_jodhpur_arid",
+      "name": "Jodhpur Arid Margin",
+      "region": "Rajasthan",
+      "zone": "Western Dry Region",
+      "crop": "Pearl Millet / Barren",
+      "center": [
+        26.45,
+        72.85
+      ],
+      "polygon": [
+        [
+          72.8485,
+          26.4485
+        ],
+        [
+          72.8515,
+          26.4485
+        ],
+        [
+          72.8515,
+          26.4515
+        ],
+        [
+          72.8485,
+          26.4515
+        ],
+        [
+          72.8485,
+          26.4485
+        ]
+      ]
+    },
+    {
+      "site_id": "assam_nagaon_humid",
+      "name": "Nagaon Brahmaputra Valley",
+      "region": "Assam",
+      "zone": "Eastern Himalayan Humid",
+      "crop": "Paddy/Tea",
+      "center": [
+        26.32,
+        92.65
+      ],
+      "polygon": [
+        [
+          92.6485,
+          26.3185
+        ],
+        [
+          92.6515,
+          26.3185
+        ],
+        [
+          92.6515,
+          26.3215
+        ],
+        [
+          92.6485,
+          26.3215
+        ],
+        [
+          92.6485,
+          26.3185
+        ]
+      ]
+    }
+  ]
+}

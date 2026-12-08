@@ -1,0 +1,78 @@
+{
+  "status": "estimated",
+  "label": "estimated, ~250 m resolution",
+  "source": "ISRIC SoilGrids 2.0 (maps.isric.org WCS)",
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "layers": [
+    {
+      "depth": "0-5cm",
+      "ph_h2o": 6.95,
+      "soc_g_kg": 23.15,
+      "clay_pct": 30.2,
+      "sand_pct": 49.3,
+      "silt_pct": 20.55,
+      "bulk_density_kg_dm3": 1.435,
+      "total_nitrogen_g_kg": 2.185,
+      "cec_cmol_kg": 27.55
+    },
+    {
+      "depth": "5-15cm",
+      "ph_h2o": 6.95,
+      "soc_g_kg": 13.55,
+      "clay_pct": 32.2,
+      "sand_pct": 47.75,
+      "silt_pct": 20.0,
+      "bulk_density_kg_dm3": 1.43,
+      "total_nitrogen_g_kg": 1.185,
+      "cec_cmol_kg": 25.7
+    },
+    {
+      "depth": "15-30cm",
+      "ph_h2o": 6.95,
+      "soc_g_kg": 7.2,
+      "clay_pct": 36.65,
+      "sand_pct": 44.15,
+      "silt_pct": 19.15,
+      "bulk_density_kg_dm3": 1.445,
+      "total_nitrogen_g_kg": 0.875,
+      "cec_cmol_kg": 26.05
+    }
+  ],
+  "topsoil_0_30cm": {
+    "ph_h2o": 6.95,
+    "soc_g_kg": 11.97,
+    "clay_pct": 34.09,
+    "sand_pct": 46.21,
+    "silt_pct": 19.67,
+    "bulk_density_kg_dm3": 1.44,
+    "total_nitrogen_g_kg": 1.2,
+    "cec_cmol_kg": 26.18
+  },
+  "units": {
+    "ph_h2o": "pH",
+    "soc_g_kg": "g/kg",
+    "clay_pct": "%",
+    "sand_pct": "%",
+    "silt_pct": "%",
+    "bulk_density_kg_dm3": "kg/dm3",
+    "total_nitrogen_g_kg": "g/kg",
+    "cec_cmol_kg": "cmol(c)/kg"
+  },
+  "texture_class_usda": "sandy clay loam",
+  "suggested_app_texture": "Loamy",
+  "sampling": {
+    "methods": [
+      "median of valid pixels within ~750 m"
+    ],
+    "min_valid_pixels": 2
+  },
+  "errors": [],
+  "notes": [
+    "Modelled estimate from global soil maps; not a soil test.",
+    "total_nitrogen is total soil N (g/kg), not plant-available N (kg/ha).",
+    "Farmer-entered or lab N/P/K/pH always take precedence and are never overwritten."
+  ],
+  "fetched_at": "2026-12-07T23:49:05.193467+00:00",
+  "site_name": "coimbatore_tamilnadu"
+}

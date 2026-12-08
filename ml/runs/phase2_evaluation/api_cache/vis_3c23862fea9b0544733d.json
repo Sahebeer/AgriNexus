@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "citrus",
+    "crop_confidence": 0.95,
+    "disease": "citrus_greening",
+    "disease_name": "Citrus Greening (Huanglongbing / HLB)",
+    "disease_confidence": 0.91,
+    "type": "Bacterial Pathogen",
+    "severity": "High",
+    "supported": true,
+    "message": "Definitive diagnosis: Citrus Greening (Huanglongbing / HLB) at 91% confidence.",
+    "description": "The citrus leaf exhibits classic asymmetric chlorosis (yellowing) with green veins remaining prominent, which is a hallmark symptom of Huanglongbing (HLB) or Citrus Greening caused by the bacterium Candidatus Liberibacter asiaticus.",
+    "treatment": "Chemical: Foliar application of Zinc and Manganese micronutrient sprays to temporarily mask symptoms and improve tree vigor. No direct chemical cure exists for the bacteria once infected. Insecticides like Imidacloprid (0.5 g/L) or Dimethoate (1.5 ml/L) can be applied to control the Asian citrus psyllid vector. Organic: Application of compost teas, neem oil (5 ml/L) for vector management, and beneficial microbes (Bacillus subtilis) to support root and soil health.",
+    "prevention": "Use certified disease-free nursery stock, control Asian citrus psyllid populations aggressively through traps and systemic insecticides, and immediately rogue out and destroy severely infected trees to prevent pathogen spread.",
+    "top3_predictions": [
+      {
+        "name": "Citrus Greening (Huanglongbing / HLB)",
+        "confidence": 0.91
+      },
+      {
+        "name": "Zinc Deficiency",
+        "confidence": 0.06
+      },
+      {
+        "name": "Iron Chlorosis",
+        "confidence": 0.03
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2356.91
+}

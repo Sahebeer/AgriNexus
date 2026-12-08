@@ -1,0 +1,62 @@
+{
+  "generated_date": "2026-12-08",
+  "datasets": [
+    {
+      "name": "AgriNexus Authoritative Knowledge Base v2.0",
+      "path": "apps/backend/app/services/knowledge_base.json",
+      "entries": 30,
+      "classification": "curated_from_authoritative_sources",
+      "sources": [
+        "ICAR-IIWBR",
+        "ICAR-NRRI",
+        "ICAR-CICR",
+        "ICAR-CPRI",
+        "ICAR-IIHR",
+        "ICAR-DRMR",
+        "ICAR-IIMR",
+        "ICAR-CSSRI",
+        "MoA&FW Soil Health Card",
+        "CACP/PIB MSP 2025-26",
+        "PM-KISAN/PMFBY/KCC/PMKSY/SMAM",
+        "IMD AgroMet",
+        "ESA Copernicus"
+      ]
+    },
+    {
+      "name": "Multilingual Agricultural QA & Guardrail Eval Set",
+      "path": "datasets/phase2_eval/qa_multilingual_rag_eval.json",
+      "size": "22 in-scope (10 EN, 6 HI, 6 Hinglish) + 9 out-of-scope (3 EN, 3 HI, 3 Hinglish)",
+      "classification": "mixed (curated_from_authoritative_sources + controlled_synthetic_guardrail)"
+    },
+    {
+      "name": "Plant Disease Held-Out Evaluation Subset (Clean Split)",
+      "path": "ml/runs/clean_split/manifest.csv",
+      "size": "200 val (calibration only) + 30 held-out test (15 lab + 15 field)",
+      "classification": "real (PlantVillage + PlantDoc, deduplicated zero-leakage split)"
+    },
+    {
+      "name": "Unseen Crop Open-Set Subset (Cassava)",
+      "path": "leaf_dataset/image data/test/Cassava/",
+      "size": "12 real Cassava leaf images across 5 classes",
+      "classification": "real (unseen crop species excluded from ConvNeXt training)"
+    },
+    {
+      "name": "OOD Non-Leaf Real Photographs",
+      "path": "datasets/phase2_eval/non_leaf/manifest.json",
+      "size": "12 real non-plant photos (Wikimedia Commons / Wikipedia pageimages)",
+      "classification": "real"
+    },
+    {
+      "name": "CACP-Grounded Synthetic Farm Expense Scenarios",
+      "path": "datasets/phase2_eval/expense_scenarios.json",
+      "size": "6 multi-crop scenarios across 6 Indian states",
+      "classification": "synthetic_grounded_in_cacp_benchmarks"
+    },
+    {
+      "name": "ISRIC SoilGrids 2.0 WCS Historical Cache (India)",
+      "path": "apps/backend/data_cache/soilgrids/",
+      "size": "5 estimated agricultural sites + 1 built-up masked site",
+      "classification": "real_modeled_remote_sensing_estimate"
+    }
+  ]
+}

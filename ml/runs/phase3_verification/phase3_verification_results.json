@@ -1,0 +1,719 @@
+{
+  "generated_utc": "2026-12-07T23:53:55.062818+00:00",
+  "phase": "Phase 3 \u2014 Existing Model and Curated Intelligence Verification",
+  "components": {
+    "1_convnext_plant_disease": {
+      "device": "mps",
+      "total_parameters": 87628989,
+      "sha256": {
+        "best_model.pth": "bfdcb25824bf5dcf52f4eaff9d6bdeec6ba6dc2261ebc480283af9496967673a",
+        "gate1_model.pth": "a4745c81ae873df32bc5565a68e858255211809c45afc809dd57d980d7a63393",
+        "class_mapping.json": "2820ae0503cadab74feb18118fef3dc77ae690da929356107db8463c044b368b"
+      },
+      "deployed_matches_eval_sha256": true,
+      "checkpoint_metadata": {
+        "epoch": 1,
+        "image_size": 384,
+        "val_acc": 0.9518,
+        "val_macro_f1": 0.8851,
+        "temperature": 0.827,
+        "num_classes": 61
+      },
+      "production_config": {
+        "backbone": "convnext_base",
+        "image_size": 384,
+        "num_classes": 61,
+        "temperature": 0.8234,
+        "tta_mode": "hflip",
+        "gate1_enabled": false,
+        "energy_threshold": -2.0,
+        "entropy_threshold_bits": 4.5,
+        "confidence_threshold": 0.25
+      },
+      "manifest_audit": {
+        "total_images": 41586,
+        "splits": {
+          "val": 6436,
+          "test": 6100,
+          "train": 28817,
+          "field_test": 233
+        },
+        "sources": {
+          "image_data": 39114,
+          "PlantDoc": 2472
+        },
+        "cross_split_sha256_overlap": 0,
+        "cross_split_group_overlap": 0
+      },
+      "recorded_eval_metrics": {
+        "stage3_test": {
+          "n": 5963,
+          "acc": 0.9661,
+          "macro_p": 0.917,
+          "macro_r": 0.9251,
+          "macro_f1": 0.917,
+          "raw_ece": 0.0358,
+          "cal_ece": 0.0059,
+          "temperature": 0.8234,
+          "lab_summary": {
+            "n": 5616,
+            "acc": 0.9774,
+            "macro_p": 0.9562,
+            "macro_r": 0.9585,
+            "macro_f1": 0.957
+          },
+          "field_summary": {
+            "n": 347,
+            "acc": 0.7839,
+            "macro_p": 0.7894,
+            "macro_r": 0.7644,
+            "macro_f1": 0.7612
+          }
+        },
+        "stage3_field_test": {
+          "n": 231,
+          "acc": 0.6926,
+          "macro_p": 0.7018,
+          "macro_r": 0.6845,
+          "macro_f1": 0.6768,
+          "raw_ece": 0.1079,
+          "cal_ece": 0.1585,
+          "temperature": 0.8234
+        },
+        "gate1_val_calibration": {
+          "status": "ok",
+          "checkpoint": "/content/drive/MyDrive/AgriNexus/checkpoints/gate1_model.pth",
+          "n_val": 6430,
+          "leaf_idx": 0,
+          "mean_leaf_prob": 0.4601,
+          "acceptance_by_threshold": {
+            "0.5": 0.3532,
+            "0.6": 0.1132,
+            "0.7": 0.0134,
+            "0.8": 0.0,
+            "0.9": 0.0
+          }
+        }
+      },
+      "reproduced_field_test_full": {
+        "n": 233,
+        "num_present_classes": 27,
+        "accuracy": 0.6824,
+        "macro_precision": 0.696,
+        "macro_recall": 0.6776,
+        "macro_f1": 0.67,
+        "raw_ece_15bin": 0.1176,
+        "cal_ece_15bin": 0.1766,
+        "temperature": 0.8234
+      },
+      "reproduced_test_stratified_10_per_class": {
+        "n": 581,
+        "num_present_classes": 59,
+        "accuracy": 0.9484,
+        "macro_precision": 0.9514,
+        "macro_recall": 0.9469,
+        "macro_f1": 0.9475,
+        "raw_ece_15bin": 0.0477,
+        "cal_ece_15bin": 0.0245,
+        "temperature": 0.8234
+      },
+      "ood_sample_images_check": {
+        "n_images": 11,
+        "gate1_enabled_runtime": false,
+        "n_rejected_ood": 0,
+        "records": [
+          {
+            "file": "1.jpeg",
+            "is_ood": false,
+            "rejection_reason": null,
+            "class_name": "Corn___Gray_spot",
+            "confidence": 0.8113,
+            "energy_score": -6.6145,
+            "entropy_bits": 1.1268,
+            "inference_ms": 351.06
+          },
+          {
+            "file": "13re-garden-beech-05-kqcp-mediumSquareAt3X.jpg",
+            "is_ood": false,
+            "rejection_reason": null,
+            "class_name": "Tomato___Late_blight",
+            "confidence": 0.8842,
+            "energy_score": -6.0934,
+            "entropy_bits": 0.8397,
+            "inference_ms": 167.27
+          },
+          {
+            "file": "2.jpeg",
+            "is_ood": false,
+            "rejection_reason": null,
+            "class_name": "Corn___Rust",
+            "confidence": 0.9821,
+            "energy_score": -6.8531,
+            "entropy_bits": 0.2261,
+            "inference_ms": 143.11
+          },
+          {
+            "file": "3.jpeg",
+            "is_ood": false,
+            "rejection_reason": null,
+            "class_name": "Corn___Blight",
+            "confidence": 0.9941,
+            "energy_score": -7.5147,
+            "entropy_bits": 0.0841,
+            "inference_ms": 142.41
+          },
+          {
+            "file": "Screenshot 2026-08-31 at 12.07.56\u202fAM.png",
+            "is_ood": false,
+            "rejection_reason": null,
+            "class_name": "Peach___Healthy",
+            "confidence": 0.2366,
+            "energy_score": -5.2781,
+            "entropy_bits": 4.02,
+            "inference_ms": 150.36
+          },
+          {
+            "file": "dataset-card.jpg",
+            "is_ood": false,
+            "rejection_reason": null,
+            "class_name": "Potato___Late_blight",
+            "confidence": 0.5328,
+            "energy_score": -6.9323,
+            "entropy_bits": 1.1893,
+            "inference_ms": 134.94
+          },
+          {
+            "file": "images-2.jpeg",
+            "is_ood": false,
+            "rejection_reason": null,
+            "class_name": "Tomato___Early_blight",
+            "confidence": 0.9504,
+            "energy_score": -7.6268,
+            "entropy_bits": 0.3955,
+            "inference_ms": 130.68
+          },
+          {
+            "file": "images-3.jpeg",
+            "is_ood": false,
+            "rejection_reason": null,
+            "class_name": "Apple___Rust",
+            "confidence": 0.9442,
+            "energy_score": -6.9209,
+            "entropy_bits": 0.4438,
+            "inference_ms": 133.31
+          },
+          {
+            "file": "images.jpeg",
+            "is_ood": false,
+            "rejection_reason": null,
+            "class_name": "Tomato___Early_blight",
+            "confidence": 0.507,
+            "energy_score": -5.7293,
+            "entropy_bits": 2.3131,
+            "inference_ms": 130.17
+          },
+          {
+            "file": "istockphoto-483451251-612x612.jpg",
+            "is_ood": false,
+            "rejection_reason": null,
+            "class_name": "Apple___Rust",
+            "confidence": 0.9954,
+            "energy_score": -8.0559,
+            "entropy_bits": 0.0664,
+            "inference_ms": 140.54
+          },
+          {
+            "file": "istockphoto-928917010-612x612.jpg",
+            "is_ood": false,
+            "rejection_reason": null,
+            "class_name": "Apple___Scab",
+            "confidence": 0.9948,
+            "energy_score": -8.0539,
+            "entropy_bits": 0.0731,
+            "inference_ms": 141.9
+          }
+        ]
+      },
+      "elapsed_s": 96.32
+    },
+    "2_soil_random_forest": {
+      "deployed_sha256": "8efc28b246f6add5693c6c1b46e6f442c7d752290ec02993a74c76cd1a4a3dc3",
+      "candidate_sha256": "eb104f08281287488cd1991195957c0adfdc4e1273b4a0393e9332fb698d13d8",
+      "deployed_equals_candidate": false,
+      "model_version": "soil-crop-rf-v1",
+      "hyperparameters": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "random_state": 42
+      },
+      "dataset_audit": {
+        "rows": 2200,
+        "classes": 22,
+        "min_per_class": 100,
+        "max_per_class": 100,
+        "npk_integer_fraction": {
+          "N": 1.0,
+          "P": 1.0,
+          "K": 1.0
+        },
+        "provenance_classification": "Augmented / Derived Benchmark Dataset (Atharva Ingle Kaggle Crop_recommendation.csv, Apache-2.0)"
+      },
+      "mahalanobis_gate": {
+        "gate_features": [
+          "N",
+          "P",
+          "K",
+          "ph",
+          "humidity"
+        ],
+        "df": 5,
+        "threshold_chi2_099": 15.0863,
+        "ungated_features": [
+          "temperature",
+          "rainfall"
+        ]
+      },
+      "reported_metrics": {
+        "val": {
+          "accuracy": 0.990909090909091,
+          "macro_f1": 0.9908989786631611,
+          "top_3_accuracy": 1.0,
+          "ece": 0.04755555555555563
+        },
+        "test": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "top_3_accuracy": 1.0,
+          "ece": 0.04845454545454551
+        }
+      },
+      "reproduced_metrics": {
+        "val": {
+          "n": 330,
+          "accuracy": 0.990909,
+          "macro_precision": 0.991477,
+          "macro_recall": 0.990909,
+          "macro_f1": 0.990899,
+          "top_3_accuracy": 1.0,
+          "ece_15bin": 0.0478
+        },
+        "test": {
+          "n": 330,
+          "accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "top_3_accuracy": 1.0,
+          "ece_15bin": 0.0485
+        }
+      },
+      "ood_scenario_checks": {
+        "in_distribution_rice": {
+          "predicted_crop": "Rice",
+          "classifier_confidence": 0.94,
+          "classifier_status": "confident",
+          "ood_distance": 1.2292,
+          "ood_reason": null,
+          "weather_source": "manual_inputs"
+        },
+        "missing_weather_safe_defaults": {
+          "predicted_crop": "Coffee",
+          "classifier_confidence": 0.3367,
+          "classifier_status": "soft_ood",
+          "ood_distance": 1.5995,
+          "ood_reason": "weather features missing; safe defaults used; classifier confidence 0.34 below 0.40",
+          "weather_source": "safe_defaults"
+        },
+        "extreme_hard_ood": {
+          "predicted_crop": "Grapes",
+          "classifier_confidence": 0.3567,
+          "classifier_status": "hard_ood",
+          "ood_distance": 234.7044,
+          "ood_reason": "pH outside 3.5\u20139.5; nitrogen above 300 mg/kg; phosphorus above 200 mg/kg; potassium above 300 mg/kg; moisture outside 5\u201390%",
+          "weather_source": "manual_inputs"
+        },
+        "mahalanobis_soft_ood": {
+          "predicted_crop": "Grapes",
+          "classifier_confidence": 0.38,
+          "classifier_status": "soft_ood",
+          "ood_distance": 109.6128,
+          "ood_reason": "classifier confidence 0.38 below 0.40; Mahalanobis distance 109.6 exceeds 15.1",
+          "weather_source": "manual_inputs"
+        }
+      }
+    },
+    "3_real_sentinel2_pipeline": {
+      "pure_math_max_abs_err": {
+        "ndvi": 0.0,
+        "ndwi": 0.0,
+        "savi": 0.0,
+        "evi": 0.0
+      },
+      "boa_offset_guard_verified": true,
+      "scl_invalid_classes": [
+        0,
+        1,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "live_stac_verification": {
+        "site": "Ludhiana Irrigated Cropland (Punjab, ~10 ha)",
+        "features_found_90d": 19,
+        "scenes_selected": 5,
+        "scene_id": "S2B_43REQ_20261207_0_L2A",
+        "acquisition_date": "2026-12-07",
+        "scene_cloud_pct": 20.50609,
+        "boa_offset_applied": true,
+        "crs": "EPSG:32643",
+        "pipeline_result": {
+          "ndvi": {
+            "field_pixel_count": 953,
+            "valid_pixel_count": 953,
+            "valid_pixel_pct": 100.0,
+            "mean": 0.2951,
+            "median": 0.2936,
+            "p10": 0.1854,
+            "p90": 0.4107,
+            "std": 0.0876
+          },
+          "savi_mean": 0.1639,
+          "ndwi_mean": -0.3692,
+          "evi_mean": 0.1682
+        },
+        "independent_recomputation": {
+          "ndvi": 0.2951,
+          "ndwi": -0.3692,
+          "savi": 0.1639,
+          "evi": 0.1682
+        },
+        "exact_match": true,
+        "elapsed_s": 9.72
+      }
+    },
+    "4_intelligent_crop_calendar": {
+      "curated_crop_count": 13,
+      "metadata_coverage_count": 13,
+      "all_curated_have_metadata": true,
+      "scenario_results": [
+        {
+          "input_crop": "Rice",
+          "resolved_crop": "Rice",
+          "is_fallback": false,
+          "sow_date": "2026-06-15",
+          "event_count": 24,
+          "min_das": -14,
+          "max_das": 140,
+          "chronological_ok": true,
+          "date_arithmetic_ok": true,
+          "season": "Kharif (Irrigated Transplanted)",
+          "source_reference": "ICAR-NRRI / PAU Package of Practices for Kharif Crops (Transplanted Paddy)"
+        },
+        {
+          "input_crop": "Wheat",
+          "resolved_crop": "Wheat",
+          "is_fallback": false,
+          "sow_date": "2026-11-10",
+          "event_count": 22,
+          "min_das": -14,
+          "max_das": 140,
+          "chronological_ok": true,
+          "date_arithmetic_ok": true,
+          "season": "Rabi (Irrigated Timely Sown)",
+          "source_reference": "ICAR-IIWBR / PAU Package of Practices for Rabi Crops (Wheat)"
+        },
+        {
+          "input_crop": "Cotton",
+          "resolved_crop": "Cotton",
+          "is_fallback": false,
+          "sow_date": "2026-05-20",
+          "event_count": 20,
+          "min_das": -21,
+          "max_das": 180,
+          "chronological_ok": true,
+          "date_arithmetic_ok": true,
+          "season": "Kharif (Irrigated Bt Hybrid)",
+          "source_reference": "ICAR-CICR / TNAU Crop Production Guide (Bt Cotton)"
+        },
+        {
+          "input_crop": "Tomato",
+          "resolved_crop": "Tomato",
+          "is_fallback": false,
+          "sow_date": "2026-09-01",
+          "event_count": 22,
+          "min_das": -35,
+          "max_das": 120,
+          "chronological_ok": true,
+          "date_arithmetic_ok": true,
+          "season": "Kharif / Rabi (Transplanted Hybrid)",
+          "source_reference": "ICAR-IIHR Production Technology of Tomato"
+        },
+        {
+          "input_crop": "Potato",
+          "resolved_crop": "Potato",
+          "is_fallback": false,
+          "sow_date": "2026-10-20",
+          "event_count": 20,
+          "min_das": -14,
+          "max_das": 115,
+          "chronological_ok": true,
+          "date_arithmetic_ok": true,
+          "season": "Rabi (Plains) / Kharif (Hills)",
+          "source_reference": "ICAR-CPRI Package of Practices for Potato Cultivation"
+        },
+        {
+          "input_crop": "maize",
+          "resolved_crop": "Corn",
+          "is_fallback": false,
+          "sow_date": "2026-06-25",
+          "event_count": 20,
+          "min_das": -14,
+          "max_das": 120,
+          "chronological_ok": true,
+          "date_arithmetic_ok": true,
+          "season": "Kharif / Rabi (Single-Cross Hybrid Maize)",
+          "source_reference": "ICAR-IIMR Maize Production Technology"
+        },
+        {
+          "input_crop": "Apple",
+          "resolved_crop": "Apple",
+          "is_fallback": false,
+          "sow_date": "2024-02-29",
+          "event_count": 20,
+          "min_das": -30,
+          "max_das": 185,
+          "chronological_ok": true,
+          "date_arithmetic_ok": true,
+          "season": "Temperate Perennial (Spring Bud-Break to Autumn Harvest)",
+          "source_reference": "ICAR-CITH / YSPUHF Package of Practices for Fruit Crops (Apple)"
+        },
+        {
+          "input_crop": "Quinoa",
+          "resolved_crop": "Quinoa",
+          "is_fallback": true,
+          "sow_date": "2026-07-01",
+          "event_count": 10,
+          "min_das": -14,
+          "max_das": 115,
+          "chronological_ok": true,
+          "date_arithmetic_ok": true,
+          "season": "General",
+          "source_reference": "Generic ICAR / KVK baseline crop-cycle template (consult local KVK for crop-specific schedule)"
+        }
+      ],
+      "all_passed": true
+    },
+    "5_government_scheme_recommendation": {
+      "total_schemes": 31,
+      "national_schemes": 19,
+      "state_schemes": 12,
+      "last_verified": "2026-12-08",
+      "negative_farm_size_rejected": true,
+      "profile_results": {
+        "punjab_small_rice_wheat": {
+          "count": 14,
+          "scheme_ids": [
+            "pkvy_organic",
+            "smam_punjab",
+            "pmfby",
+            "pm_kisan_maan_dhan",
+            "urea_subsidy",
+            "pm_kisan",
+            "kcc",
+            "soil_health_card",
+            "aif",
+            "enam",
+            "smam",
+            "namo_drone_didi",
+            "pmddky",
+            "fpo_scheme"
+          ],
+          "all_marked_potentially_eligible": true,
+          "all_have_disclaimer": true,
+          "all_have_last_verified": true
+        },
+        "punjab_large_rice_wheat": {
+          "count": 12,
+          "scheme_ids": [
+            "smam_punjab",
+            "pmfby",
+            "urea_subsidy",
+            "pm_kisan",
+            "kcc",
+            "soil_health_card",
+            "aif",
+            "enam",
+            "smam",
+            "namo_drone_didi",
+            "pmddky",
+            "fpo_scheme"
+          ],
+          "all_marked_potentially_eligible": true,
+          "all_have_disclaimer": true,
+          "all_have_last_verified": true
+        },
+        "maharashtra_cotton_sugarcane": {
+          "count": 15,
+          "scheme_ids": [
+            "pmksy_drip",
+            "mahadbt_maharashtra",
+            "pmfby",
+            "urea_subsidy",
+            "cotton_msp_cci",
+            "sugarcane_frp",
+            "pm_kisan",
+            "kcc",
+            "soil_health_card",
+            "aif",
+            "enam",
+            "smam",
+            "namo_drone_didi",
+            "pmddky",
+            "fpo_scheme"
+          ],
+          "all_marked_potentially_eligible": true,
+          "all_have_disclaimer": true,
+          "all_have_last_verified": true
+        },
+        "hp_apple_orchard": {
+          "count": 14,
+          "scheme_ids": [
+            "apple_hp_midh",
+            "pmksy_drip",
+            "midh_horticulture",
+            "pmfby",
+            "pm_kisan_maan_dhan",
+            "pm_kisan",
+            "kcc",
+            "soil_health_card",
+            "aif",
+            "enam",
+            "smam",
+            "namo_drone_didi",
+            "pmddky",
+            "fpo_scheme"
+          ],
+          "all_marked_potentially_eligible": true,
+          "all_have_disclaimer": true,
+          "all_have_last_verified": true
+        },
+        "ambiguous_empty_profile": {
+          "count": 10,
+          "scheme_ids": [
+            "pm_kisan_maan_dhan",
+            "pm_kisan",
+            "kcc",
+            "soil_health_card",
+            "aif",
+            "enam",
+            "smam",
+            "namo_drone_didi",
+            "pmddky",
+            "fpo_scheme"
+          ],
+          "all_marked_potentially_eligible": true,
+          "all_have_disclaimer": true,
+          "all_have_last_verified": true
+        }
+      }
+    },
+    "6_agricultural_shopping_recommendation": {
+      "curated_recipe_count": 14,
+      "price_reference_date": "2024-25",
+      "scenario_results": [
+        {
+          "input": {
+            "crop": "Wheat",
+            "farm_size": 1.0,
+            "soil_type": "Clayey",
+            "season": "Rabi"
+          },
+          "resolved_crop": "Wheat",
+          "is_fallback_recipe": false,
+          "item_count": 11,
+          "estimated_total_cost_inr": 20635.0,
+          "price_basis": "approximate_inr_estimate",
+          "price_reference_date": "2024-25",
+          "item_cost_formula_ok": true,
+          "sum_total_ok": true
+        },
+        {
+          "input": {
+            "crop": "Wheat",
+            "farm_size": 2.5,
+            "soil_type": "Clayey",
+            "season": "Rabi"
+          },
+          "resolved_crop": "Wheat",
+          "is_fallback_recipe": false,
+          "item_count": 11,
+          "estimated_total_cost_inr": 51585.5,
+          "price_basis": "approximate_inr_estimate",
+          "price_reference_date": "2024-25",
+          "item_cost_formula_ok": true,
+          "sum_total_ok": true
+        },
+        {
+          "input": {
+            "crop": "Rice",
+            "farm_size": 0.5,
+            "soil_type": "Sandy",
+            "season": "Kharif"
+          },
+          "resolved_crop": "Rice",
+          "is_fallback_recipe": false,
+          "item_count": 12,
+          "estimated_total_cost_inr": 9565.0,
+          "price_basis": "approximate_inr_estimate",
+          "price_reference_date": "2024-25",
+          "item_cost_formula_ok": true,
+          "sum_total_ok": true
+        },
+        {
+          "input": {
+            "crop": "maize",
+            "farm_size": 3.0,
+            "soil_type": "Peaty",
+            "season": "Kharif"
+          },
+          "resolved_crop": "Corn",
+          "is_fallback_recipe": false,
+          "item_count": 10,
+          "estimated_total_cost_inr": 60705.0,
+          "price_basis": "approximate_inr_estimate",
+          "price_reference_date": "2024-25",
+          "item_cost_formula_ok": true,
+          "sum_total_ok": true
+        },
+        {
+          "input": {
+            "crop": "Quinoa",
+            "farm_size": 2.0,
+            "soil_type": "",
+            "season": ""
+          },
+          "resolved_crop": "Quinoa",
+          "is_fallback_recipe": true,
+          "item_count": 7,
+          "estimated_total_cost_inr": 27000.0,
+          "price_basis": "approximate_inr_estimate",
+          "price_reference_date": "2024-25",
+          "item_cost_formula_ok": true,
+          "sum_total_ok": true
+        }
+      ],
+      "invalid_input_rejected": {
+        "zero_size": true,
+        "negative_size": true,
+        "nan_size": true,
+        "inf_size": true,
+        "empty_crop": true
+      },
+      "all_passed": true
+    }
+  },
+  "total_elapsed_s": 109.34
+}

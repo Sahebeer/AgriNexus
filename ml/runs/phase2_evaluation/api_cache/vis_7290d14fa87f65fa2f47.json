@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "healthy",
+    "crop": "grape",
+    "crop_confidence": 0.98,
+    "disease": "healthy",
+    "disease_name": "Healthy Grape Leaf",
+    "disease_confidence": 0.97,
+    "type": "None",
+    "severity": "None",
+    "supported": true,
+    "message": "Foliage healthy: Healthy Grape Leaf at 97% confidence.",
+    "description": "The grapevine leaf is vibrant, green, and shows no outward signs of fungal pathogens, bacterial infections, or nutrient deficiencies. Venation is clear and uniform under backlighting.",
+    "treatment": "Chemical: None required. Organic: None required.",
+    "prevention": "Maintain standard vineyard management practices including proper canopy management, balanced fertilization, and good airflow to prevent fungal diseases like powdery mildew or downy mildew.",
+    "top3_predictions": [
+      {
+        "name": "Healthy Grape Leaf",
+        "confidence": 0.97
+      },
+      {
+        "name": "Grape Powdery Mildew (Early Stage)",
+        "confidence": 0.02
+      },
+      {
+        "name": "Grape Downy Mildew (Early Stage)",
+        "confidence": 0.01
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 5259.65
+}

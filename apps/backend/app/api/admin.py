@@ -98,8 +98,8 @@ def get_system_status(
             "ai_reasoning_engine": "AgriNexus Agricultural Reasoning Engine v2.1"
         },
         "providers": {
-            "satellite": "DemoSatelliteProvider (Synthetic High-Resolution Sentinel-2 Simulation)",
-            "radar": "SARFieldProcessor (Sentinel-1 SAR C-band)",
+            "satellite": "RealSentinel2Provider (Element84 Sentinel-2 L2A + ESA WorldCover)",
+            "radar": "SARFieldProcessor (Microsoft Planetary Computer Sentinel-1 RTC)",
             "weather": "Open-Meteo & IMD Interpolation"
         },
         "database_metrics": {

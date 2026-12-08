@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "peach",
+    "crop_confidence": 0.95,
+    "disease": "powdery_mildew",
+    "disease_name": "Peach Powdery Mildew (Podosphaera pannosa)",
+    "disease_confidence": 0.92,
+    "type": "Fungal Pathogen",
+    "severity": "Medium",
+    "supported": true,
+    "message": "Definitive diagnosis: Peach Powdery Mildew (Podosphaera pannosa) at 92% confidence.",
+    "description": "The leaf shows characteristic white to grayish powdery fungal growth on the surface, which is symptomatic of powdery mildew. This fungal pathogen thrives in warm, dry climates with high relative humidity and can severely impact fruit quality and yield if left unchecked.",
+    "treatment": "Chemical: Apply Myclobutanil 20% EW at 0.5 ml/L or Sulfur 80% WDG at 3 g/L. Organic: Spray potassium bicarbonate (5 g/L) or neem oil (5 ml/L) mixed with mild liquid soap to suppress fungal growth.",
+    "prevention": "Ensure proper orchard pruning and tree spacing to maximize air circulation and sunlight penetration. Avoid excessive overhead irrigation and remove infected plant debris after harvest to reduce overwintering inoculum.",
+    "top3_predictions": [
+      {
+        "name": "Peach Powdery Mildew (Podosphaera pannosa)",
+        "confidence": 0.92
+      },
+      {
+        "name": "Peach Leaf Curl (Taphrina deformans)",
+        "confidence": 0.06
+      },
+      {
+        "name": "Healthy Peach Leaf",
+        "confidence": 0.02
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2841.86
+}

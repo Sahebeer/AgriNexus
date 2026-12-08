@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "healthy",
+    "crop": "citrus",
+    "crop_confidence": 0.92,
+    "disease": "healthy",
+    "disease_name": "Healthy",
+    "disease_confidence": 0.98,
+    "type": "None",
+    "severity": "None",
+    "supported": true,
+    "message": "Foliage healthy: Healthy at 98% confidence.",
+    "description": "The leaf appears vibrant green with clear, prominent venation, smooth margins, and no visible signs of chlorosis, necrosis, fungal spots, or pest damage.",
+    "treatment": "Chemical: None required. Organic: Maintain standard organic cultivation practices, balanced fertilization, and adequate irrigation.",
+    "prevention": "Ensure proper spacing, good air circulation, regular monitoring for pests, and balanced soil nutrition.",
+    "top3_predictions": [
+      {
+        "name": "Healthy",
+        "confidence": 0.98
+      },
+      {
+        "name": "Citrus Canker (Early Stage)",
+        "confidence": 0.01
+      },
+      {
+        "name": "Citrus Greening (HLB - Initial)",
+        "confidence": 0.01
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2617.65
+}

@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "potato",
+    "crop_confidence": 0.98,
+    "disease": "late_blight",
+    "disease_name": "Potato Late Blight (Phytophthora infestans)",
+    "disease_confidence": 0.95,
+    "type": "Oomycete Pathogen",
+    "severity": "High",
+    "supported": true,
+    "message": "Definitive diagnosis: Potato Late Blight (Phytophthora infestans) at 95% confidence.",
+    "description": "The potato leaves exhibit classic symptoms of Late Blight caused by Phytophthora infestans. Lesions start as dark, water-soaked spots rapidly expanding into large, irregular brown-to-black necrotic zones, often showing white fungal-like sporulation on the underside in humid conditions.",
+    "treatment": "Chemical: Apply fungicides containing Chlorothalonil (2.0 g/L) or Mancozeb (2.5 g/L) as a preventative, or systemic options like Metalaxyl + Mancozeb (2.5 g/L) at 7-10 day intervals. Organic: Spray with copper-based fungicides (Copper hydroxide 2.0 g/L) or Bacillus subtilis biofungicides, especially during wet weather.",
+    "prevention": "Use certified disease-free seed tubers, ensure proper plant spacing to promote leaf drying, avoid overhead irrigation, destroy volunteer potato plants and cull piles, and practice crop rotation with non-host crops.",
+    "top3_predictions": [
+      {
+        "name": "Potato Late Blight (Phytophthora infestans)",
+        "confidence": 0.95
+      },
+      {
+        "name": "Potato Early Blight (Alternaria solani)",
+        "confidence": 0.04
+      },
+      {
+        "name": "Potato Bacterial Wilt",
+        "confidence": 0.01
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 7346.75
+}

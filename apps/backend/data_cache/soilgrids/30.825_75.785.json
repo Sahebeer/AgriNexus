@@ -1,0 +1,78 @@
+{
+  "status": "estimated",
+  "label": "estimated, ~250 m resolution",
+  "source": "ISRIC SoilGrids 2.0 (maps.isric.org WCS)",
+  "lat": 30.825,
+  "lon": 75.785,
+  "layers": [
+    {
+      "depth": "0-5cm",
+      "ph_h2o": 7.8,
+      "soc_g_kg": 13.1,
+      "clay_pct": 26.6,
+      "sand_pct": 37.5,
+      "silt_pct": 35.9,
+      "bulk_density_kg_dm3": 1.48,
+      "total_nitrogen_g_kg": 1.07,
+      "cec_cmol_kg": 17.7
+    },
+    {
+      "depth": "5-15cm",
+      "ph_h2o": 7.9,
+      "soc_g_kg": 9.6,
+      "clay_pct": 28.1,
+      "sand_pct": 37.1,
+      "silt_pct": 34.9,
+      "bulk_density_kg_dm3": 1.54,
+      "total_nitrogen_g_kg": 0.77,
+      "cec_cmol_kg": 16.5
+    },
+    {
+      "depth": "15-30cm",
+      "ph_h2o": 7.8,
+      "soc_g_kg": 6.3,
+      "clay_pct": 28.0,
+      "sand_pct": 37.3,
+      "silt_pct": 34.7,
+      "bulk_density_kg_dm3": 1.56,
+      "total_nitrogen_g_kg": 0.62,
+      "cec_cmol_kg": 16.6
+    }
+  ],
+  "topsoil_0_30cm": {
+    "ph_h2o": 7.83,
+    "soc_g_kg": 8.53,
+    "clay_pct": 27.8,
+    "sand_pct": 37.27,
+    "silt_pct": 34.97,
+    "bulk_density_kg_dm3": 1.54,
+    "total_nitrogen_g_kg": 0.74,
+    "cec_cmol_kg": 16.75
+  },
+  "units": {
+    "ph_h2o": "pH",
+    "soc_g_kg": "g/kg",
+    "clay_pct": "%",
+    "sand_pct": "%",
+    "silt_pct": "%",
+    "bulk_density_kg_dm3": "kg/dm3",
+    "total_nitrogen_g_kg": "g/kg",
+    "cec_cmol_kg": "cmol(c)/kg"
+  },
+  "texture_class_usda": "clay loam",
+  "suggested_app_texture": "Loamy",
+  "sampling": {
+    "methods": [
+      "centroid pixel"
+    ],
+    "min_valid_pixels": 1
+  },
+  "errors": [],
+  "notes": [
+    "Modelled estimate from global soil maps; not a soil test.",
+    "total_nitrogen is total soil N (g/kg), not plant-available N (kg/ha).",
+    "Farmer-entered or lab N/P/K/pH always take precedence and are never overwritten."
+  ],
+  "fetched_at": "2026-12-07T23:48:47.777114+00:00",
+  "site_name": "ludhiana_punjab"
+}

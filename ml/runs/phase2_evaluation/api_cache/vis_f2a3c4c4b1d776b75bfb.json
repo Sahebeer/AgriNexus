@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "healthy",
+    "crop": "soybean",
+    "crop_confidence": 0.98,
+    "disease": "healthy",
+    "disease_name": "Healthy",
+    "disease_confidence": 0.99,
+    "type": "None",
+    "severity": "None",
+    "supported": true,
+    "message": "Foliage healthy: Healthy at 99% confidence.",
+    "description": "The soybean leaf shows normal coloration, intact tissue, clear venation, and characteristic trichomes without any visible symptoms of fungal infection, bacterial spot, nutrient deficiency, or pest damage.",
+    "treatment": "Chemical: None required. Organic: None required.",
+    "prevention": "Maintain standard crop scouting practices, use certified disease-free seeds, practice balanced fertilization, and ensure adequate crop rotation to prevent future soil-borne or airborne diseases.",
+    "top3_predictions": [
+      {
+        "name": "Healthy",
+        "confidence": 0.99
+      },
+      {
+        "name": "Soybean Downy Mildew",
+        "confidence": 0.007
+      },
+      {
+        "name": "Soybean Bacterial Blight",
+        "confidence": 0.003
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 3021.09
+}

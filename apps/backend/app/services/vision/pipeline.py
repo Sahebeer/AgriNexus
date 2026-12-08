@@ -165,10 +165,15 @@ If "is_crop" is false:
 }
 """
         # Google occasionally returns 504/429 under load: one retry with a time cap.
+        # Request application/json and parse with strict=False to prevent control-char decode failures.
         response = None
         for attempt in range(2):
             try:
-                response = model.generate_content([prompt, img_pil], request_options={"timeout": 25})
+                response = model.generate_content(
+                    [prompt, img_pil],
+                    generation_config={"response_mime_type": "application/json"},
+                    request_options={"timeout": 25},
+                )
                 break
             except Exception as call_exc:
                 logger.warning("Gemini Vision attempt %d failed: %s", attempt + 1, str(call_exc)[:200])
@@ -181,7 +186,7 @@ If "is_crop" is false:
             text = re.sub(r"^```[a-zA-Z]*\n", "", text)
             text = re.sub(r"\n```$", "", text)
 
-        parsed = json.loads(text)
+        parsed = json.loads(text, strict=False)
 
         if not parsed.get("is_crop", True):
             return {
@@ -259,17 +264,25 @@ def _same_disease(a: Optional[str], b: Optional[str]) -> bool:
     return x in y or y in x
 
 
-def analyze_crop_image(image_bytes: bytes, crop_hint: Optional[str] = None) -> Dict[str, Any]:
+def analyze_crop_image(
+    image_bytes: bytes,
+    crop_hint: Optional[str] = None,
+    verify_below: Optional[float] = None,
+) -> Dict[str, Any]:
     """Public entry point. The current "Grad-CAM" overlay is a fixed placeholder square,
     not real model attention, so it is withheld until real Grad-CAM is implemented.
     The UI only shows the heatmap toggle when an overlay is present."""
-    result = _analyze_crop_image(image_bytes, crop_hint)
+    result = _analyze_crop_image(image_bytes, crop_hint, verify_below=verify_below)
     if isinstance(result, dict) and "gradcam_overlay" in result:
         result["gradcam_overlay"] = None
     return result
 
 
-def _analyze_crop_image(image_bytes: bytes, crop_hint: Optional[str] = None) -> Dict[str, Any]:
+def _analyze_crop_image(
+    image_bytes: bytes,
+    crop_hint: Optional[str] = None,
+    verify_below: Optional[float] = None,
+) -> Dict[str, Any]:
     """
     Unified entry point for agricultural crop and disease visual diagnosis.
     Guarantees that non-crop images (vehicles, humans, electronics, random scenery)
@@ -351,7 +364,8 @@ def _analyze_crop_image(image_bytes: bytes, crop_hint: Optional[str] = None) -> 
                 # disease, or says it's not a crop, Gemini's answer wins.
                 verified_by_gemini = False
                 gemini_alternative = None
-                if GENAI_VISION_AVAILABLE and (_monocot_triggered or _pred_conf < GEMINI_VERIFY_BELOW):
+                effective_verify_below = GEMINI_VERIFY_BELOW if verify_below is None else float(verify_below)
+                if GENAI_VISION_AVAILABLE and (_monocot_triggered or _pred_conf < effective_verify_below):
                     logger.info("Routing %s (%.2f) to Gemini Vision for a second opinion.", _pred_crop, _pred_conf)
                     gemini_result = _analyze_with_gemini_vision(img_pil)
                     if gemini_result is not None:

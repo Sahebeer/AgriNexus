@@ -1,0 +1,39 @@
+{
+  "answer": "Namaste! As AgriNexus AI, here are the official rating limits and thresholds for primary soil nutrients under the **Soil Health Card Scheme** (Source: Department of Agriculture & Farmers Welfare, MoA&FW):\n\n*   **Available Nitrogen (N):**\n    *   **Low:** < 280 kg/ha\n    *   **Medium:** 280–560 kg/ha\n    *   **High:** > 560 kg/ha\n\n*   **Available Phosphorus (P):**\n    *   **Low:** < 10 kg/ha\n    *   **Medium:** 10–25 kg/ha\n    *   **High:** > 25 kg/ha\n\n*   **Available Potassium (K):**\n    *   **Low:** < 120 kg/ha\n    *   **Medium:** 120–280 kg/ha\n    *   **High:** > 280 kg/ha\n\nPlease let me know if you would like guidance on fertilizer recommendations or sampling protocols based on these parameters!",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": true,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [
+      {
+        "kb_id": "soil_health_card",
+        "score": 27.6356,
+        "source_name": "Soil Health Card Scheme, Dept. of Agriculture & Farmers Welfare (MoA&FW)"
+      },
+      {
+        "kb_id": "fertilizer",
+        "score": 15.0353,
+        "source_name": "MoA&FW Fertilizer Control & ICAR-STCR Guidelines"
+      },
+      {
+        "kb_id": "kcc_credit",
+        "score": 7.9032,
+        "source_name": "Reserve Bank of India (RBI) & MoA&FW Modified Interest Subvention Scheme (MISS)"
+      }
+    ],
+    "retrieval_latency_ms": 0.396,
+    "context_audit": {
+      "intents": [
+        "soil"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 976.35
+  }
+}

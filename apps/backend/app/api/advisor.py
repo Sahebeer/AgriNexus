@@ -135,10 +135,14 @@ def post_chat_message(
     db.add(user_msg)
     db.commit()
 
-    # 2. Fetch history for context
+    # 2. Fetch prior history for context (exclude the just-saved user_msg to avoid duplicate turn)
     history = (
         db.query(ChatMessage)
-        .filter(ChatMessage.user_id == current_user.id, ChatMessage.session_id == session_id)
+        .filter(
+            ChatMessage.user_id == current_user.id,
+            ChatMessage.session_id == session_id,
+            ChatMessage.id != user_msg.id,
+        )
         .order_by(ChatMessage.created_at.asc())
         .all()
     )
@@ -263,7 +267,9 @@ def post_chat_message(
     except Exception:
         pass
 
+    from app.services.satellite import is_demo_user
     enriched_context.update({
+        "is_demo_account": is_demo_user(current_user),
         "field_alerts": field_alerts,
         "farms": farms_list,
         "sar_intelligence": list(sar_map.values()),
@@ -364,8 +370,12 @@ def post_message_feedback(
     """
     Saves user or expert feedback for a specific chat message.
     """
-    # 1. Verify message exists
-    msg = db.query(ChatMessage).filter(ChatMessage.id == message_id).first()
+    # 1. Verify message exists and belongs to current_user (strict cross-user isolation)
+    msg = (
+        db.query(ChatMessage)
+        .filter(ChatMessage.id == message_id, ChatMessage.user_id == current_user.id)
+        .first()
+    )
     if not msg:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

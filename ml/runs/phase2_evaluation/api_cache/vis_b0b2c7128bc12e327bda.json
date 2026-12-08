@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "blueberry",
+    "crop_confidence": 0.95,
+    "disease": "blueberry_leaf_spot",
+    "disease_name": "Blueberry Leaf Spot / Rust",
+    "disease_confidence": 0.88,
+    "type": "Fungal Pathogen",
+    "severity": "Low to Medium",
+    "supported": true,
+    "message": "Definitive diagnosis: Blueberry Leaf Spot / Rust at 88% confidence.",
+    "description": "The image displays blueberry leaves showing small necrotic spots and minor reddish-brown discoloration characteristic of early-stage fungal leaf spot or rust infections.",
+    "treatment": "Chemical: Apply Fungicide containing Propiconazole (1.0 ml/L) or Captan (2.0 g/L). Organic: Spray Copper soap or Neem oil (5 ml/L) to suppress fungal development.",
+    "prevention": "Ensure proper bush pruning for air circulation, avoid overhead irrigation, and remove fallen infected leaves during autumn/winter sanitation.",
+    "top3_predictions": [
+      {
+        "name": "Blueberry Leaf Spot / Rust",
+        "confidence": 0.88
+      },
+      {
+        "name": "Healthy Blueberry Foliage",
+        "confidence": 0.08
+      },
+      {
+        "name": "Botrytis Blight",
+        "confidence": 0.04
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 4281.59
+}

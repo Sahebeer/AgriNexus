@@ -1,0 +1,39 @@
+{
+  "answer": "Based on the verified guidelines of the **Pradhan Mantri Fasal Bima Yojana (PMFBY)** from the Ministry of Agriculture & Farmers Welfare, the maximum farmer premium share caps are as follows:\n\n1. **Kharif Foodgrains and Oilseeds:** Maximum **2.0%** of the Sum Insured.\n2. **Rabi Foodgrains and Oilseeds:** Maximum **1.5%** of the Sum Insured.\n3. **Annual Commercial and Horticultural Crops:** Maximum **5.0%** of the Sum Insured.\n\n*(Note: The balance actuarial premium above these caps is heavily subsidized by the Central and State Governments.)*",
+  "meta": {
+    "guardrail_blocked": false,
+    "use_rag": true,
+    "retriever_mode": "bm25",
+    "retrieved_chunks": [
+      {
+        "kb_id": "pmfby",
+        "score": 34.8169,
+        "source_name": "Ministry of Agriculture & Farmers Welfare — PMFBY Portal"
+      },
+      {
+        "kb_id": "kcc_credit",
+        "score": 7.6404,
+        "source_name": "Reserve Bank of India (RBI) & MoA&FW Modified Interest Subvention Scheme (MISS)"
+      },
+      {
+        "kb_id": "heatwave_advisory",
+        "score": 5.5572,
+        "source_name": "IMD AgroMet & ICAR-IIWBR Heat Stress Advisories"
+      }
+    ],
+    "retrieval_latency_ms": 0.292,
+    "context_audit": {
+      "intents": [
+        "finance"
+      ],
+      "is_demo_account": false,
+      "included_sections": [],
+      "omitted_sections": [],
+      "stale_flags": [],
+      "pii_redacted_fields": []
+    },
+    "model_used": "gemini-3.5-flash-lite",
+    "source": "gemini_advisor",
+    "latency_ms": 921.18
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 1.0,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "Candidate answer correctly identifies the recommended fungicides (Propiconazole 25% EC and Tebuconazole) along with their correct dosages as per ICAR-IIWBR guidelines, matching the authoritative refer",
+  "judge_error": null
+}

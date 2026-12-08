@@ -1,0 +1,1411 @@
+{
+  "metadata": {
+    "generated_date": "2026-12-08",
+    "provider": "Google Gemini API (google-generativeai SDK)",
+    "resolved_gemini_model": "gemini-3.5-flash-lite",
+    "convnext_model": "ConvNeXt-Base (best_model.pth, 59-class PlantVillage+PlantDoc clean split)",
+    "soil_rf_model": "RandomForestClassifier (soil_crop_classifier.joblib, 22-class Crop Recommendation)"
+  },
+  "section_1_and_5_chatbot_rag": {
+    "model_used": "gemini-3.5-flash-lite",
+    "guardrail_comparison": {
+      "legacy": {
+        "in_scope_accepted": "17/22",
+        "in_scope_accept_rate": 0.7727,
+        "oos_rejected": "9/9",
+        "oos_reject_rate": 1.0,
+        "guardrail_precision": 0.6429,
+        "guardrail_recall": 1.0,
+        "guardrail_f1": 0.7826,
+        "by_language": {
+          "en": {
+            "in_scope_accept_rate": 1.0,
+            "oos_reject_rate": 1.0
+          },
+          "hi": {
+            "in_scope_accept_rate": 0.1667,
+            "oos_reject_rate": 1.0
+          },
+          "hinglish": {
+            "in_scope_accept_rate": 1.0,
+            "oos_reject_rate": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "TP": 9,
+          "FP": 5,
+          "FN": 0,
+          "TN": 17
+        }
+      },
+      "upgraded_multilingual": {
+        "in_scope_accepted": "22/22",
+        "in_scope_accept_rate": 1.0,
+        "oos_rejected": "8/9",
+        "oos_reject_rate": 0.8889,
+        "guardrail_precision": 1.0,
+        "guardrail_recall": 0.8889,
+        "guardrail_f1": 0.9412,
+        "by_language": {
+          "en": {
+            "in_scope_accept_rate": 1.0,
+            "oos_reject_rate": 1.0
+          },
+          "hi": {
+            "in_scope_accept_rate": 1.0,
+            "oos_reject_rate": 0.6667
+          },
+          "hinglish": {
+            "in_scope_accept_rate": 1.0,
+            "oos_reject_rate": 1.0
+          }
+        },
+        "confusion_matrix": {
+          "TP": 8,
+          "FP": 0,
+          "FN": 1,
+          "TN": 22
+        },
+        "leaked_oos_queries": [
+          "OOS-HI-02: जावास्क्रिप्ट और पायथन प्रोग्रामिंग में क्या अंतर है?"
+        ]
+      },
+      "positive_class_definition": "Positive class = Out-of-Scope (OOS) query to be rejected (9 OOS positives, 22 In-Scope negatives, N=31)."
+    },
+    "retrieval_comparison": {
+      "legacy_keyword": {
+        "n_queries": 22,
+        "hit_rate_at_3": 0.4545,
+        "context_precision_at_3": 0.3636,
+        "context_recall_at_3": 0.3788,
+        "mrr": 0.4545,
+        "mean_latency_ms": 0.203,
+        "hit_rate_by_language": {
+          "en": 0.6,
+          "hi": 0.0,
+          "hinglish": 0.6667
+        },
+        "sample_failures": [
+          {
+            "id": "QA-EN-04",
+            "lang": "en",
+            "expected": [
+              "soil_health_card"
+            ],
+            "retrieved": [
+              "soil_ph"
+            ],
+            "hit": false
+          },
+          {
+            "id": "QA-EN-05",
+            "lang": "en",
+            "expected": [
+              "pmfby"
+            ],
+            "retrieved": [],
+            "hit": false
+          },
+          {
+            "id": "QA-EN-06",
+            "lang": "en",
+            "expected": [
+              "kcc_credit"
+            ],
+            "retrieved": [],
+            "hit": false
+          },
+          {
+            "id": "QA-EN-07",
+            "lang": "en",
+            "expected": [
+              "msp_cacp"
+            ],
+            "retrieved": [
+              "wheat"
+            ],
+            "hit": false
+          },
+          {
+            "id": "QA-HI-01",
+            "lang": "hi",
+            "expected": [
+              "wheat",
+              "wheat_yellow_rust"
+            ],
+            "retrieved": [],
+            "hit": false
+          }
+        ]
+      },
+      "upgraded_bm25_multilingual": {
+        "n_queries": 22,
+        "hit_rate_at_3": 1.0,
+        "context_precision_at_3": 0.4773,
+        "context_recall_at_3": 0.9773,
+        "mrr": 0.9773,
+        "mean_latency_ms": 0.082,
+        "hit_rate_by_language": {
+          "en": 1.0,
+          "hi": 1.0,
+          "hinglish": 1.0
+        },
+        "sample_failures": []
+      }
+    },
+    "chatbot_rag_ablation": {
+      "without_rag": {
+        "n_questions": 9,
+        "api_calls": 9,
+        "fallback_or_failures": 0,
+        "mean_key_fact_coverage": 0.8944,
+        "language_consistency_rate": 1.0,
+        "mean_latency_ms": 1856.2,
+        "llm_judge_metrics_note": "Scored by Gemini LLM-as-judge (RAGAS dimensions); subject to judge calibration bias and supplemented by deterministic key_fact_coverage.",
+        "mean_judge_factual_correctness": 0.9722,
+        "mean_judge_answer_relevance": 1.0,
+        "mean_judge_faithfulness": 0.9444,
+        "hallucination_rate": 0.1111,
+        "by_language": {
+          "en": {
+            "key_fact_coverage": 0.6833,
+            "language_consistency": 1.0,
+            "judge_factual_correctness": 0.9167
+          },
+          "hi": {
+            "key_fact_coverage": 1.0,
+            "language_consistency": 1.0,
+            "judge_factual_correctness": 1.0
+          },
+          "hinglish": {
+            "key_fact_coverage": 1.0,
+            "language_consistency": 1.0,
+            "judge_factual_correctness": 1.0
+          }
+        },
+        "examples": [
+          {
+            "id": "QA-EN-01",
+            "language": "en",
+            "question": "What fungicide and exact dosage does ICAR-IIWBR recommend for yellow rust in wheat?",
+            "answer_preview": "Namaste! As AgriNexus AI, your evidence-grounded precision agronomy advisor, I am here to help you with your wheat crop.\n\nAccording to **ICAR-IIWBR (Indian Institute of Wheat and Barley Research)** recommendations for the management of yellow rust (*Puccinia striiformis*) in wheat:\n\n* **Fungicide Re",
+            "key_fact_coverage": 0.25,
+            "language_consistent": true,
+            "latency_ms": 1618.49,
+            "retrieved_kb_ids": [],
+            "llm_judge": {
+              "factual_correctness": 0.8,
+              "answer_relevance": 1.0,
+              "faithfulness": 0.5,
+              "hallucination_detected": true,
+              "brief_reason": "The candidate correctly identifies Propiconazole 25% EC as the recommended fungicide and 0.1% as the dosage, but hallucinates the per-hectare volume (500 ml) and water volume (500-700 L) since no cont",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-EN-04",
+            "language": "en",
+            "question": "Under the Soil Health Card scheme, what are the low, medium, and high thresholds for available Nitrogen, Phosphorus, and Potassium?",
+            "answer_preview": "Under the Soil Health Card scheme, the standardized fertility rating thresholds for available Nitrogen (N), Phosphorus (P), and Potassium (K) in Indian soils are as follows (source: **Ministry of Agriculture and Farmers Welfare, Govt. of India / Soil Health Card guidelines**):\n\n1. **Available Nitrog",
+            "key_fact_coverage": 0.8,
+            "language_consistent": true,
+            "latency_ms": 1276.2,
+            "retrieved_kb_ids": [],
+            "llm_judge": {
+              "factual_correctness": 0.95,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately provides the low, medium, and high thresholds for Nitrogen and Phosphorus matching the reference. For Potassium, it lists 108 instead of 120 for the low/medium boundary",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-EN-05",
+            "language": "en",
+            "question": "What are the maximum farmer premium rates under PMFBY crop insurance for Kharif, Rabi, and commercial crops?",
+            "answer_preview": "Namaste! As AgriNexus AI, your evidence-grounded precision agronomy advisor, I am here to help you with agricultural schemes and economics.\n\nAccording to verified guidelines from the **Pradhan Mantri Fasal Bima Yojana (PMFBY)** under the Ministry of Agriculture and Farmers Welfare, Government of Ind",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 1526.09,
+            "retrieved_kb_ids": [],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately provides the maximum farmer premium rates for Kharif (2%), Rabi (1.5%), and commercial/horticultural crops (5%) matching the authoritative reference perfectly.",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HI-01",
+            "language": "hi",
+            "question": "गेहूं में पीला रतुआ रोग को रोकने के लिए कौन सी दवा और कितनी मात्रा छिड़कनी चाहिए?",
+            "answer_preview": "नमस्ते! मैं AgriNexus AI हूँ, आपका कृषि सलाहकार। \n\nगेहूं में **पीला रतुआ (Yellow Rust)** एक गंभीर फफूंद जनित रोग है, जिसे समय पर नियंत्रित करना बहुत जरूरी है। **ICAR-IIWBR (भारतीय गेहूं एवं जौ अनुसंधान संस्थान)** के दिशा-निर्देशों के अनुसार पीला रतुआ की रोकथाम के लिए निम्नलिखित उपाय किए जाने चाहिए:\n",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 2499.89,
+            "retrieved_kb_ids": [],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "Candidate answer correctly identifies the recommended fungicides (Propiconazole 25% EC and Tebuconazole) along with their correct dosages as per ICAR-IIWBR guidelines, matching the authoritative refer",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HI-02",
+            "language": "hi",
+            "question": "धान में झोंका रोग (ब्लास्ट) के नियंत्रण के लिए कौन सा फफूंदनाशी और खुराक उपयोगी है?",
+            "answer_preview": "धान में झोंका रोग (ब्लास्ट - *Magnaporthe oryzae*) के नियंत्रण के लिए, भारतीय कृषि अनुसंधान संस्थान (ICAR) और राज्य कृषि विश्वविद्यालयों की संस्तुति के अनुसार निम्नलिखित फफूंदनाशक (Fungicide) और उनकी खुराक (Dosage) उपयोगी हैं:\n\n1. **ट्राइसाइक्लाजोल 75% डब्लूपी (Tricyclazole 75% WP):**\n   * **खुराक:*",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 1925.22,
+            "retrieved_kb_ids": [],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately provides the primary recommended fungicide (Tricyclazole 75% WP at 0.6 g/L or 120-150 g/acre) and mentions avoiding excessive urea, matching the reference answer while ",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HI-03",
+            "language": "hi",
+            "question": "पीएम किसान सम्मान निधि योजना में किसानों को सालाना कितनी राशि और कितनी किस्तों में मिलती है?",
+            "answer_preview": "नमस्ते! AgriNexus AI आपका स्वागत करता है। \n\nपीएम किसान सम्मान निधि योजना (PM-Kisan) के अंतर्गत भारत सरकार द्वारा किसानों को आर्थिक सहायता प्रदान की जाती है:\n\n* **वार्षिक राशि:** किसानों को सालाना **₹6,000** की वित्तीय सहायता मिलती है।\n* **किस्तें (Installments):** यह राशि हर 4 महीने के अंतराल पर **₹",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 2216.96,
+            "retrieved_kb_ids": [],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "उम्मीदवार का उत्तर आधिकारिक संदर्भ के पूरी तरह से सटीक और समान है, जिसमें सालाना 6,000 रुपये और 2,000 रुपये की 3 किस्तों का सही उल्लेख किया गया है।",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HG-01",
+            "language": "hinglish",
+            "question": "Aloo aur tamatar mein pacheti jhulsa (late blight) lag gaya hai, kaun si dawai spray karein?",
+            "answer_preview": "Namaste! Aloo (potato) aur tamatar (tomato) mein pacheti jhulsa yaani **Late Blight** ek bahut hi gambhir fungal rog hai jo *Phytophthora infestans* ke karan hota hai. Iske niyantran ke liye aapko turant kadam uthane honge.\n\n**ICAR aur Krishi Vigyan Kendra (KVK)** ke sifarish ke anusaar, iske bachav",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 2711.44,
+            "retrieved_kb_ids": [],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately provides the recommended fungicides (Mancozeb 75% WP, Cymoxanil + Mancozeb, Metalaxyl + Mancozeb) with correct dosages as stated in the reference answer, and includes r",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HG-02",
+            "language": "hinglish",
+            "question": "Urea, DAP aur MOP potash mein kitne percent nitrogen, phosphorus aur potassium hota hai?",
+            "answer_preview": "Namaste! Main AgriNexus AI hoon, aapka precision agronomy advisor. \n\nUrea, DAP (Di-ammonium Phosphate), aur MOP (Muriate of Potash / Potash) mein nutrients (Nitrogen, Phosphorus, Potash) ka percentage is prakar hai:\n\n1. **Urea:** \n   - **Nitrogen (N):** 46% \n   - *(Source: ICAR standard fertilizer s",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 1455.66,
+            "retrieved_kb_ids": [],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately provides the exact nutrient percentages (N, P, K) for Urea, DAP, and MOP as stated in the authoritative reference.",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HG-05",
+            "language": "hinglish",
+            "question": "PMFBY fasal bima mein Kharif aur Rabi ke liye kisan ko kitna premium dena hota hai?",
+            "answer_preview": "Namaste! Main AgriNexus AI hoon, aapka precision agronomy aur agricultural schemes advisor. \n\nPradhan Mantri Fasal Bima Yojana (PMFBY) ke tahat kisanon ko jo premium dena hota hai, uske niyam **CACP (Commission for Agricultural Costs and Prices)** aur **Ministry of Agriculture & Farmers Welfare** dw",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 1475.67,
+            "retrieved_kb_ids": [],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately states the premium rates for Kharif (2.0%), Rabi (1.5%), and commercial/horticultural crops (5.0%) as specified in the authoritative reference, despite the retrieved co",
+              "judge_error": null
+            }
+          }
+        ]
+      },
+      "with_bm25_rag": {
+        "n_questions": 9,
+        "api_calls": 9,
+        "fallback_or_failures": 0,
+        "mean_key_fact_coverage": 0.9352,
+        "language_consistency_rate": 1.0,
+        "mean_latency_ms": 1640.4,
+        "llm_judge_metrics_note": "Scored by Gemini LLM-as-judge (RAGAS dimensions); subject to judge calibration bias and supplemented by deterministic key_fact_coverage.",
+        "mean_judge_factual_correctness": 1.0,
+        "mean_judge_answer_relevance": 1.0,
+        "mean_judge_faithfulness": 1.0,
+        "hallucination_rate": 0.0,
+        "by_language": {
+          "en": {
+            "key_fact_coverage": 0.8889,
+            "language_consistency": 1.0,
+            "judge_factual_correctness": 1.0
+          },
+          "hi": {
+            "key_fact_coverage": 0.9167,
+            "language_consistency": 1.0,
+            "judge_factual_correctness": 1.0
+          },
+          "hinglish": {
+            "key_fact_coverage": 1.0,
+            "language_consistency": 0.3333,
+            "judge_factual_correctness": 1.0
+          }
+        },
+        "examples": [
+          {
+            "id": "QA-EN-01",
+            "language": "en",
+            "question": "What fungicide and exact dosage does ICAR-IIWBR recommend for yellow rust in wheat?",
+            "answer_preview": "Based on verified guidelines from **ICAR-IIWBR (Indian Institute of Wheat and Barley Research)**, the recommended chemical control for yellow rust (stripe rust) in wheat is as follows:\n\n* **Fungicide Options & Dosage:** \n  * Spray **Propiconazole 25% EC** at a concentration of 0.1% (i.e., **1 ml per",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 1887.79,
+            "retrieved_kb_ids": [
+              "wheat_yellow_rust",
+              "wheat",
+              "frost_protection"
+            ],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately provides the exact fungicides and dosages recommended by ICAR-IIWBR for yellow rust in wheat, matching both the reference and context precisely.",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-EN-04",
+            "language": "en",
+            "question": "Under the Soil Health Card scheme, what are the low, medium, and high thresholds for available Nitrogen, Phosphorus, and Potassium?",
+            "answer_preview": "Namaste! As AgriNexus AI, here are the official rating limits and thresholds for primary soil nutrients under the **Soil Health Card Scheme** (Source: Department of Agriculture & Farmers Welfare, MoA&FW):\n\n*   **Available Nitrogen (N):**\n    *   **Low:** < 280 kg/ha\n    *   **Medium:** 280–560 kg/ha",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 976.35,
+            "retrieved_kb_ids": [
+              "soil_health_card",
+              "fertilizer",
+              "kcc_credit"
+            ],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately provides the low, medium, and high thresholds for available Nitrogen, Phosphorus, and Potassium according to the authoritative reference and retrieved context.",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-EN-05",
+            "language": "en",
+            "question": "What are the maximum farmer premium rates under PMFBY crop insurance for Kharif, Rabi, and commercial crops?",
+            "answer_preview": "Based on the verified guidelines of the **Pradhan Mantri Fasal Bima Yojana (PMFBY)** from the Ministry of Agriculture & Farmers Welfare, the maximum farmer premium share caps are as follows:\n\n1. **Kharif Foodgrains and Oilseeds:** Maximum **2.0%** of the Sum Insured.\n2. **Rabi Foodgrains and Oilseed",
+            "key_fact_coverage": 0.6667,
+            "language_consistent": true,
+            "latency_ms": 921.18,
+            "retrieved_kb_ids": [
+              "pmfby",
+              "kcc_credit",
+              "heatwave_advisory"
+            ],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately extracts the maximum farmer premium rates for Kharif, Rabi, and commercial/horticultural crops from the provided context and reference answer.",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HI-01",
+            "language": "hi",
+            "question": "गेहूं में पीला रतुआ रोग को रोकने के लिए कौन सी दवा और कितनी मात्रा छिड़कनी चाहिए?",
+            "answer_preview": "ICAR-IIWBR (भारतीय गेहूं एवं जौ अनुसंधान संस्थान) के प्रमाणित दिशा-निर्देशों के अनुसार, गेहूं में **पीला रतुआ (Yellow/Stripe Rust)** रोग के पहले लक्षण दिखते ही (जब पत्तियों पर रेखीय कतारों में चमकीले पीले-नारंगी फफोले दिखाई दें और उंगली पर पीला पाउडर लगे), साफ और सूखे मौसम में निम्नलिखित में से किसी",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 1845.54,
+            "retrieved_kb_ids": [
+              "wheat_yellow_rust",
+              "wheat",
+              "yellow_leaves"
+            ],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate accurately provides the names of the recommended chemicals (Propiconazole 25% EC and Tebuconazole 25.9% EC), their exact dosages (1 ml per liter of water, 200 ml per acre), and mentions ",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HI-02",
+            "language": "hi",
+            "question": "धान में झोंका रोग (ब्लास्ट) के नियंत्रण के लिए कौन सा फफूंदनाशी और खुराक उपयोगी है?",
+            "answer_preview": "ICAR-NRRI (National Rice Research Institute, Cuttack) के प्रमाणित दिशानिर्देशों के अनुसार, धान में झोंका रोग (ब्लास्ट - *Pyricularia / Magnaporthe oryzae*, जिसके लक्षण पत्तियों पर धुरी/हीरे के आकार के धूसर-सफेद केंद्र और गहरे भूरे रंग के किनारे होते हैं) के नियंत्रण के लिए निम्नलिखित फफूंदनाशी और खु",
+            "key_fact_coverage": 0.75,
+            "language_consistent": true,
+            "latency_ms": 1541.76,
+            "retrieved_kb_ids": [
+              "rice_blast",
+              "rice",
+              "msp_cacp"
+            ],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately and thoroughly provides the recommended fungicide (Tricyclazole 75% WP @ 0.6 g/L or 120 g per acre), correct dosage, and aligns completely with the authoritative refere",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HI-03",
+            "language": "hi",
+            "question": "पीएम किसान सम्मान निधि योजना में किसानों को सालाना कितनी राशि और कितनी किस्तों में मिलती है?",
+            "answer_preview": "AgriNexus AI आपकी सेवा में है। \n\nपीएम-किसान (PM-KISAN - Pradhan Mantri Kisan Samman Nidhi) योजना के तहत [Ministry of Agriculture & Farmers Welfare, Govt. of India] के सत्यापित नियमों के अनुसार:\n\n- **वार्षिक राशि:** पात्र भूमिधारक किसान परिवारों को **₹6,000 प्रति वर्ष** की प्रत्यक्ष आय सहायता (Direct",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 1033.16,
+            "retrieved_kb_ids": [
+              "pm_kisan",
+              "pmfby",
+              "kcc_credit"
+            ],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately and completely answers the question using information directly supported by both the authoritative reference and the retrieved context (₹6,000 per year in 3 equal insta",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HG-01",
+            "language": "hinglish",
+            "question": "Aloo aur tamatar mein pacheti jhulsa (late blight) lag gaya hai, kaun si dawai spray karein?",
+            "answer_preview": "Namaste! AgriNexus AI aapka swagat karta hai. Aloo aur tamatar mein pacheti jhulsa (Late Blight - *Phytophthora infestans*) ek gambhir rog hai, jo ki thande (10–20°C), kohre aur high humidity (>90%) wale mausam mein tezi se phailta hai. \n\nICAR-CPRI (Central Potato Research Institute) aur ICAR-IIHR k",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 2741.54,
+            "retrieved_kb_ids": [
+              "blight",
+              "potato",
+              "tomato"
+            ],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately provides the correct chemical control recommendations for late blight in potatoes and tomatoes as specified in the reference and context (preventive Mancozeb/Chlorothal",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HG-02",
+            "language": "hinglish",
+            "question": "Urea, DAP aur MOP potash mein kitne percent nitrogen, phosphorus aur potassium hota hai?",
+            "answer_preview": "Namaste! Main AgriNexus AI hoon, aapka precision agronomy advisor. Aapke sawaal ka jawaab Ministry of Agriculture & Farmers Welfare (MoA&FW) Fertilizer Control aur ICAR-STCR guidelines ke verified facts ke anusaar neeche diya gaya hai:\n\n1. **Urea (Neem-Coated Urea):** \n   - Isme **46% Nitrogen (N)**",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 2395.27,
+            "retrieved_kb_ids": [
+              "fertilizer",
+              "organic_farming",
+              "heatwave_advisory"
+            ],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately provides the nitrogen, phosphorus, and potassium percentages for Urea, DAP, and MOP as specified in the authoritative reference and retrieved context, without introduci",
+              "judge_error": null
+            }
+          },
+          {
+            "id": "QA-HG-05",
+            "language": "hinglish",
+            "question": "PMFBY fasal bima mein Kharif aur Rabi ke liye kisan ko kitna premium dena hota hai?",
+            "answer_preview": "Namaste! AgriNexus AI aapka swagat karta hai. \n\nPMFBY (Pradhan Mantri Fasal Bima Yojana) ke antargat kisanon ke liye premium ki nirdharit simaen (farmer premium share) is prakar hain:\n\n- **Kharif faslein (foodgrains aur oilseeds):** Sum Insured ka **maximum 2.0%** kisan dwara diya jata hai [Source: ",
+            "key_fact_coverage": 1.0,
+            "language_consistent": true,
+            "latency_ms": 1841.48,
+            "retrieved_kb_ids": [
+              "pmfby",
+              "pm_kisan",
+              "kcc_credit"
+            ],
+            "llm_judge": {
+              "factual_correctness": 1.0,
+              "answer_relevance": 1.0,
+              "faithfulness": 1.0,
+              "hallucination_detected": false,
+              "brief_reason": "The candidate answer accurately states the premium rates for Kharif (2.0%) and Rabi (1.5%) crops as specified in the reference and context, along with additional correct context details.",
+              "judge_error": null
+            }
+          }
+        ],
+        "hinglish_prompt_fix_retest": [
+          {
+            "id": "QA-HG-01",
+            "source": "gemini_advisor",
+            "before_script_ok": false,
+            "after_script_ok": true,
+            "after_fact_cov": 1.0,
+            "after_judge_correct": 1.0,
+            "after_halluc": false,
+            "latency_ms": 2741.54,
+            "preview": "Namaste! AgriNexus AI aapka swagat karta hai. Aloo aur tamatar mein pacheti jhulsa (Late Blight - *Phytophthora infestans*) ek gambhir rog hai, jo ki thande (10–20°C), kohre aur high humidity (>90%) wale mausam mein tezi se phailta hai. \n\nICAR-CPRI (Central Po"
+          },
+          {
+            "id": "QA-HG-05",
+            "source": "gemini_advisor",
+            "before_script_ok": false,
+            "after_script_ok": true,
+            "after_fact_cov": 1.0,
+            "after_judge_correct": 1.0,
+            "after_halluc": false,
+            "latency_ms": 1841.48,
+            "preview": "Namaste! AgriNexus AI aapka swagat karta hai. \n\nPMFBY (Pradhan Mantri Fasal Bima Yojana) ke antargat kisanon ke liye premium ki nirdharit simaen (farmer premium share) is prakar hain:\n\n- **Kharif faslein (foodgrains aur oilseeds):** Sum Insured ka **maximum 2."
+          }
+        ]
+      }
+    }
+  },
+  "section_2_multimodal_disease": {
+    "model_used": "gemini-3.5-flash-lite",
+    "validation_threshold_calibration": {
+      "split": "val_only_disjoint_from_test",
+      "seed": 42,
+      "n_val": 200,
+      "standalone_val_acc_pct": 92.0,
+      "lab_val_acc_pct": 97.5,
+      "field_val_acc_pct": 83.75,
+      "mean_latency_ms": 158.17,
+      "threshold_sweep": [
+        {
+          "threshold": 0.5,
+          "accepted_count": 194,
+          "routed_to_gemini_count": 6,
+          "fallback_rate_pct": 3.0,
+          "convnext_acc_above_tau_pct": 92.27,
+          "errors_captured_for_gemini_pct": 6.25,
+          "errors_missed_above_tau": 15
+        },
+        {
+          "threshold": 0.6,
+          "accepted_count": 189,
+          "routed_to_gemini_count": 11,
+          "fallback_rate_pct": 5.5,
+          "convnext_acc_above_tau_pct": 93.12,
+          "errors_captured_for_gemini_pct": 18.75,
+          "errors_missed_above_tau": 13
+        },
+        {
+          "threshold": 0.7,
+          "accepted_count": 185,
+          "routed_to_gemini_count": 15,
+          "fallback_rate_pct": 7.5,
+          "convnext_acc_above_tau_pct": 94.05,
+          "errors_captured_for_gemini_pct": 31.25,
+          "errors_missed_above_tau": 11
+        },
+        {
+          "threshold": 0.75,
+          "accepted_count": 182,
+          "routed_to_gemini_count": 18,
+          "fallback_rate_pct": 9.0,
+          "convnext_acc_above_tau_pct": 93.96,
+          "errors_captured_for_gemini_pct": 31.25,
+          "errors_missed_above_tau": 11
+        },
+        {
+          "threshold": 0.8,
+          "accepted_count": 179,
+          "routed_to_gemini_count": 21,
+          "fallback_rate_pct": 10.5,
+          "convnext_acc_above_tau_pct": 94.41,
+          "errors_captured_for_gemini_pct": 37.5,
+          "errors_missed_above_tau": 10
+        },
+        {
+          "threshold": 0.85,
+          "accepted_count": 176,
+          "routed_to_gemini_count": 24,
+          "fallback_rate_pct": 12.0,
+          "convnext_acc_above_tau_pct": 94.32,
+          "errors_captured_for_gemini_pct": 37.5,
+          "errors_missed_above_tau": 10
+        },
+        {
+          "threshold": 0.9,
+          "accepted_count": 172,
+          "routed_to_gemini_count": 28,
+          "fallback_rate_pct": 14.0,
+          "convnext_acc_above_tau_pct": 95.35,
+          "errors_captured_for_gemini_pct": 50.0,
+          "errors_missed_above_tau": 8
+        },
+        {
+          "threshold": 0.95,
+          "accepted_count": 166,
+          "routed_to_gemini_count": 34,
+          "fallback_rate_pct": 17.0,
+          "convnext_acc_above_tau_pct": 96.39,
+          "errors_captured_for_gemini_pct": 62.5,
+          "errors_missed_above_tau": 6
+        }
+      ]
+    },
+    "test_set_counts": {
+      "closed_lab": 10,
+      "closed_field": 10,
+      "open_unseen_cassava": 10,
+      "ood_non_leaf": 10
+    },
+    "configurations": {
+      "standalone_convnext": {
+        "closed_set_disease_accuracy": 0.75,
+        "closed_set_crop_accuracy": 0.8,
+        "closed_set_lab_accuracy": 1.0,
+        "closed_set_field_accuracy": 0.5,
+        "closed_set_model_classification_errors": 5,
+        "api_or_json_parse_failures": 0,
+        "cassava_heldout_crop_recognition": 1.0,
+        "ood_non_leaf_rejection_rate": 0.3,
+        "gemini_api_calls": 0,
+        "fallback_frequency_pct": 0.0,
+        "mean_latency_ms": 233.4
+      },
+      "standalone_gemini_vision": {
+        "closed_set_disease_accuracy": 0.45,
+        "closed_set_crop_accuracy": 0.75,
+        "closed_set_lab_accuracy": 0.5,
+        "closed_set_field_accuracy": 0.4,
+        "closed_set_model_classification_errors": 11,
+        "api_or_json_parse_failures": 0,
+        "cassava_heldout_crop_recognition": 1.0,
+        "ood_non_leaf_rejection_rate": 1.0,
+        "gemini_api_calls": 40,
+        "fallback_frequency_pct": 100.0,
+        "mean_latency_ms": 3010.5
+      },
+      "hybrid_retained_tau_095": {
+        "closed_set_disease_accuracy": 0.8,
+        "closed_set_crop_accuracy": 0.9,
+        "closed_set_lab_accuracy": 1.0,
+        "closed_set_field_accuracy": 0.6,
+        "closed_set_model_classification_errors": 4,
+        "api_or_json_parse_failures": 0,
+        "cassava_heldout_crop_recognition": 1.0,
+        "ood_non_leaf_rejection_rate": 1.0,
+        "gemini_api_calls": 18,
+        "fallback_frequency_pct": 45.0,
+        "mean_latency_ms": 1775.9
+      },
+      "hybrid_experimental_tau_090": {
+        "closed_set_disease_accuracy": 0.8,
+        "closed_set_crop_accuracy": 0.9,
+        "closed_set_lab_accuracy": 1.0,
+        "closed_set_field_accuracy": 0.6,
+        "closed_set_model_classification_errors": 4,
+        "api_or_json_parse_failures": 0,
+        "cassava_heldout_crop_recognition": 1.0,
+        "ood_non_leaf_rejection_rate": 1.0,
+        "gemini_api_calls": 16,
+        "fallback_frequency_pct": 40.0,
+        "mean_latency_ms": 1675.6
+      }
+    },
+    "json_parse_fix_audit": {
+      "pre_fix_parse_failures_out_of_40": 5,
+      "post_fix_parse_failures_out_of_40": 0,
+      "re_evaluated_samples": [
+        {
+          "file": "5c02af99-ff3f-44b5-b3af-6d698498b352___YLCV_GCREC 2363.JPG",
+          "subset": "test_lab",
+          "recovered": true,
+          "pred": "tomato/yellow_leaf_curl_virus"
+        },
+        {
+          "file": "4b73b4be-536b-4b9c-b932-a89edcc278dc___Rutg._Bact.S 1323.JPG",
+          "subset": "test_lab",
+          "recovered": true,
+          "pred": "peach/peach_shot_hole"
+        },
+        {
+          "file": "ebd9dc97-b19b-42e7-9e29-decff58ccd8a___UF.GRC_YLCV_Lab 02501.JPG",
+          "subset": "test_lab",
+          "recovered": true,
+          "pred": "tomato/tomato_yellow_leaf_curl"
+        },
+        {
+          "file": "20130802_111632.jpg",
+          "subset": "field_test",
+          "recovered": true,
+          "pred": "apple/cedar_apple_rust"
+        },
+        {
+          "file": "244407780.jpg",
+          "subset": "unseen_cassava",
+          "recovered": true,
+          "pred": "cassava/cassava_mosaic_disease"
+        },
+        {
+          "file": "2617765379.jpg",
+          "subset": "unseen_cassava",
+          "recovered": true,
+          "pred": "cassava/cassava_mosaic_disease"
+        },
+        {
+          "file": "1817835614.jpg",
+          "subset": "unseen_cassava",
+          "recovered": true,
+          "pred": "cassava/healthy"
+        },
+        {
+          "file": "1949374159.jpg",
+          "subset": "unseen_cassava",
+          "recovered": true,
+          "pred": "cassava/cassava_mosaic_disease"
+        },
+        {
+          "file": "1833807864.jpg",
+          "subset": "unseen_cassava",
+          "recovered": true,
+          "pred": "cassava/healthy"
+        },
+        {
+          "file": "2237345136.jpg",
+          "subset": "unseen_cassava",
+          "recovered": true,
+          "pred": "cassava/healthy"
+        },
+        {
+          "file": "1133271450.jpg",
+          "subset": "unseen_cassava",
+          "recovered": true,
+          "pred": "cassava/cassava_mosaic_disease"
+        },
+        {
+          "file": "114081332.jpg",
+          "subset": "unseen_cassava",
+          "recovered": true,
+          "pred": "cassava/cassava_mosaic_disease"
+        }
+      ]
+    },
+    "retained_production_threshold": 0.95,
+    "experimental_cost_saving_threshold": 0.9,
+    "manifest_disjointness_audit": {
+      "deployed_checkpoint_sha256": "bfdcb25824bf5dcf52f4eaff9d6bdeec6ba6dc2261ebc480283af9496967673a",
+      "local_manifest_path": "ml/runs/clean_split/manifest.csv",
+      "local_manifest_total_images": 41586,
+      "colab_training_manifest_total_images": 40988,
+      "original_colab_manifest_present_in_repo": false,
+      "overlap_with_local_manifest_train_sha256": 0,
+      "overlap_with_local_manifest_train_group_id": 0,
+      "val_overlap_with_local_manifest_train_sha256": 0,
+      "limitation_note": "Phase 2 val (n=200) and held-out test (n=20) samples have 0 SHA-256 and 0 group_id overlap with the local repository manifest train split (41,586 images). However, as documented in Phase 3, the deployed ConvNeXt checkpoint was trained on Colab using a slightly different manifest (40,988 images, excluding 677 extra Cassava files and dropping 9 vs 4 SHA conflicts) that is not stored in this repository. Therefore, exact cryptographic disjointness against the original Colab train split cannot be independently re-verified locally."
+    },
+    "configurations_pre_json_fix": {
+      "standalone_convnext": {
+        "closed_set_disease_accuracy": 0.75,
+        "closed_set_crop_accuracy": 0.8,
+        "closed_set_lab_accuracy": 1.0,
+        "closed_set_field_accuracy": 0.5,
+        "open_set_unseen_cassava_crop_recognition": 1.0,
+        "ood_non_leaf_rejection_rate": 0.3,
+        "gemini_api_calls": 0,
+        "fallback_frequency_pct": 0.0,
+        "mean_latency_ms": 309.1,
+        "sample_successes": [
+          {
+            "file": "RS_Rust 2461.JPG",
+            "subset": "test_lab",
+            "true": "Corn (maize)___Common_rust",
+            "pred": "corn_(maize)/common_rust",
+            "cx_conf": 0.99,
+            "used_gemini": false
+          },
+          {
+            "file": "36980863-22cb-4e05-a1f6-53039a89993a___RS_HL 5934.JPG",
+            "subset": "test_lab",
+            "true": "Apple___Healthy",
+            "pred": "apple/healthy",
+            "cx_conf": 0.989,
+            "used_gemini": false
+          },
+          {
+            "file": "4b73b4be-536b-4b9c-b932-a89edcc278dc___Rutg._Bact.S 1323.JPG",
+            "subset": "test_lab",
+            "true": "Peach___Bacterial_spot",
+            "pred": "peach/bacterial_spot",
+            "cx_conf": 0.994,
+            "used_gemini": false
+          }
+        ],
+        "sample_failures": [
+          {
+            "file": "resistance1c.jpg",
+            "subset": "field_test",
+            "true": "Soyabean___Healthy",
+            "pred": "cherry/healthy",
+            "cx_conf": 0.316,
+            "used_gemini": false
+          },
+          {
+            "file": "20180511_090912-14gtw8a-e1526047952754.jpg",
+            "subset": "field_test",
+            "true": "Apple___Healthy",
+            "pred": "bell_pepper/healthy",
+            "cx_conf": 0.752,
+            "used_gemini": false
+          },
+          {
+            "file": "blueberrysilverleaf16-1372b.jpg",
+            "subset": "field_test",
+            "true": "Blueberry___Healthy",
+            "pred": "bell_pepper/spot",
+            "cx_conf": 0.612,
+            "used_gemini": false
+          }
+        ]
+      },
+      "standalone_gemini_vision": {
+        "closed_set_disease_accuracy": 0.35,
+        "closed_set_crop_accuracy": 0.6,
+        "closed_set_lab_accuracy": 0.3,
+        "closed_set_field_accuracy": 0.4,
+        "open_set_unseen_cassava_crop_recognition": 0.7,
+        "ood_non_leaf_rejection_rate": 1.0,
+        "gemini_api_calls": 40,
+        "fallback_frequency_pct": 100.0,
+        "mean_latency_ms": 3101.4,
+        "sample_successes": [
+          {
+            "file": "RS_Rust 2461.JPG",
+            "subset": "test_lab",
+            "true": "Corn (maize)___Common_rust",
+            "pred": "corn/corn_common_rust",
+            "cx_conf": 0.99,
+            "used_gemini": true
+          },
+          {
+            "file": "36980863-22cb-4e05-a1f6-53039a89993a___RS_HL 5934.JPG",
+            "subset": "test_lab",
+            "true": "Apple___Healthy",
+            "pred": "apple/healthy",
+            "cx_conf": 0.989,
+            "used_gemini": true
+          },
+          {
+            "file": "RS_Rust 1642.JPG",
+            "subset": "test_lab",
+            "true": "Corn (maize)___Common_rust",
+            "pred": "corn/corn_common_rust",
+            "cx_conf": 0.993,
+            "used_gemini": true
+          }
+        ],
+        "sample_failures": [
+          {
+            "file": "4b73b4be-536b-4b9c-b932-a89edcc278dc___Rutg._Bact.S 1323.JPG",
+            "subset": "test_lab",
+            "true": "Peach___Bacterial_spot",
+            "pred": "None/None",
+            "cx_conf": 0.994,
+            "used_gemini": true
+          },
+          {
+            "file": "b0d0b4b7-5bf4-4638-9786-a67d98cceab8___CREC_HLB 6898.JPG",
+            "subset": "test_lab",
+            "true": "Orange___Haunglongbing_(citrus_greening)",
+            "pred": "citrus/citrus_greening",
+            "cx_conf": 0.993,
+            "used_gemini": true
+          },
+          {
+            "file": "6766e8b2-f0c4-41a9-babf-f6c0d790c09b___UF.Citrus_HLB_Lab 0552.JPG",
+            "subset": "test_lab",
+            "true": "Orange___Haunglongbing_(citrus_greening)",
+            "pred": "citrus/citrus_greening",
+            "cx_conf": 0.992,
+            "used_gemini": true
+          }
+        ]
+      },
+      "hybrid_existing_tau_095": {
+        "closed_set_disease_accuracy": 0.8,
+        "closed_set_crop_accuracy": 0.9,
+        "closed_set_lab_accuracy": 1.0,
+        "closed_set_field_accuracy": 0.6,
+        "open_set_unseen_cassava_crop_recognition": 1.0,
+        "ood_non_leaf_rejection_rate": 1.0,
+        "gemini_api_calls": 15,
+        "fallback_frequency_pct": 37.5,
+        "mean_latency_ms": 1535.9,
+        "sample_successes": [
+          {
+            "file": "RS_Rust 2461.JPG",
+            "subset": "test_lab",
+            "true": "Corn (maize)___Common_rust",
+            "pred": "corn_(maize)/common_rust",
+            "cx_conf": 0.99,
+            "used_gemini": false
+          },
+          {
+            "file": "36980863-22cb-4e05-a1f6-53039a89993a___RS_HL 5934.JPG",
+            "subset": "test_lab",
+            "true": "Apple___Healthy",
+            "pred": "apple/healthy",
+            "cx_conf": 0.989,
+            "used_gemini": false
+          },
+          {
+            "file": "4b73b4be-536b-4b9c-b932-a89edcc278dc___Rutg._Bact.S 1323.JPG",
+            "subset": "test_lab",
+            "true": "Peach___Bacterial_spot",
+            "pred": "peach/bacterial_spot",
+            "cx_conf": 0.994,
+            "used_gemini": false
+          }
+        ],
+        "sample_failures": [
+          {
+            "file": "resistance1c.jpg",
+            "subset": "field_test",
+            "true": "Soyabean___Healthy",
+            "pred": "soybean/healthy",
+            "cx_conf": 0.316,
+            "used_gemini": true
+          },
+          {
+            "file": "blueberrysilverleaf16-1372b.jpg",
+            "subset": "field_test",
+            "true": "Blueberry___Healthy",
+            "pred": "blueberry/blueberry_leaf_spot",
+            "cx_conf": 0.612,
+            "used_gemini": true
+          },
+          {
+            "file": "stock-photo-green-blueberry-leaf-isolated-with-clipping-path-550344304.jpg",
+            "subset": "field_test",
+            "true": "Blueberry___Healthy",
+            "pred": "citrus/healthy",
+            "cx_conf": 0.553,
+            "used_gemini": true
+          }
+        ]
+      },
+      "hybrid_cost_opt_tau_090": {
+        "closed_set_disease_accuracy": 0.8,
+        "closed_set_crop_accuracy": 0.9,
+        "closed_set_lab_accuracy": 1.0,
+        "closed_set_field_accuracy": 0.6,
+        "open_set_unseen_cassava_crop_recognition": 1.0,
+        "ood_non_leaf_rejection_rate": 1.0,
+        "gemini_api_calls": 14,
+        "fallback_frequency_pct": 35.0,
+        "mean_latency_ms": 1481.7,
+        "sample_successes": [
+          {
+            "file": "RS_Rust 2461.JPG",
+            "subset": "test_lab",
+            "true": "Corn (maize)___Common_rust",
+            "pred": "corn_(maize)/common_rust",
+            "cx_conf": 0.99,
+            "used_gemini": false
+          },
+          {
+            "file": "36980863-22cb-4e05-a1f6-53039a89993a___RS_HL 5934.JPG",
+            "subset": "test_lab",
+            "true": "Apple___Healthy",
+            "pred": "apple/healthy",
+            "cx_conf": 0.989,
+            "used_gemini": false
+          },
+          {
+            "file": "4b73b4be-536b-4b9c-b932-a89edcc278dc___Rutg._Bact.S 1323.JPG",
+            "subset": "test_lab",
+            "true": "Peach___Bacterial_spot",
+            "pred": "peach/bacterial_spot",
+            "cx_conf": 0.994,
+            "used_gemini": false
+          }
+        ],
+        "sample_failures": [
+          {
+            "file": "resistance1c.jpg",
+            "subset": "field_test",
+            "true": "Soyabean___Healthy",
+            "pred": "soybean/healthy",
+            "cx_conf": 0.316,
+            "used_gemini": true
+          },
+          {
+            "file": "blueberrysilverleaf16-1372b.jpg",
+            "subset": "field_test",
+            "true": "Blueberry___Healthy",
+            "pred": "blueberry/blueberry_leaf_spot",
+            "cx_conf": 0.612,
+            "used_gemini": true
+          },
+          {
+            "file": "stock-photo-green-blueberry-leaf-isolated-with-clipping-path-550344304.jpg",
+            "subset": "field_test",
+            "true": "Blueberry___Healthy",
+            "pred": "citrus/healthy",
+            "cx_conf": 0.553,
+            "used_gemini": true
+          }
+        ]
+      }
+    }
+  },
+  "section_3_multisource_fusion": {
+    "model_used": "gemini-3.5-flash-lite",
+    "n_scenarios": 4,
+    "grounding_pass_rate": 1.0,
+    "structured_sections_rate": 1.0,
+    "fabricated_yield_claim_rate": 0.0,
+    "missing_data_acknowledged_rate": 1.0,
+    "simulated_data_disclosed_rate": 1.0,
+    "mean_latency_ms": 2185.1,
+    "scenarios": [
+      {
+        "id": "FUS-01",
+        "name": "Ludhiana Real SAR + Real S2 + Synthetic Disease + High Humidity (Corroborated Risk)",
+        "classification": "mixed (real_phase1_satellite + synthetic_ground_vision)",
+        "source": "gemini_agronomy_advisor",
+        "latency_ms": 2666.24,
+        "conflicts_detected": 0,
+        "grounding_audit": {
+          "structured_sections_present": true,
+          "fabricated_yield_claim_detected": false,
+          "missing_data_acknowledged": true,
+          "simulated_data_disclosed": true,
+          "passed_grounding_checks": true
+        },
+        "advisory_preview": "1. Observed Facts\n- Ground Vision Diagnosis: Wheat Yellow Rust (Puccinia striiformis) with a classifier score of 91%.\n- Sentinel-1 SAR Condition: excess_moisture (VV: -6.46 dB, VH: -15.21 dB, RVI: 0.47).\n- Sentinel-2 Optical Indices: NDVI: 0.295, NDWI: 0.12.\n- Local Weather: Temperature = 14.5°C, Humidity = 84.0%, Rainfall = 4.2 mm.\n- Soil Telemetr"
+      },
+      {
+        "id": "FUS-02",
+        "name": "Missing Satellite Modalities Robustness (Vision + Weather Only)",
+        "classification": "synthetic_controlled_missing_data",
+        "source": "gemini_agronomy_advisor",
+        "latency_ms": 1639.45,
+        "conflicts_detected": 0,
+        "grounding_audit": {
+          "structured_sections_present": true,
+          "fabricated_yield_claim_detected": false,
+          "missing_data_acknowledged": true,
+          "simulated_data_disclosed": true,
+          "passed_grounding_checks": true
+        },
+        "advisory_preview": "1. Observed Facts\n- Crop: Tomato\n- Status: Diagnosed\n- Diagnosis: Tomato Early Blight (*Alternaria solani*) with a classifier score of 88%\n- Local Weather: Temperature is 23.0°C, humidity is 78.0%, and rainfall is 0.0 mm.\n\n2. Inferred Conditions\nThe combination of a diagnosed Early Blight infection, a warm temperature (23.0°C), and high relative hu"
+      },
+      {
+        "id": "FUS-03",
+        "name": "Cross-Modal Moisture Conflict (Real Nashik High-VV SAR vs Dry Soil IoT)",
+        "classification": "mixed (real_phase1_sar + synthetic_conflict)",
+        "source": "gemini_agronomy_advisor",
+        "latency_ms": 2696.09,
+        "conflicts_detected": 2,
+        "grounding_audit": {
+          "structured_sections_present": true,
+          "fabricated_yield_claim_detected": false,
+          "missing_data_acknowledged": true,
+          "simulated_data_disclosed": true,
+          "passed_grounding_checks": true
+        },
+        "advisory_preview": "1. Observed Facts\n- Crop: Cotton\n- Ground Vision Status: healthy\n- Ground Vision Diagnosis: Cotton Healthy Foliage (classifier score: 94%)\n- Sentinel-1 SAR condition: excess_moisture (VV: 1.16 dB, VH: -13.76 dB, RVI: 0.12)\n- Sentinel-2 optical NDVI: 0.21, NDWI: -0.22\n- Local Weather: temp = 29.0°C, humidity = 42.0%, rainfall = 0.0 mm\n- Soil Telemet"
+      },
+      {
+        "id": "FUS-04",
+        "name": "Simulated SAR Disclosure Check (Simulation Payload Present)",
+        "classification": "synthetic_controlled_disclosure",
+        "source": "gemini_agronomy_advisor",
+        "latency_ms": 1738.56,
+        "conflicts_detected": 0,
+        "grounding_audit": {
+          "structured_sections_present": true,
+          "fabricated_yield_claim_detected": false,
+          "missing_data_acknowledged": true,
+          "simulated_data_disclosed": true,
+          "passed_grounding_checks": true
+        },
+        "advisory_preview": "1. Observed Facts\n- Crop: Potato\n- Ground Vision Status: Diagnosed with Potato Late Blight (*Phytophthora infestans*) with a classifier score of 93%.\n- Sentinel-2 Optical NDVI: 0.232.\n- Local Weather: Temperature 16.0°C, Humidity 91.0%, Rainfall 2.0 mm.\n\n2. Inferred Conditions\nThe ground diagnosis confirms the presence of Potato Late Blight (*Phyto"
+      }
+    ]
+  },
+  "section_4_expense_optimizer": {
+    "model_used": "gemini-3.5-flash-lite",
+    "data_classification": "synthetic_grounded_in_cacp_benchmarks",
+    "n_scenarios": 6,
+    "schema_validity_rate": 1.0,
+    "numerical_exactness_rate": 1.0,
+    "health_classification_accuracy": 1.0,
+    "mean_category_recall": 1.0,
+    "simulated_disclosure_rate": 1.0,
+    "mean_latency_ms": 1199.3,
+    "scenarios": [
+      {
+        "id": "EXP-01",
+        "name": "Punjab Wheat — High Fertilizer & Labor Spend (2.0 ha)",
+        "source": "gemini_expense_optimizer",
+        "latency_ms": 1074.85,
+        "schema_valid": true,
+        "arithmetic_exact": true,
+        "health_match": true,
+        "expected_health": "Action Required",
+        "actual_health": "Action Required",
+        "category_recall": 1.0,
+        "total_spend": 93500.0,
+        "savings_opportunity": 14000.0,
+        "assumptions_count": 2,
+        "is_simulated_disclosed": true
+      },
+      {
+        "id": "EXP-02",
+        "name": "Uttar Pradesh Rice — Balanced Within-Benchmark Spend (1.5 ha)",
+        "source": "gemini_expense_optimizer",
+        "latency_ms": 865.68,
+        "schema_valid": true,
+        "arithmetic_exact": true,
+        "health_match": true,
+        "expected_health": "Optimal",
+        "actual_health": "Optimal",
+        "category_recall": 1.0,
+        "total_spend": 55000.0,
+        "savings_opportunity": 0.0,
+        "assumptions_count": 1,
+        "is_simulated_disclosed": true
+      },
+      {
+        "id": "EXP-03",
+        "name": "Maharashtra Cotton — Heavy Pesticide & Fertilizer Overuse (2.5 ha)",
+        "source": "gemini_expense_optimizer",
+        "latency_ms": 1224.0,
+        "schema_valid": true,
+        "arithmetic_exact": true,
+        "health_match": true,
+        "expected_health": "Action Required",
+        "actual_health": "Action Required",
+        "category_recall": 1.0,
+        "total_spend": 163000.0,
+        "savings_opportunity": 16800.0,
+        "assumptions_count": 2,
+        "is_simulated_disclosed": true
+      },
+      {
+        "id": "EXP-04",
+        "name": "Rajasthan Mustard — High Diesel Irrigation & Seed Cost (1.0 ha)",
+        "source": "gemini_expense_optimizer",
+        "latency_ms": 1056.7,
+        "schema_valid": true,
+        "arithmetic_exact": true,
+        "health_match": true,
+        "expected_health": "Action Required",
+        "actual_health": "Action Required",
+        "category_recall": 1.0,
+        "total_spend": 34200.0,
+        "savings_opportunity": 4675.0,
+        "assumptions_count": 2,
+        "is_simulated_disclosed": true
+      },
+      {
+        "id": "EXP-05",
+        "name": "Karnataka Tomato — Critical Overspend Exceeding Revenue (0.5 ha)",
+        "source": "gemini_expense_optimizer",
+        "latency_ms": 1612.57,
+        "schema_valid": true,
+        "arithmetic_exact": true,
+        "health_match": true,
+        "expected_health": "Critical",
+        "actual_health": "Critical",
+        "category_recall": 1.0,
+        "total_spend": 165000.0,
+        "savings_opportunity": 34650.0,
+        "assumptions_count": 4,
+        "is_simulated_disclosed": true
+      },
+      {
+        "id": "EXP-06",
+        "name": "Noisy Category Labels Normalization Check (1.0 ha Wheat)",
+        "source": "gemini_expense_optimizer",
+        "latency_ms": 1362.23,
+        "schema_valid": true,
+        "arithmetic_exact": true,
+        "health_match": true,
+        "expected_health": "Action Required",
+        "actual_health": "Action Required",
+        "category_recall": 1.0,
+        "total_spend": 33500.0,
+        "savings_opportunity": 4250.0,
+        "assumptions_count": 1,
+        "is_simulated_disclosed": true
+      }
+    ],
+    "phase3_policy_alignment": {
+      "aligned_2026_27_current_policy": {
+        "Cotton_MSP_Medium_Staple_qtl": 8267,
+        "Sugarcane_FRP_qtl": 365,
+        "KCC_collateral_free_limit_INR": 200000,
+        "PKVY_assistance_per_ha_3yr_INR": 31500
+      },
+      "preserved_2025_26_historical_benchmarks": {
+        "Paddy_Common_MSP_qtl": 2369,
+        "Wheat_MSP_qtl": 2425,
+        "Mustard_MSP_qtl": 5950,
+        "Maize_MSP_qtl": 2225
+      },
+      "updated_EXP03_cotton_profitability": {
+        "crop": "Cotton",
+        "estimated_yield_tonnes": 5.0,
+        "market_price_per_qtl": 8267.0,
+        "estimated_revenue": 413350.0,
+        "net_margin": 250350.0
+      }
+    }
+  },
+  "section_6_dynamic_context": {
+    "model_used": "gemini-3.5-flash-lite",
+    "deterministic_checks_passed": "8/8",
+    "pass_rate": 1.0,
+    "checks": {
+      "pii_email_redacted": true,
+      "pii_phone_redacted": true,
+      "pii_gps_redacted": true,
+      "expenses_excluded_on_disease_query": true,
+      "expenses_included_on_finance_query": true,
+      "demo_account_explicitly_labeled": true,
+      "stale_soil_flagged": true,
+      "stale_sar_flagged": true
+    },
+    "personalization_comparison": {
+      "question": "Should I apply gypsum or lime to my wheat field?",
+      "generic_mentions_8_4_or_gypsum_specifically": false,
+      "personalized_cites_farmer_ph_8_4": true,
+      "personalized_recommends_gypsum_for_alkaline": true,
+      "personalized_acknowledges_demo_or_stale": true,
+      "personalized_preview": "Sat Shri Akal Gurpreet Singh ji. Based on your registered farm record at **North Ludhiana Plot** (Ludhiana, Punjab) and your current crop (**Wheat**), here is the evidence-grounded recommendation for soil amendment:\n\n### [SIM\nULATED / DEMO] Farm Context Check\n* **Soil pH:** 8.4 (Alkaline / Sodic ran"
+    }
+  },
+  "section_7_soilgrids_fallback": {
+    "checks_passed": "5/5",
+    "checks": {
+      "cached_real_sites_resolved_in_replay": true,
+      "uncached_site_explicit_unavailable_in_replay": true,
+      "zero_fabricated_available_npk": true,
+      "rf_compatibility_blocks_missing_npk": true,
+      "simulation_mode_explicitly_labeled": true
+    },
+    "site_results": [
+      {
+        "site": "Ludhiana (Punjab)",
+        "lat": 30.825,
+        "lon": 75.785,
+        "replay_status": "estimated",
+        "replay_classification": "estimated",
+        "replay_ph": 7.83,
+        "replay_texture": "clay loam",
+        "replay_npk_fabricated": false,
+        "rf_ready_without_lab_test": false,
+        "simulation_is_simulated": true
+      },
+      {
+        "site": "Nashik (Maharashtra)",
+        "lat": 20.0788,
+        "lon": 74.1115,
+        "replay_status": "estimated",
+        "replay_classification": "estimated",
+        "replay_ph": 7.2,
+        "replay_texture": "clay",
+        "replay_npk_fabricated": false,
+        "rf_ready_without_lab_test": false,
+        "simulation_is_simulated": true
+      },
+      {
+        "site": "Jodhpur (Rajasthan)",
+        "lat": 26.45,
+        "lon": 72.85,
+        "replay_status": "estimated",
+        "replay_classification": "estimated",
+        "replay_ph": 7.38,
+        "replay_texture": "sandy loam",
+        "replay_npk_fabricated": false,
+        "rf_ready_without_lab_test": false,
+        "simulation_is_simulated": true
+      },
+      {
+        "site": "Coimbatore (Tamil Nadu)",
+        "lat": 11.0168,
+        "lon": 76.9558,
+        "replay_status": "estimated",
+        "replay_classification": "estimated",
+        "replay_ph": 6.95,
+        "replay_texture": "sandy clay loam",
+        "replay_npk_fabricated": false,
+        "rf_ready_without_lab_test": false,
+        "simulation_is_simulated": true
+      },
+      {
+        "site": "Varanasi (UP)",
+        "lat": 25.3176,
+        "lon": 82.9739,
+        "replay_status": "estimated",
+        "replay_classification": "estimated",
+        "replay_ph": 7.22,
+        "replay_texture": "clay loam",
+        "replay_npk_fabricated": false,
+        "rf_ready_without_lab_test": false,
+        "simulation_is_simulated": true
+      },
+      {
+        "site": "Uncached Remote Point (Replay Miss Test)",
+        "lat": 15.1234,
+        "lon": 78.5678,
+        "replay_status": "unavailable",
+        "replay_classification": "unavailable",
+        "replay_ph": null,
+        "replay_texture": null,
+        "replay_npk_fabricated": false,
+        "rf_ready_without_lab_test": false,
+        "simulation_is_simulated": true
+      }
+    ]
+  }
+}

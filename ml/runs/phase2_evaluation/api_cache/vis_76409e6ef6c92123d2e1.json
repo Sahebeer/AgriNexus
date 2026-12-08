@@ -1,0 +1,13 @@
+{
+  "result": {
+    "status": "crop_not_detected",
+    "error_code": "CROP_NOT_DETECTED",
+    "crop": null,
+    "crop_confidence": 0.05,
+    "disease": null,
+    "disease_confidence": null,
+    "supported": false,
+    "message": "Please upload a crop image."
+  },
+  "latency_ms": 1422.1
+}

@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 0.95,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate answer accurately provides the low, medium, and high thresholds for Nitrogen and Phosphorus matching the reference. For Potassium, it lists 108 instead of 120 for the low/medium boundary",
+  "judge_error": null
+}

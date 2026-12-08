@@ -356,16 +356,15 @@ export default function AdminDashboardPage() {
 
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-6 mt-6 flex-1 w-full space-y-6">
-        
+
         {/* Navigation Tabs for Sandbox */}
         <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
           <button
             onClick={() => setActiveTab("vision")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-              activeTab === "vision"
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${activeTab === "vision"
                 ? "bg-emerald-600 text-white shadow-sm"
                 : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
-            }`}
+              }`}
           >
             <Scan className="h-4 w-4" />
             <span>Disease Vision Lab (Live Specimen Tests)</span>
@@ -373,11 +372,10 @@ export default function AdminDashboardPage() {
 
           <button
             onClick={() => setActiveTab("farms")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-              activeTab === "farms"
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${activeTab === "farms"
                 ? "bg-emerald-600 text-white shadow-sm"
                 : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
-            }`}
+              }`}
           >
             <Satellite className="h-4 w-4" />
             <span>Multi-Region Farm Satellites (India)</span>
@@ -385,11 +383,10 @@ export default function AdminDashboardPage() {
 
           <button
             onClick={() => setActiveTab("advisor")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-              activeTab === "advisor"
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${activeTab === "advisor"
                 ? "bg-emerald-600 text-white shadow-sm"
                 : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
-            }`}
+              }`}
           >
             <Sparkles className="h-4 w-4" />
             <span>AI Agronomist Query Benchmark</span>
@@ -397,11 +394,10 @@ export default function AdminDashboardPage() {
 
           <button
             onClick={() => setActiveTab("telemetry")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-              activeTab === "telemetry"
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${activeTab === "telemetry"
                 ? "bg-emerald-600 text-white shadow-sm"
                 : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
-            }`}
+              }`}
           >
             <Activity className="h-4 w-4" />
             <span>System Telemetry & Controls</span>
@@ -430,9 +426,8 @@ export default function AdminDashboardPage() {
                     <div
                       key={sp.id}
                       onClick={() => handleRunSpecimenInference(sp)}
-                      className={`p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between space-y-3 ${sp.color} ${
-                        isSelected ? "ring-2 ring-emerald-600 shadow-md" : "hover:shadow-sm"
-                      }`}
+                      className={`p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between space-y-3 ${sp.color} ${isSelected ? "ring-2 ring-emerald-600 shadow-md" : "hover:shadow-sm"
+                        }`}
                     >
                       <div>
                         <div className="flex items-center justify-between">
@@ -515,13 +510,12 @@ export default function AdminDashboardPage() {
                           <h3 className="text-xl font-bold text-slate-900">{visionResult.disease_name || visionResult.name}</h3>
                         </div>
 
-                        <span className={`text-xs font-bold px-3 py-1 rounded-full border ${
-                          visionResult.severity === "High"
+                        <span className={`text-xs font-bold px-3 py-1 rounded-full border ${visionResult.severity === "High"
                             ? "bg-rose-50 text-rose-700 border-rose-200"
                             : visionResult.severity === "None"
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                            : "bg-amber-50 text-amber-700 border-amber-200"
-                        }`}>
+                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                              : "bg-amber-50 text-amber-700 border-amber-200"
+                          }`}>
                           {visionResult.severity || "Moderate"} Severity
                         </span>
                       </div>
@@ -764,11 +758,11 @@ export default function AdminDashboardPage() {
                 <div className="space-y-2 text-xs pt-1">
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
                     <div className="text-[10px] font-bold text-slate-400 uppercase">Optical & Multi-Spectral</div>
-                    <div className="text-xs text-slate-800 font-medium">DemoSatelliteProvider (Sentinel-2 L2A)</div>
+                    <div className="text-xs text-slate-800 font-medium">RealSentinel2Provider (Element84 Sentinel-2 L2A + ESA WorldCover)</div>
                   </div>
                   <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
                     <div className="text-[10px] font-bold text-slate-400 uppercase">Radar Microwave</div>
-                    <div className="text-xs text-slate-800 font-medium">SARFieldProcessor (Sentinel-1 SAR C-band)</div>
+                    <div className="text-xs text-slate-800 font-medium">SARFieldProcessor (Microsoft Planetary Computer Sentinel-1 RTC)</div>
                   </div>
                 </div>
               </div>

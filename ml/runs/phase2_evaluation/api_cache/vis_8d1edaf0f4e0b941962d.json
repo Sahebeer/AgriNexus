@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "tomato",
+    "crop_confidence": 0.98,
+    "disease": "late_blight",
+    "disease_name": "Tomato Late Blight (Phytophthora infestans)",
+    "disease_confidence": 0.95,
+    "type": "Oomycete Pathogen",
+    "severity": "High",
+    "supported": true,
+    "message": "Definitive diagnosis: Tomato Late Blight (Phytophthora infestans) at 95% confidence.",
+    "description": "Late blight is a devastating disease caused by the oomycete Phytophthora infestans. The image shows characteristic water-soaked lesions on the underside of the leaf accompanied by white, fuzzy fungal-like mycelial growth and spore production, rapidly leading to tissue necrosis and collapse.",
+    "treatment": "Chemical: Apply fungicides containing Chlorothalonil (2.0 g/a.i./L) or Mancozeb (2.5 g/a.i./L) preventatively, or systemic fungicides like Cymoxanil + Mancozeb at first sign of symptoms. Organic: Spray with copper hydroxide (2.0 g/L) or Bacillus subtilis biofungicide.",
+    "prevention": "Use certified disease-free seeds and resistant varieties, ensure wide plant spacing for good airflow, avoid overhead sprinkler irrigation, and remove and destroy infected plant debris immediately.",
+    "top3_predictions": [
+      {
+        "name": "Tomato Late Blight (Phytophthora infestans)",
+        "confidence": 0.95
+      },
+      {
+        "name": "Tomato Leaf Mold (Passalora fulva)",
+        "confidence": 0.03
+      },
+      {
+        "name": "Tomato Early Blight (Alternaria solani)",
+        "confidence": 0.02
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 2439.38
+}

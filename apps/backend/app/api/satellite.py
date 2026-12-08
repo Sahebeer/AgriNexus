@@ -5,8 +5,8 @@ and temporal condition tracking for agricultural fields.
 Enforces strict JWT authorization and field ownership verification.
 """
 
-from typing import Any, List, Optional
-from fastapi import APIRouter, Depends, HTTPException, status
+from typing import Any, Dict, List, Optional
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
 
@@ -53,11 +53,16 @@ class SARDiagnosticOut(BaseModel):
     condition: str
     confidence: float
     interpretation: str
+    spatial_coverage_pct: Optional[float] = None
+    valid_pixel_count: Optional[int] = None
+    is_simulated: Optional[bool] = False
+    provenance: Optional[Dict[str, Any]] = None
 
 
 @router.get("/field/{field_id}", response_model=SARDiagnosticOut, status_code=status.HTTP_200_OK)
 def get_field_sar_intelligence(
     field_id: int,
+    mode: Optional[str] = Query(None, description="Execution mode: live | replay | simulation"),
     db: Session = Depends(get_db),
     current_user: User = Depends(deps.get_current_active_user),
 ) -> Any:
@@ -80,7 +85,7 @@ def get_field_sar_intelligence(
         )
 
     # 2. Query or process latest SAR observation
-    processor = SARFieldProcessor(db)
+    processor = SARFieldProcessor(db, mode=mode)
     try:
         result = processor.process_field_sar(field_id)
         if result.get("status") == "insufficient_data":
@@ -134,11 +139,12 @@ def get_field_sar_history(
             "observation_date": obs.observation_date.isoformat() if obs.observation_date else None,
             "satellite": getattr(obs, "satellite", "Sentinel-1"),
             "orbit": getattr(obs, "orbit", "ASCENDING"),
-            "vv": obs.vv if getattr(obs, "vv", None) is not None else -12.0,
-            "vh": obs.vh if getattr(obs, "vh", None) is not None else -18.0,
-            "vv_vh_ratio": obs.vv_vh_ratio if getattr(obs, "vv_vh_ratio", None) is not None else 6.0,
-            "condition": getattr(obs, "model_prediction", "normal"),
-            "confidence": getattr(obs, "model_confidence", 0.85)
+            "vv": obs.vv,
+            "vh": obs.vh,
+            "vv_vh_ratio": obs.vv_vh_ratio,
+            "source": obs.source,
+            "condition": getattr(obs, "model_prediction", None),
+            "confidence": getattr(obs, "model_confidence", None)
         }
         for obs in observations
     ]

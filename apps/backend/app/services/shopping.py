@@ -193,6 +193,69 @@ SEASON_ADDONS: Dict[str, List[Dict[str, Any]]] = {
 }
 
 
+PRICE_REFERENCE_DATE = "2024-25"
+PRICE_DISCLAIMER = (
+    "Unit prices are approximate 2024–25 Indian retail/subsidized reference estimates (INR), "
+    "not live commercial quotes. Verify local dealer and government depot rates before purchasing."
+)
+AGRONOMIC_SOURCE = (
+    "ICAR / State Agricultural University (SAU) per-hectare Package of Practices input guidelines "
+    "(e.g., PAU, TNAU, IIHR, CPRI, IISR, DOGR, DRMR)."
+)
+
+_CROP_RECIPE_ALIASES: Dict[str, str] = {
+    "paddy": "Rice",
+    "maize": "Corn",
+    "chickpea": "Chickpeas (Gram)",
+    "chickpeas": "Chickpeas (Gram)",
+    "gram": "Chickpeas (Gram)",
+    "peanut": "Groundnut",
+    "rapeseed": "Mustard",
+    "soyabean": "Soybean",
+}
+
+_SOIL_ALIASES: Dict[str, str] = {
+    "clay": "Clay",
+    "clayey": "Clay",
+    "sandy": "Sandy",
+    "sand": "Sandy",
+    "peat": "Peat",
+    "peaty": "Peat",
+}
+
+_SEASON_ALIASES: Dict[str, str] = {
+    "rabi": "Rabi",
+    "kharif": "Kharif",
+    "zaid": "Zaid",
+}
+
+
+def _resolve_crop_recipe_key(crop: str) -> str:
+    cleaned = (crop or "").strip()
+    if cleaned in CROP_RECIPES:
+        return cleaned
+    lower = cleaned.lower()
+    if lower in _CROP_RECIPE_ALIASES:
+        return _CROP_RECIPE_ALIASES[lower]
+    for canonical in CROP_RECIPES:
+        if canonical.lower() == lower:
+            return canonical
+    return cleaned
+
+
+# Discrete equipment/count units that cannot be purchased or hired in fractions.
+# Divisible consumables (kg, L, MT, quintals, m², labour-days, pkt) keep fractional scaling.
+DISCRETE_EQUIPMENT_UNITS = frozenset({"unit", "set", "pcs", "session", "plants"})
+
+
+def _scale_quantity(qty_per_ha: float, farm_size: float, unit: str) -> float:
+    """Scale per-hectare quantity by farm_size, rounding up discrete equipment to whole units."""
+    raw = qty_per_ha * farm_size
+    if (unit or "").strip().lower() in DISCRETE_EQUIPMENT_UNITS:
+        return float(max(1, math.ceil(raw - 1e-9)))
+    return round(raw, 2)
+
+
 def generate_shopping_list(
     crop: str,
     farm_size: float,
@@ -202,14 +265,35 @@ def generate_shopping_list(
 ) -> Dict[str, Any]:
     """
     Returns a structured shopping list for the given parameters.
-    All quantities are scaled to the actual farm_size (hectares).
+    All quantities are scaled to the actual farm_size (hectares);
+    discrete equipment/count units are rounded up to whole numbers.
     """
-    crop_key = crop.strip()
+    if not isinstance(crop, str) or not crop.strip():
+        raise ValueError("crop must be a non-empty string")
+    if (
+        farm_size is None
+        or isinstance(farm_size, bool)
+        or not isinstance(farm_size, (int, float))
+        or not math.isfinite(farm_size)
+        or farm_size <= 0
+    ):
+        raise ValueError("farm_size must be a finite positive number (hectares)")
+
+    crop_key = _resolve_crop_recipe_key(crop)
+    is_fallback_recipe = crop_key not in CROP_RECIPES
     template = CROP_RECIPES.get(crop_key, DEFAULT_RECIPE)
+
+    normalized_soil = _SOIL_ALIASES.get((soil_type or "").strip().lower(), (soil_type or "").strip())
+    normalized_season = _SEASON_ALIASES.get((season or "").strip().lower(), (season or "").strip())
+    fallback_item_note = (
+        "Generic fallback recommendation — verify crop-specific dosage with local KVK/agronomist."
+        if is_fallback_recipe
+        else ""
+    )
 
     items = []
     for t in template:
-        qty = round(t["qty_per_ha"] * farm_size, 2)
+        qty = _scale_quantity(t["qty_per_ha"], farm_size, t["unit"])
         cost = round(qty * t["unit_cost"], 2)
         items.append({
             "category":    t["category"],
@@ -220,12 +304,12 @@ def generate_shopping_list(
             "unit_cost":   t["unit_cost"],
             "total_cost":  cost,
             "is_purchased": False,
-            "notes":       "",
+            "notes":       fallback_item_note,
         })
 
     # Soil add-ons
-    for addon in SOIL_ADDONS.get(soil_type, []):
-        qty = round(addon["qty_per_ha"] * farm_size, 2)
+    for addon in SOIL_ADDONS.get(normalized_soil, []):
+        qty = _scale_quantity(addon["qty_per_ha"], farm_size, addon["unit"])
         items.append({
             "category":    addon["category"],
             "name":        addon["name"],
@@ -239,8 +323,8 @@ def generate_shopping_list(
         })
 
     # Season add-ons
-    for addon in SEASON_ADDONS.get(season, []):
-        qty = round(addon["qty_per_ha"] * farm_size, 2)
+    for addon in SEASON_ADDONS.get(normalized_season, []):
+        qty = _scale_quantity(addon["qty_per_ha"], farm_size, addon["unit"])
         items.append({
             "category":    addon["category"],
             "name":        addon["name"],
@@ -254,17 +338,30 @@ def generate_shopping_list(
         })
 
     estimated_total = round(sum(i["total_cost"] for i in items), 2)
-    list_name = f"{crop} — {farm_size} Ha"
-    if season:
-        list_name += f" ({season})"
+    label_suffix = " (Generic Fallback)" if is_fallback_recipe else ""
+    list_name = f"{crop.strip()}{label_suffix} — {farm_size} Ha"
+    if normalized_season:
+        list_name += f" ({normalized_season})"
 
     return {
         "name": list_name,
         "crop": crop_key,
-        "farm_size": farm_size,
-        "soil_type": soil_type,
-        "season": season,
+        "farm_size": float(farm_size),
+        "soil_type": normalized_soil,
+        "season": normalized_season,
         "growth_stage": growth_stage,
         "estimated_total_cost": estimated_total,
+        "price_basis": "approximate_inr_estimate",
+        "price_reference_date": PRICE_REFERENCE_DATE,
+        "price_disclaimer": PRICE_DISCLAIMER,
+        "agronomic_source": AGRONOMIC_SOURCE,
+        "is_fallback_recipe": is_fallback_recipe,
+        "recommendation_type": "generic_fallback" if is_fallback_recipe else "curated_crop_recipe",
+        "fallback_notice": (
+            f"Generic fallback recommendation: no curated agronomic recipe is available for '{crop.strip()}'. "
+            "Verify crop-specific input rates with your local KVK or agronomist."
+            if is_fallback_recipe
+            else None
+        ),
         "items": items,
     }

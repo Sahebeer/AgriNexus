@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 1.0,
+  "answer_relevance": 1.0,
+  "faithfulness": 1.0,
+  "hallucination_detected": false,
+  "brief_reason": "The candidate answer accurately provides the correct chemical control recommendations for late blight in potatoes and tomatoes as specified in the reference and context (preventive Mancozeb/Chlorothal",
+  "judge_error": null
+}

@@ -1,0 +1,8 @@
+{
+  "factual_correctness": 0.8,
+  "answer_relevance": 1.0,
+  "faithfulness": 0.5,
+  "hallucination_detected": true,
+  "brief_reason": "The candidate correctly identifies Propiconazole 25% EC as the recommended fungicide and 0.1% as the dosage, but hallucinates the per-hectare volume (500 ml) and water volume (500-700 L) since no cont",
+  "judge_error": null
+}

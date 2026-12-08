@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "healthy",
+    "crop": "apple",
+    "crop_confidence": 0.95,
+    "disease": "healthy",
+    "disease_name": "Healthy",
+    "disease_confidence": 0.96,
+    "type": "None",
+    "severity": "None",
+    "supported": true,
+    "message": "Foliage healthy: Healthy at 96% confidence.",
+    "description": "The apple leaf displays normal coloration, clear venation, and no visible symptoms of fungal infection, bacterial spotting, or insect damage.",
+    "treatment": "Chemical: None required. Organic: None required.",
+    "prevention": "Maintain balanced orchard nutrition, ensure adequate spacing for airflow, and practice regular monitoring for early signs of pests or diseases.",
+    "top3_predictions": [
+      {
+        "name": "Healthy",
+        "confidence": 0.96
+      },
+      {
+        "name": "Apple Scab (Venturia inaequalis)",
+        "confidence": 0.03
+      },
+      {
+        "name": "Powdery Mildew",
+        "confidence": 0.01
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 3246.38
+}

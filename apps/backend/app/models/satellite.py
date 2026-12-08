@@ -66,7 +66,7 @@ class EarthIntelligenceForecast(Base):
     crop_stress_index = Column(Float, nullable=False)      # 0 to 1 (low to high)
     irrigation_demand_index = Column(Float, nullable=False) # 0 to 1
     disease_risk_index = Column(Float, nullable=False)      # 0 to 1
-    yield_trend = Column(Float, nullable=False)             # multiplier (e.g. 1.05 = +5% yield)
+    yield_trend = Column(Float, nullable=True)              # None (uncalibrated) unless regional harvest ground truth exists
     soil_fertility_index = Column(Float, nullable=False)    # 0 to 1
     
     explanation = Column(Text, nullable=False)              # Explanatory narrative generated via feature importance

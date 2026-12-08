@@ -1,0 +1,40 @@
+{
+  "_cached_at_epoch": 1796687331.601262,
+  "_cached_at_iso": "2026-12-07T23:48:51.601264+00:00",
+  "data": {
+    "observation_id": "S1D_IW_GRDH_1SDV_20261119T004714_20261119T004739_005529_00A948_rtc",
+    "satellite": "Sentinel-1",
+    "acquisition_date": "2026-11-19",
+    "acquisition_timestamp": "2026-11-19T00:47:26.811106Z",
+    "orbit": "DESCENDING",
+    "polarization": "VV+VH",
+    "vv": -10.944,
+    "vh": -19.836,
+    "vv_median_db": -11.474,
+    "vh_median_db": -21.061,
+    "vv_linear_mean": 0.080457,
+    "vh_linear_mean": 0.010385,
+    "vv_vh_ratio": 8.892,
+    "radar_vegetation_index": 0.4573,
+    "normalized_polarization_ratio": 0.7714,
+    "field_pixel_count": 1056,
+    "valid_pixel_count": 1056,
+    "spatial_coverage_pct": 100.0,
+    "crs": "EPSG:32643",
+    "status": "calibrated",
+    "is_simulated": false,
+    "provenance": {
+      "source": "microsoft-planetary-computer/sentinel-1-rtc",
+      "mode": "live",
+      "classification": "observed",
+      "acquisition_timestamp": "2026-11-19T00:47:26.811106Z",
+      "quality_status": "moderate",
+      "processing_methodology": "Sentinel-1 RTC gamma0 linear power windowed COG read -> polygon mask -> finite >0 pixel filter -> linear mean -> 10*log10(dB), RVI=4*VH/(VV+VH)",
+      "cache_status": "miss",
+      "spatial_coverage_pct": 100.0,
+      "valid_pixel_count": 1056,
+      "scene_id": "S1D_IW_GRDH_1SDV_20261119T004714_20261119T004739_005529_00A948_rtc",
+      "notes": []
+    }
+  }
+}

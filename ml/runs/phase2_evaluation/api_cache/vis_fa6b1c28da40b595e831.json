@@ -1,0 +1,33 @@
+{
+  "result": {
+    "status": "diagnosed",
+    "crop": "cassava",
+    "crop_confidence": 0.95,
+    "disease": "cassava_mosaic_disease",
+    "disease_name": "Cassava Mosaic Disease (CMD)",
+    "disease_confidence": 0.88,
+    "type": "Viral Pathogen",
+    "severity": "Medium",
+    "supported": true,
+    "message": "Definitive diagnosis: Cassava Mosaic Disease (CMD) at 88% confidence.",
+    "description": "Cassava Mosaic Disease is caused by begomoviruses transmitted by whiteflies and infected stem cuttings. Symptoms include characteristic mosaic patterns, chlorosis, and leaf distortion.",
+    "treatment": "Chemical: Control whitefly vectors using Imidacloprid (0.5 ml/L). Organic: Apply Neem oil (5 ml/L) or insecticidal soap to suppress vector populations.",
+    "prevention": "Use virus-free certified planting stakes, rogue out infected plants promptly, and cultivate resistant varieties.",
+    "top3_predictions": [
+      {
+        "name": "Cassava Mosaic Disease (CMD)",
+        "confidence": 0.88
+      },
+      {
+        "name": "Cassava Brown Streak Disease",
+        "confidence": 0.08
+      },
+      {
+        "name": "Healthy Cassava",
+        "confidence": 0.04
+      }
+    ],
+    "source": "gemini_multimodal_vision"
+  },
+  "latency_ms": 3286.0
+}

@@ -1,0 +1,1869 @@
+{
+  "generated_at_utc": "2026-12-08T00:07:28.806316+00:00",
+  "sentinel1_rtc_12_sites": {
+    "total_sites": 12,
+    "retrieval_success_count": 12,
+    "retrieval_success_rate_pct": 100.0,
+    "formula_verification_pass_count": 12,
+    "mean_coverage_pct": 100.0,
+    "mean_live_latency_s": 0.0,
+    "mean_replay_latency_ms": 0.14,
+    "positive_vv_investigation": {
+      "original_nashik_coords": [
+        20.0788,
+        74.1115
+      ],
+      "finding": "ESA WorldCover inside the original Nashik test box (20.0773-20.0803N, 74.1100-74.1130E) was 75.5% Built-up (class 50: 978/1296 px), producing 24.7% corner-reflector pixels > 0 dB (up to +15.41 dB), pulling linear-power mean VV to +1.20 dB while median VV was -3.95 dB. Units and calibration are physically accurate; rural Nashik farmland (20.1450N, 74.0600E) exhibits normal negative agricultural VV backscatter."
+    },
+    "sites": [
+      {
+        "site_id": "punjab_ludhiana_cropland",
+        "region": "Punjab",
+        "agro_zone": "Trans-Gangetic Plain",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261124T005110_20261124T005135_005602_00ABCA_rtc",
+        "acquisition_date": "2026-11-24",
+        "orbit": "DESCENDING",
+        "vv_db": -6.459,
+        "vv_median_db": -10.059,
+        "vh_db": -15.214,
+        "vv_vh_ratio_db": 8.755,
+        "rvi": 0.4702,
+        "npr": 0.7649,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 957,
+        "spatial_coverage_pct": 100.0,
+        "condition": "excess_moisture",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.000449
+        },
+        "live_latency_s": 0.001,
+        "replay_latency_ms": 0.21,
+        "replay_cache_status": "hit"
+      },
+      {
+        "site_id": "haryana_karnal_wheat_rice",
+        "region": "Haryana",
+        "agro_zone": "Trans-Gangetic Plain",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261124T005110_20261124T005135_005602_00ABCA_rtc",
+        "acquisition_date": "2026-11-24",
+        "orbit": "DESCENDING",
+        "vv_db": -9.875,
+        "vv_median_db": -11.24,
+        "vh_db": -18.692,
+        "vv_vh_ratio_db": 8.817,
+        "rvi": 0.4642,
+        "npr": 0.7679,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 1005,
+        "spatial_coverage_pct": 100.0,
+        "condition": "normal",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.000462
+        },
+        "live_latency_s": 0.001,
+        "replay_latency_ms": 0.15,
+        "replay_cache_status": "hit"
+      },
+      {
+        "site_id": "up_meerut_sugarcane",
+        "region": "Uttar Pradesh",
+        "agro_zone": "Upper Gangetic Plain",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261124T005135_20261124T005200_005602_00ABCA_rtc",
+        "acquisition_date": "2026-11-24",
+        "orbit": "DESCENDING",
+        "vv_db": -8.984,
+        "vv_median_db": -9.753,
+        "vh_db": -15.452,
+        "vv_vh_ratio_db": 6.468,
+        "rvi": 0.7362,
+        "npr": 0.6319,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 982,
+        "spatial_coverage_pct": 100.0,
+        "condition": "normal",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.000529
+        },
+        "live_latency_s": 0.001,
+        "replay_latency_ms": 0.15,
+        "replay_cache_status": "hit"
+      },
+      {
+        "site_id": "mp_sehore_soybean",
+        "region": "Madhya Pradesh",
+        "agro_zone": "Central Plateau",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261119T004444_20261119T004509_005529_00A948_rtc",
+        "acquisition_date": "2026-11-19",
+        "orbit": "DESCENDING",
+        "vv_db": -9.238,
+        "vv_median_db": -11.034,
+        "vh_db": -17.289,
+        "vv_vh_ratio_db": 8.051,
+        "rvi": 0.5416,
+        "npr": 0.7292,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 1040,
+        "spatial_coverage_pct": 100.0,
+        "condition": "normal",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.000544
+        },
+        "live_latency_s": 0.001,
+        "replay_latency_ms": 0.16,
+        "replay_cache_status": "hit"
+      },
+      {
+        "site_id": "maharashtra_nashik_rural",
+        "region": "Maharashtra",
+        "agro_zone": "Western Plateau",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261124T005405_20261124T005430_005602_00ABCA_rtc",
+        "acquisition_date": "2026-11-24",
+        "orbit": "DESCENDING",
+        "vv_db": -8.133,
+        "vv_median_db": -9.315,
+        "vh_db": -16.103,
+        "vv_vh_ratio_db": 7.97,
+        "rvi": 0.5505,
+        "npr": 0.7248,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 1053,
+        "spatial_coverage_pct": 100.0,
+        "condition": "normal",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.000473
+        },
+        "live_latency_s": 0.001,
+        "replay_latency_ms": 0.13,
+        "replay_cache_status": "hit"
+      },
+      {
+        "site_id": "maharashtra_vidarbha_cotton",
+        "region": "Maharashtra",
+        "agro_zone": "Western Plateau (Black Soil)",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261114T003727_20261114T003752_005456_00A6B6_rtc",
+        "acquisition_date": "2026-11-14",
+        "orbit": "DESCENDING",
+        "vv_db": -8.066,
+        "vv_median_db": -8.652,
+        "vh_db": -15.357,
+        "vv_vh_ratio_db": 7.291,
+        "rvi": 0.6289,
+        "npr": 0.6855,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 1070,
+        "spatial_coverage_pct": 100.0,
+        "condition": "normal",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.00062
+        },
+        "live_latency_s": 0.001,
+        "replay_latency_ms": 0.13,
+        "replay_cache_status": "hit"
+      },
+      {
+        "site_id": "karnataka_dharwad_deccan",
+        "region": "Karnataka",
+        "agro_zone": "Southern Plateau",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261119T004714_20261119T004739_005529_00A948_rtc",
+        "acquisition_date": "2026-11-19",
+        "orbit": "DESCENDING",
+        "vv_db": -10.944,
+        "vv_median_db": -11.474,
+        "vh_db": -19.836,
+        "vv_vh_ratio_db": 8.892,
+        "rvi": 0.4573,
+        "npr": 0.7714,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 1056,
+        "spatial_coverage_pct": 100.0,
+        "condition": "normal",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.000427
+        },
+        "live_latency_s": 0.0,
+        "replay_latency_ms": 0.17,
+        "replay_cache_status": "hit"
+      },
+      {
+        "site_id": "tn_thanjavur_delta",
+        "region": "Tamil Nadu",
+        "agro_zone": "East Coast Delta",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261121T003150_20261121T003215_005558_00AA46_rtc",
+        "acquisition_date": "2026-11-21",
+        "orbit": "DESCENDING",
+        "vv_db": -7.442,
+        "vv_median_db": -8.858,
+        "vh_db": -15.205,
+        "vv_vh_ratio_db": 7.763,
+        "rvi": 0.5735,
+        "npr": 0.7132,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 1089,
+        "spatial_coverage_pct": 100.0,
+        "condition": "excess_moisture",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.000111
+        },
+        "live_latency_s": 0.001,
+        "replay_latency_ms": 0.14,
+        "replay_cache_status": "hit"
+      },
+      {
+        "site_id": "ap_guntur_coastal",
+        "region": "Andhra Pradesh",
+        "agro_zone": "East Coast Plains",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261121T003010_20261121T003035_005558_00AA46_rtc",
+        "acquisition_date": "2026-11-21",
+        "orbit": "DESCENDING",
+        "vv_db": -6.925,
+        "vv_median_db": -7.327,
+        "vh_db": -13.833,
+        "vv_vh_ratio_db": 6.908,
+        "rvi": 0.6772,
+        "npr": 0.6614,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 1056,
+        "spatial_coverage_pct": 100.0,
+        "condition": "excess_moisture",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.000253
+        },
+        "live_latency_s": 0.0,
+        "replay_latency_ms": 0.12,
+        "replay_cache_status": "hit"
+      },
+      {
+        "site_id": "gujarat_rajkot_saurashtra",
+        "region": "Gujarat",
+        "agro_zone": "Gujarat Plains & Hills",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261122T010951_20261122T011016_005573_00AAC8_rtc",
+        "acquisition_date": "2026-11-22",
+        "orbit": "DESCENDING",
+        "vv_db": -12.343,
+        "vv_median_db": -12.846,
+        "vh_db": -18.513,
+        "vv_vh_ratio_db": 6.17,
+        "rvi": 0.7782,
+        "npr": 0.6109,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 1044,
+        "spatial_coverage_pct": 100.0,
+        "condition": "normal",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.000106
+        },
+        "live_latency_s": 0.0,
+        "replay_latency_ms": 0.1,
+        "replay_cache_status": "hit"
+      },
+      {
+        "site_id": "rajasthan_jodhpur_arid",
+        "region": "Rajasthan",
+        "agro_zone": "Western Dry Region",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261122T010836_20261122T010901_005573_00AAC8_rtc",
+        "acquisition_date": "2026-11-22",
+        "orbit": "DESCENDING",
+        "vv_db": -10.817,
+        "vv_median_db": -11.336,
+        "vh_db": -18.548,
+        "vv_vh_ratio_db": 7.731,
+        "rvi": 0.5772,
+        "npr": 0.7114,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 1009,
+        "spatial_coverage_pct": 100.0,
+        "condition": "normal",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.000297
+        },
+        "live_latency_s": 0.0,
+        "replay_latency_ms": 0.12,
+        "replay_cache_status": "hit"
+      },
+      {
+        "site_id": "assam_nagaon_humid",
+        "region": "Assam",
+        "agro_zone": "Eastern Himalayan Humid",
+        "status": "calibrated",
+        "scene_id": "S1D_IW_GRDH_1SDV_20261117T115618_20261117T115643_005507_00A876_rtc",
+        "acquisition_date": "2026-11-17",
+        "orbit": "ASCENDING",
+        "vv_db": -3.189,
+        "vv_median_db": -5.867,
+        "vh_db": -12.971,
+        "vv_vh_ratio_db": 9.782,
+        "rvi": 0.3805,
+        "npr": 0.8097,
+        "positive_vv_pixel_pct": null,
+        "valid_pixel_count": 990,
+        "spatial_coverage_pct": 100.0,
+        "condition": "excess_moisture",
+        "formula_check": {
+          "verified": true,
+          "max_abs_error": 0.000502
+        },
+        "live_latency_s": 0.0,
+        "replay_latency_ms": 0.11,
+        "replay_cache_status": "hit"
+      }
+    ]
+  },
+  "sentinel2_and_ndvi_forecasters_12_sites": {
+    "total_sites": 12,
+    "successful_sites": 11,
+    "total_val_steps": 81,
+    "total_test_steps": 58,
+    "selected_on_validation": "robust_theil_sen_damped",
+    "best_on_untouched_test": "persistence",
+    "forecaster_comparison": {
+      "persistence": {
+        "mean_val_mae": 0.0368,
+        "mean_val_rmse": 0.0493,
+        "mean_test_mae": 0.047,
+        "mean_test_rmse": 0.0577,
+        "mean_latency_us_per_step": 2.66,
+        "sites_evaluated": 7
+      },
+      "moving_average_3": {
+        "mean_val_mae": 0.0594,
+        "mean_val_rmse": 0.0717,
+        "mean_test_mae": 0.0634,
+        "mean_test_rmse": 0.0754,
+        "mean_latency_us_per_step": 3.2,
+        "sites_evaluated": 7
+      },
+      "ewma_065": {
+        "mean_val_mae": 0.0467,
+        "mean_val_rmse": 0.058,
+        "mean_test_mae": 0.0521,
+        "mean_test_rmse": 0.0631,
+        "mean_latency_us_per_step": 4.44,
+        "sites_evaluated": 7
+      },
+      "time_weighted_ewma": {
+        "mean_val_mae": 0.0497,
+        "mean_val_rmse": 0.0617,
+        "mean_test_mae": 0.0555,
+        "mean_test_rmse": 0.0661,
+        "mean_latency_us_per_step": 7.49,
+        "sites_evaluated": 7
+      },
+      "damped_linear_trend": {
+        "mean_val_mae": 0.0398,
+        "mean_val_rmse": 0.0503,
+        "mean_test_mae": 0.0544,
+        "mean_test_rmse": 0.0658,
+        "mean_latency_us_per_step": 9.99,
+        "sites_evaluated": 7
+      },
+      "robust_theil_sen_damped": {
+        "mean_val_mae": 0.0365,
+        "mean_val_rmse": 0.0477,
+        "mean_test_mae": 0.0513,
+        "mean_test_rmse": 0.0627,
+        "mean_latency_us_per_step": 8.55,
+        "sites_evaluated": 7
+      }
+    },
+    "sites": [
+      {
+        "site_id": "punjab_ludhiana_cropland",
+        "region": "Punjab",
+        "status": "real",
+        "clear_scenes_count": 33,
+        "date_range": [
+          "2026-01-21",
+          "2026-12-07"
+        ],
+        "latest_ndvi_mean": 0.2951,
+        "latest_ndwi_mean": -0.3692,
+        "retrieval_latency_s": 1.895,
+        "benchmark": {
+          "status": "evaluated",
+          "n_eval_steps": 30,
+          "mean_horizon_days": 10.17,
+          "min_horizon_days": 2,
+          "max_horizon_days": 33,
+          "methods": {
+            "persistence": {
+              "mae": 0.0531,
+              "rmse": 0.0703,
+              "n_samples": 30,
+              "latency_ms_total": 0.073,
+              "latency_us_per_step": 2.43
+            },
+            "moving_average_3": {
+              "mae": 0.0595,
+              "rmse": 0.0778,
+              "n_samples": 30,
+              "latency_ms_total": 0.083,
+              "latency_us_per_step": 2.77
+            },
+            "ewma_065": {
+              "mae": 0.0539,
+              "rmse": 0.0693,
+              "n_samples": 30,
+              "latency_ms_total": 0.119,
+              "latency_us_per_step": 3.96
+            },
+            "time_weighted_ewma": {
+              "mae": 0.0523,
+              "rmse": 0.0679,
+              "n_samples": 30,
+              "latency_ms_total": 0.207,
+              "latency_us_per_step": 6.9
+            },
+            "damped_linear_trend": {
+              "mae": 0.0563,
+              "rmse": 0.0732,
+              "n_samples": 30,
+              "latency_ms_total": 0.293,
+              "latency_us_per_step": 9.76
+            },
+            "robust_theil_sen_damped": {
+              "mae": 0.0564,
+              "rmse": 0.0735,
+              "n_samples": 30,
+              "latency_ms_total": 0.238,
+              "latency_us_per_step": 7.93
+            }
+          },
+          "chronological_split": {
+            "val_steps": 18,
+            "test_steps": 12,
+            "selected_on_validation": "persistence",
+            "validation": {
+              "persistence": {
+                "mae": 0.038,
+                "rmse": 0.046,
+                "n_samples": 18,
+                "latency_ms_total": 0.045,
+                "latency_us_per_step": 2.5
+              },
+              "moving_average_3": {
+                "mae": 0.0405,
+                "rmse": 0.0537,
+                "n_samples": 18,
+                "latency_ms_total": 0.042,
+                "latency_us_per_step": 2.32
+              },
+              "ewma_065": {
+                "mae": 0.0384,
+                "rmse": 0.0469,
+                "n_samples": 18,
+                "latency_ms_total": 0.054,
+                "latency_us_per_step": 2.99
+              },
+              "time_weighted_ewma": {
+                "mae": 0.039,
+                "rmse": 0.0494,
+                "n_samples": 18,
+                "latency_ms_total": 0.12,
+                "latency_us_per_step": 6.65
+              },
+              "damped_linear_trend": {
+                "mae": 0.0411,
+                "rmse": 0.0488,
+                "n_samples": 18,
+                "latency_ms_total": 0.181,
+                "latency_us_per_step": 10.04
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0407,
+                "rmse": 0.0484,
+                "n_samples": 18,
+                "latency_ms_total": 0.15,
+                "latency_us_per_step": 8.32
+              }
+            },
+            "test": {
+              "persistence": {
+                "mae": 0.0757,
+                "rmse": 0.0957,
+                "n_samples": 12,
+                "latency_ms_total": 0.049,
+                "latency_us_per_step": 4.09
+              },
+              "moving_average_3": {
+                "mae": 0.088,
+                "rmse": 0.104,
+                "n_samples": 12,
+                "latency_ms_total": 0.043,
+                "latency_us_per_step": 3.61
+              },
+              "ewma_065": {
+                "mae": 0.0771,
+                "rmse": 0.0934,
+                "n_samples": 12,
+                "latency_ms_total": 0.084,
+                "latency_us_per_step": 7.0
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0724,
+                "rmse": 0.0886,
+                "n_samples": 12,
+                "latency_ms_total": 0.11,
+                "latency_us_per_step": 9.16
+              },
+              "damped_linear_trend": {
+                "mae": 0.0791,
+                "rmse": 0.0992,
+                "n_samples": 12,
+                "latency_ms_total": 0.145,
+                "latency_us_per_step": 12.05
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.08,
+                "rmse": 0.1,
+                "n_samples": 12,
+                "latency_ms_total": 0.109,
+                "latency_us_per_step": 9.1
+              }
+            }
+          }
+        }
+      },
+      {
+        "site_id": "haryana_karnal_wheat_rice",
+        "region": "Haryana",
+        "status": "real",
+        "clear_scenes_count": 36,
+        "date_range": [
+          "2025-12-24",
+          "2026-11-29"
+        ],
+        "latest_ndvi_mean": 0.4018,
+        "latest_ndwi_mean": -0.4126,
+        "retrieval_latency_s": 1.355,
+        "benchmark": {
+          "status": "evaluated",
+          "n_eval_steps": 33,
+          "mean_horizon_days": 9.55,
+          "min_horizon_days": 3,
+          "max_horizon_days": 35,
+          "methods": {
+            "persistence": {
+              "mae": 0.0763,
+              "rmse": 0.1071,
+              "n_samples": 33,
+              "latency_ms_total": 0.067,
+              "latency_us_per_step": 2.02
+            },
+            "moving_average_3": {
+              "mae": 0.1156,
+              "rmse": 0.1515,
+              "n_samples": 33,
+              "latency_ms_total": 0.078,
+              "latency_us_per_step": 2.37
+            },
+            "ewma_065": {
+              "mae": 0.0913,
+              "rmse": 0.1242,
+              "n_samples": 33,
+              "latency_ms_total": 0.12,
+              "latency_us_per_step": 3.64
+            },
+            "time_weighted_ewma": {
+              "mae": 0.0983,
+              "rmse": 0.1293,
+              "n_samples": 33,
+              "latency_ms_total": 0.184,
+              "latency_us_per_step": 5.57
+            },
+            "damped_linear_trend": {
+              "mae": 0.0818,
+              "rmse": 0.1066,
+              "n_samples": 33,
+              "latency_ms_total": 0.255,
+              "latency_us_per_step": 7.74
+            },
+            "robust_theil_sen_damped": {
+              "mae": 0.0754,
+              "rmse": 0.1046,
+              "n_samples": 33,
+              "latency_ms_total": 0.217,
+              "latency_us_per_step": 6.56
+            }
+          },
+          "chronological_split": {
+            "val_steps": 19,
+            "test_steps": 14,
+            "selected_on_validation": "persistence",
+            "validation": {
+              "persistence": {
+                "mae": 0.0621,
+                "rmse": 0.0997,
+                "n_samples": 19,
+                "latency_ms_total": 0.03,
+                "latency_us_per_step": 1.58
+              },
+              "moving_average_3": {
+                "mae": 0.0902,
+                "rmse": 0.1258,
+                "n_samples": 19,
+                "latency_ms_total": 0.037,
+                "latency_us_per_step": 1.95
+              },
+              "ewma_065": {
+                "mae": 0.0748,
+                "rmse": 0.1083,
+                "n_samples": 19,
+                "latency_ms_total": 0.048,
+                "latency_us_per_step": 2.55
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0743,
+                "rmse": 0.1096,
+                "n_samples": 19,
+                "latency_ms_total": 0.096,
+                "latency_us_per_step": 5.06
+              },
+              "damped_linear_trend": {
+                "mae": 0.0687,
+                "rmse": 0.0973,
+                "n_samples": 19,
+                "latency_ms_total": 0.133,
+                "latency_us_per_step": 7.02
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0638,
+                "rmse": 0.0984,
+                "n_samples": 19,
+                "latency_ms_total": 0.112,
+                "latency_us_per_step": 5.88
+              }
+            },
+            "test": {
+              "persistence": {
+                "mae": 0.0955,
+                "rmse": 0.1164,
+                "n_samples": 14,
+                "latency_ms_total": 0.034,
+                "latency_us_per_step": 2.42
+              },
+              "moving_average_3": {
+                "mae": 0.1501,
+                "rmse": 0.1806,
+                "n_samples": 14,
+                "latency_ms_total": 0.039,
+                "latency_us_per_step": 2.79
+              },
+              "ewma_065": {
+                "mae": 0.1139,
+                "rmse": 0.1431,
+                "n_samples": 14,
+                "latency_ms_total": 0.065,
+                "latency_us_per_step": 4.63
+              },
+              "time_weighted_ewma": {
+                "mae": 0.131,
+                "rmse": 0.152,
+                "n_samples": 14,
+                "latency_ms_total": 0.086,
+                "latency_us_per_step": 6.15
+              },
+              "damped_linear_trend": {
+                "mae": 0.0996,
+                "rmse": 0.1179,
+                "n_samples": 14,
+                "latency_ms_total": 0.112,
+                "latency_us_per_step": 7.99
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0913,
+                "rmse": 0.1124,
+                "n_samples": 14,
+                "latency_ms_total": 0.095,
+                "latency_us_per_step": 6.81
+              }
+            }
+          }
+        }
+      },
+      {
+        "site_id": "up_meerut_sugarcane",
+        "region": "Uttar Pradesh",
+        "status": "real",
+        "clear_scenes_count": 17,
+        "date_range": [
+          "2025-12-09",
+          "2026-06-02"
+        ],
+        "latest_ndvi_mean": 0.3185,
+        "latest_ndwi_mean": -0.3458,
+        "retrieval_latency_s": 25.017,
+        "benchmark": {
+          "status": "evaluated",
+          "n_eval_steps": 14,
+          "mean_horizon_days": 11.43,
+          "min_horizon_days": 5,
+          "max_horizon_days": 20,
+          "methods": {
+            "persistence": {
+              "mae": 0.034,
+              "rmse": 0.0452,
+              "n_samples": 14,
+              "latency_ms_total": 0.025,
+              "latency_us_per_step": 1.82
+            },
+            "moving_average_3": {
+              "mae": 0.0492,
+              "rmse": 0.0584,
+              "n_samples": 14,
+              "latency_ms_total": 0.033,
+              "latency_us_per_step": 2.38
+            },
+            "ewma_065": {
+              "mae": 0.04,
+              "rmse": 0.0491,
+              "n_samples": 14,
+              "latency_ms_total": 0.036,
+              "latency_us_per_step": 2.54
+            },
+            "time_weighted_ewma": {
+              "mae": 0.0385,
+              "rmse": 0.0481,
+              "n_samples": 14,
+              "latency_ms_total": 0.078,
+              "latency_us_per_step": 5.54
+            },
+            "damped_linear_trend": {
+              "mae": 0.0388,
+              "rmse": 0.0521,
+              "n_samples": 14,
+              "latency_ms_total": 0.124,
+              "latency_us_per_step": 8.85
+            },
+            "robust_theil_sen_damped": {
+              "mae": 0.0362,
+              "rmse": 0.0484,
+              "n_samples": 14,
+              "latency_ms_total": 0.098,
+              "latency_us_per_step": 6.97
+            }
+          },
+          "chronological_split": {
+            "val_steps": 8,
+            "test_steps": 6,
+            "selected_on_validation": "persistence",
+            "validation": {
+              "persistence": {
+                "mae": 0.027,
+                "rmse": 0.0404,
+                "n_samples": 8,
+                "latency_ms_total": 0.011,
+                "latency_us_per_step": 1.44
+              },
+              "moving_average_3": {
+                "mae": 0.0379,
+                "rmse": 0.0471,
+                "n_samples": 8,
+                "latency_ms_total": 0.015,
+                "latency_us_per_step": 1.92
+              },
+              "ewma_065": {
+                "mae": 0.032,
+                "rmse": 0.0416,
+                "n_samples": 8,
+                "latency_ms_total": 0.017,
+                "latency_us_per_step": 2.14
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0297,
+                "rmse": 0.0394,
+                "n_samples": 8,
+                "latency_ms_total": 0.038,
+                "latency_us_per_step": 4.8
+              },
+              "damped_linear_trend": {
+                "mae": 0.0303,
+                "rmse": 0.0454,
+                "n_samples": 8,
+                "latency_ms_total": 0.059,
+                "latency_us_per_step": 7.43
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0293,
+                "rmse": 0.0438,
+                "n_samples": 8,
+                "latency_ms_total": 0.048,
+                "latency_us_per_step": 6.02
+              }
+            },
+            "test": {
+              "persistence": {
+                "mae": 0.0433,
+                "rmse": 0.0509,
+                "n_samples": 6,
+                "latency_ms_total": 0.011,
+                "latency_us_per_step": 1.83
+              },
+              "moving_average_3": {
+                "mae": 0.0644,
+                "rmse": 0.0707,
+                "n_samples": 6,
+                "latency_ms_total": 0.014,
+                "latency_us_per_step": 2.26
+              },
+              "ewma_065": {
+                "mae": 0.0505,
+                "rmse": 0.0576,
+                "n_samples": 6,
+                "latency_ms_total": 0.018,
+                "latency_us_per_step": 3.01
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0504,
+                "rmse": 0.0577,
+                "n_samples": 6,
+                "latency_ms_total": 0.037,
+                "latency_us_per_step": 6.09
+              },
+              "damped_linear_trend": {
+                "mae": 0.0501,
+                "rmse": 0.0598,
+                "n_samples": 6,
+                "latency_ms_total": 0.051,
+                "latency_us_per_step": 8.56
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0455,
+                "rmse": 0.0539,
+                "n_samples": 6,
+                "latency_ms_total": 0.04,
+                "latency_us_per_step": 6.74
+              }
+            }
+          }
+        }
+      },
+      {
+        "site_id": "mp_sehore_soybean",
+        "region": "Madhya Pradesh",
+        "status": "real",
+        "clear_scenes_count": 13,
+        "date_range": [
+          "2026-01-15",
+          "2026-04-15"
+        ],
+        "latest_ndvi_mean": 0.1635,
+        "latest_ndwi_mean": -0.2625,
+        "retrieval_latency_s": 25.008,
+        "benchmark": {
+          "status": "evaluated",
+          "n_eval_steps": 10,
+          "mean_horizon_days": 7.0,
+          "min_horizon_days": 5,
+          "max_horizon_days": 10,
+          "methods": {
+            "persistence": {
+              "mae": 0.0207,
+              "rmse": 0.0226,
+              "n_samples": 10,
+              "latency_ms_total": 0.029,
+              "latency_us_per_step": 2.92
+            },
+            "moving_average_3": {
+              "mae": 0.0345,
+              "rmse": 0.0384,
+              "n_samples": 10,
+              "latency_ms_total": 0.021,
+              "latency_us_per_step": 2.08
+            },
+            "ewma_065": {
+              "mae": 0.0281,
+              "rmse": 0.0301,
+              "n_samples": 10,
+              "latency_ms_total": 0.077,
+              "latency_us_per_step": 7.67
+            },
+            "time_weighted_ewma": {
+              "mae": 0.0338,
+              "rmse": 0.0373,
+              "n_samples": 10,
+              "latency_ms_total": 0.046,
+              "latency_us_per_step": 4.63
+            },
+            "damped_linear_trend": {
+              "mae": 0.0134,
+              "rmse": 0.0185,
+              "n_samples": 10,
+              "latency_ms_total": 0.08,
+              "latency_us_per_step": 8.03
+            },
+            "robust_theil_sen_damped": {
+              "mae": 0.0138,
+              "rmse": 0.0177,
+              "n_samples": 10,
+              "latency_ms_total": 0.057,
+              "latency_us_per_step": 5.67
+            }
+          },
+          "chronological_split": {
+            "val_steps": 6,
+            "test_steps": 4,
+            "selected_on_validation": "damped_linear_trend",
+            "validation": {
+              "persistence": {
+                "mae": 0.0206,
+                "rmse": 0.0234,
+                "n_samples": 6,
+                "latency_ms_total": 0.007,
+                "latency_us_per_step": 1.21
+              },
+              "moving_average_3": {
+                "mae": 0.0427,
+                "rmse": 0.0445,
+                "n_samples": 6,
+                "latency_ms_total": 0.009,
+                "latency_us_per_step": 1.52
+              },
+              "ewma_065": {
+                "mae": 0.032,
+                "rmse": 0.0338,
+                "n_samples": 6,
+                "latency_ms_total": 0.009,
+                "latency_us_per_step": 1.57
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0389,
+                "rmse": 0.0409,
+                "n_samples": 6,
+                "latency_ms_total": 0.022,
+                "latency_us_per_step": 3.66
+              },
+              "damped_linear_trend": {
+                "mae": 0.0123,
+                "rmse": 0.0145,
+                "n_samples": 6,
+                "latency_ms_total": 0.152,
+                "latency_us_per_step": 25.39
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0132,
+                "rmse": 0.0151,
+                "n_samples": 6,
+                "latency_ms_total": 0.077,
+                "latency_us_per_step": 12.87
+              }
+            },
+            "test": {
+              "persistence": {
+                "mae": 0.0209,
+                "rmse": 0.0213,
+                "n_samples": 4,
+                "latency_ms_total": 0.014,
+                "latency_us_per_step": 3.58
+              },
+              "moving_average_3": {
+                "mae": 0.0222,
+                "rmse": 0.0267,
+                "n_samples": 4,
+                "latency_ms_total": 0.017,
+                "latency_us_per_step": 4.3
+              },
+              "ewma_065": {
+                "mae": 0.0222,
+                "rmse": 0.0235,
+                "n_samples": 4,
+                "latency_ms_total": 0.022,
+                "latency_us_per_step": 5.38
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0262,
+                "rmse": 0.0311,
+                "n_samples": 4,
+                "latency_ms_total": 0.048,
+                "latency_us_per_step": 11.97
+              },
+              "damped_linear_trend": {
+                "mae": 0.0151,
+                "rmse": 0.0234,
+                "n_samples": 4,
+                "latency_ms_total": 0.062,
+                "latency_us_per_step": 15.44
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0148,
+                "rmse": 0.021,
+                "n_samples": 4,
+                "latency_ms_total": 0.053,
+                "latency_us_per_step": 13.2
+              }
+            }
+          }
+        }
+      },
+      {
+        "site_id": "maharashtra_nashik_rural",
+        "region": "Maharashtra",
+        "status": "real",
+        "clear_scenes_count": 16,
+        "date_range": [
+          "2026-01-03",
+          "2026-05-08"
+        ],
+        "latest_ndvi_mean": 0.2833,
+        "latest_ndwi_mean": -0.3489,
+        "retrieval_latency_s": 25.025,
+        "benchmark": {
+          "status": "evaluated",
+          "n_eval_steps": 13,
+          "mean_horizon_days": 8.85,
+          "min_horizon_days": 5,
+          "max_horizon_days": 25,
+          "methods": {
+            "persistence": {
+              "mae": 0.0271,
+              "rmse": 0.0391,
+              "n_samples": 13,
+              "latency_ms_total": 0.049,
+              "latency_us_per_step": 3.73
+            },
+            "moving_average_3": {
+              "mae": 0.0402,
+              "rmse": 0.054,
+              "n_samples": 13,
+              "latency_ms_total": 0.053,
+              "latency_us_per_step": 4.06
+            },
+            "ewma_065": {
+              "mae": 0.0331,
+              "rmse": 0.0446,
+              "n_samples": 13,
+              "latency_ms_total": 0.045,
+              "latency_us_per_step": 3.47
+            },
+            "time_weighted_ewma": {
+              "mae": 0.0376,
+              "rmse": 0.0504,
+              "n_samples": 13,
+              "latency_ms_total": 0.099,
+              "latency_us_per_step": 7.61
+            },
+            "damped_linear_trend": {
+              "mae": 0.0334,
+              "rmse": 0.0426,
+              "n_samples": 13,
+              "latency_ms_total": 0.177,
+              "latency_us_per_step": 13.59
+            },
+            "robust_theil_sen_damped": {
+              "mae": 0.0333,
+              "rmse": 0.0437,
+              "n_samples": 13,
+              "latency_ms_total": 0.119,
+              "latency_us_per_step": 9.18
+            }
+          },
+          "chronological_split": {
+            "val_steps": 7,
+            "test_steps": 6,
+            "selected_on_validation": "persistence",
+            "validation": {
+              "persistence": {
+                "mae": 0.0147,
+                "rmse": 0.0189,
+                "n_samples": 7,
+                "latency_ms_total": 0.012,
+                "latency_us_per_step": 1.79
+              },
+              "moving_average_3": {
+                "mae": 0.0216,
+                "rmse": 0.0303,
+                "n_samples": 7,
+                "latency_ms_total": 0.016,
+                "latency_us_per_step": 2.33
+              },
+              "ewma_065": {
+                "mae": 0.018,
+                "rmse": 0.0228,
+                "n_samples": 7,
+                "latency_ms_total": 0.017,
+                "latency_us_per_step": 2.48
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0224,
+                "rmse": 0.0282,
+                "n_samples": 7,
+                "latency_ms_total": 0.04,
+                "latency_us_per_step": 5.66
+              },
+              "damped_linear_trend": {
+                "mae": 0.0235,
+                "rmse": 0.0299,
+                "n_samples": 7,
+                "latency_ms_total": 0.067,
+                "latency_us_per_step": 9.52
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0199,
+                "rmse": 0.0245,
+                "n_samples": 7,
+                "latency_ms_total": 0.051,
+                "latency_us_per_step": 7.29
+              }
+            },
+            "test": {
+              "persistence": {
+                "mae": 0.0417,
+                "rmse": 0.0538,
+                "n_samples": 6,
+                "latency_ms_total": 0.014,
+                "latency_us_per_step": 2.25
+              },
+              "moving_average_3": {
+                "mae": 0.0618,
+                "rmse": 0.0724,
+                "n_samples": 6,
+                "latency_ms_total": 0.016,
+                "latency_us_per_step": 2.73
+              },
+              "ewma_065": {
+                "mae": 0.0508,
+                "rmse": 0.0608,
+                "n_samples": 6,
+                "latency_ms_total": 0.021,
+                "latency_us_per_step": 3.55
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0554,
+                "rmse": 0.0676,
+                "n_samples": 6,
+                "latency_ms_total": 0.044,
+                "latency_us_per_step": 7.4
+              },
+              "damped_linear_trend": {
+                "mae": 0.0448,
+                "rmse": 0.0538,
+                "n_samples": 6,
+                "latency_ms_total": 0.059,
+                "latency_us_per_step": 9.85
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0489,
+                "rmse": 0.0586,
+                "n_samples": 6,
+                "latency_ms_total": 0.05,
+                "latency_us_per_step": 8.33
+              }
+            }
+          }
+        }
+      },
+      {
+        "site_id": "maharashtra_vidarbha_cotton",
+        "region": "Maharashtra",
+        "status": "real",
+        "clear_scenes_count": 5,
+        "date_range": [
+          "2026-01-15",
+          "2026-02-09"
+        ],
+        "latest_ndvi_mean": 0.6512,
+        "latest_ndwi_mean": -0.6219,
+        "retrieval_latency_s": 25.019,
+        "benchmark": {
+          "status": "evaluated",
+          "n_eval_steps": 2,
+          "mean_horizon_days": 7.5,
+          "min_horizon_days": 5,
+          "max_horizon_days": 10,
+          "methods": {
+            "persistence": {
+              "mae": 0.1598,
+              "rmse": 0.1599,
+              "n_samples": 2,
+              "latency_ms_total": 0.006,
+              "latency_us_per_step": 3.19
+            },
+            "moving_average_3": {
+              "mae": 0.089,
+              "rmse": 0.0912,
+              "n_samples": 2,
+              "latency_ms_total": 0.007,
+              "latency_us_per_step": 3.4
+            },
+            "ewma_065": {
+              "mae": 0.1214,
+              "rmse": 0.1224,
+              "n_samples": 2,
+              "latency_ms_total": 0.004,
+              "latency_us_per_step": 2.17
+            },
+            "time_weighted_ewma": {
+              "mae": 0.1089,
+              "rmse": 0.1098,
+              "n_samples": 2,
+              "latency_ms_total": 0.01,
+              "latency_us_per_step": 4.75
+            },
+            "damped_linear_trend": {
+              "mae": 0.2008,
+              "rmse": 0.2034,
+              "n_samples": 2,
+              "latency_ms_total": 0.033,
+              "latency_us_per_step": 16.46
+            },
+            "robust_theil_sen_damped": {
+              "mae": 0.1873,
+              "rmse": 0.1902,
+              "n_samples": 2,
+              "latency_ms_total": 0.014,
+              "latency_us_per_step": 7.19
+            }
+          }
+        }
+      },
+      {
+        "site_id": "karnataka_dharwad_deccan",
+        "region": "Karnataka",
+        "status": "real",
+        "clear_scenes_count": 5,
+        "date_range": [
+          "2026-02-19",
+          "2026-03-29"
+        ],
+        "latest_ndvi_mean": 0.2346,
+        "latest_ndwi_mean": -0.2975,
+        "retrieval_latency_s": 25.011,
+        "benchmark": {
+          "status": "evaluated",
+          "n_eval_steps": 2,
+          "mean_horizon_days": 10.0,
+          "min_horizon_days": 3,
+          "max_horizon_days": 17,
+          "methods": {
+            "persistence": {
+              "mae": 0.0422,
+              "rmse": 0.0423,
+              "n_samples": 2,
+              "latency_ms_total": 0.006,
+              "latency_us_per_step": 3.02
+            },
+            "moving_average_3": {
+              "mae": 0.0783,
+              "rmse": 0.0785,
+              "n_samples": 2,
+              "latency_ms_total": 0.005,
+              "latency_us_per_step": 2.73
+            },
+            "ewma_065": {
+              "mae": 0.06,
+              "rmse": 0.0602,
+              "n_samples": 2,
+              "latency_ms_total": 0.004,
+              "latency_us_per_step": 2.15
+            },
+            "time_weighted_ewma": {
+              "mae": 0.0596,
+              "rmse": 0.0596,
+              "n_samples": 2,
+              "latency_ms_total": 0.009,
+              "latency_us_per_step": 4.69
+            },
+            "damped_linear_trend": {
+              "mae": 0.0208,
+              "rmse": 0.0267,
+              "n_samples": 2,
+              "latency_ms_total": 0.027,
+              "latency_us_per_step": 13.27
+            },
+            "robust_theil_sen_damped": {
+              "mae": 0.0258,
+              "rmse": 0.0286,
+              "n_samples": 2,
+              "latency_ms_total": 0.012,
+              "latency_us_per_step": 6.06
+            }
+          }
+        }
+      },
+      {
+        "site_id": "tn_thanjavur_delta",
+        "region": "Tamil Nadu",
+        "status": "real",
+        "clear_scenes_count": 8,
+        "date_range": [
+          "2026-01-14",
+          "2026-03-25"
+        ],
+        "latest_ndvi_mean": 0.3445,
+        "latest_ndwi_mean": -0.4008,
+        "retrieval_latency_s": 25.022,
+        "benchmark": {
+          "status": "evaluated",
+          "n_eval_steps": 5,
+          "mean_horizon_days": 10.0,
+          "min_horizon_days": 5,
+          "max_horizon_days": 20,
+          "methods": {
+            "persistence": {
+              "mae": 0.0395,
+              "rmse": 0.0509,
+              "n_samples": 5,
+              "latency_ms_total": 0.009,
+              "latency_us_per_step": 1.76
+            },
+            "moving_average_3": {
+              "mae": 0.0811,
+              "rmse": 0.1051,
+              "n_samples": 5,
+              "latency_ms_total": 0.014,
+              "latency_us_per_step": 2.8
+            },
+            "ewma_065": {
+              "mae": 0.0562,
+              "rmse": 0.0759,
+              "n_samples": 5,
+              "latency_ms_total": 0.008,
+              "latency_us_per_step": 1.65
+            },
+            "time_weighted_ewma": {
+              "mae": 0.0611,
+              "rmse": 0.0839,
+              "n_samples": 5,
+              "latency_ms_total": 0.019,
+              "latency_us_per_step": 3.77
+            },
+            "damped_linear_trend": {
+              "mae": 0.0565,
+              "rmse": 0.0591,
+              "n_samples": 5,
+              "latency_ms_total": 0.047,
+              "latency_us_per_step": 9.32
+            },
+            "robust_theil_sen_damped": {
+              "mae": 0.044,
+              "rmse": 0.0451,
+              "n_samples": 5,
+              "latency_ms_total": 0.029,
+              "latency_us_per_step": 5.76
+            }
+          },
+          "chronological_split": {
+            "val_steps": 3,
+            "test_steps": 2,
+            "selected_on_validation": "robust_theil_sen_damped",
+            "validation": {
+              "persistence": {
+                "mae": 0.0556,
+                "rmse": 0.0644,
+                "n_samples": 3,
+                "latency_ms_total": 0.003,
+                "latency_us_per_step": 1.14
+              },
+              "moving_average_3": {
+                "mae": 0.1242,
+                "rmse": 0.1344,
+                "n_samples": 3,
+                "latency_ms_total": 0.005,
+                "latency_us_per_step": 1.5
+              },
+              "ewma_065": {
+                "mae": 0.0857,
+                "rmse": 0.0972,
+                "n_samples": 3,
+                "latency_ms_total": 0.004,
+                "latency_us_per_step": 1.47
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0954,
+                "rmse": 0.1077,
+                "n_samples": 3,
+                "latency_ms_total": 0.009,
+                "latency_us_per_step": 2.92
+              },
+              "damped_linear_trend": {
+                "mae": 0.0571,
+                "rmse": 0.0587,
+                "n_samples": 3,
+                "latency_ms_total": 0.018,
+                "latency_us_per_step": 5.89
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0469,
+                "rmse": 0.0473,
+                "n_samples": 3,
+                "latency_ms_total": 0.013,
+                "latency_us_per_step": 4.19
+              }
+            },
+            "test": {
+              "persistence": {
+                "mae": 0.0153,
+                "rmse": 0.0158,
+                "n_samples": 2,
+                "latency_ms_total": 0.003,
+                "latency_us_per_step": 1.27
+              },
+              "moving_average_3": {
+                "mae": 0.0164,
+                "rmse": 0.0224,
+                "n_samples": 2,
+                "latency_ms_total": 0.003,
+                "latency_us_per_step": 1.58
+              },
+              "ewma_065": {
+                "mae": 0.012,
+                "rmse": 0.0147,
+                "n_samples": 2,
+                "latency_ms_total": 0.003,
+                "latency_us_per_step": 1.67
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0097,
+                "rmse": 0.0135,
+                "n_samples": 2,
+                "latency_ms_total": 0.008,
+                "latency_us_per_step": 4.04
+              },
+              "damped_linear_trend": {
+                "mae": 0.0554,
+                "rmse": 0.0597,
+                "n_samples": 2,
+                "latency_ms_total": 0.013,
+                "latency_us_per_step": 6.27
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0397,
+                "rmse": 0.0414,
+                "n_samples": 2,
+                "latency_ms_total": 0.01,
+                "latency_us_per_step": 5.17
+              }
+            }
+          }
+        }
+      },
+      {
+        "site_id": "ap_guntur_coastal",
+        "region": "Andhra Pradesh",
+        "status": "real",
+        "clear_scenes_count": 5,
+        "date_range": [
+          "2026-02-03",
+          "2026-03-05"
+        ],
+        "latest_ndvi_mean": 0.445,
+        "latest_ndwi_mean": -0.4979,
+        "retrieval_latency_s": 25.01,
+        "benchmark": {
+          "status": "evaluated",
+          "n_eval_steps": 2,
+          "mean_horizon_days": 7.5,
+          "min_horizon_days": 5,
+          "max_horizon_days": 10,
+          "methods": {
+            "persistence": {
+              "mae": 0.0335,
+              "rmse": 0.0422,
+              "n_samples": 2,
+              "latency_ms_total": 0.005,
+              "latency_us_per_step": 2.58
+            },
+            "moving_average_3": {
+              "mae": 0.0474,
+              "rmse": 0.0531,
+              "n_samples": 2,
+              "latency_ms_total": 0.004,
+              "latency_us_per_step": 2.25
+            },
+            "ewma_065": {
+              "mae": 0.0428,
+              "rmse": 0.0429,
+              "n_samples": 2,
+              "latency_ms_total": 0.003,
+              "latency_us_per_step": 1.73
+            },
+            "time_weighted_ewma": {
+              "mae": 0.0407,
+              "rmse": 0.0413,
+              "n_samples": 2,
+              "latency_ms_total": 0.008,
+              "latency_us_per_step": 3.75
+            },
+            "damped_linear_trend": {
+              "mae": 0.0622,
+              "rmse": 0.0745,
+              "n_samples": 2,
+              "latency_ms_total": 0.025,
+              "latency_us_per_step": 12.33
+            },
+            "robust_theil_sen_damped": {
+              "mae": 0.0553,
+              "rmse": 0.0676,
+              "n_samples": 2,
+              "latency_ms_total": 0.01,
+              "latency_us_per_step": 5.08
+            }
+          }
+        }
+      },
+      {
+        "site_id": "gujarat_rajkot_saurashtra",
+        "region": "Gujarat",
+        "status": "no_valid_scenes",
+        "clear_scenes_count": 0,
+        "date_range": [],
+        "latest_ndvi_mean": null,
+        "latest_ndwi_mean": null,
+        "retrieval_latency_s": 25.008,
+        "benchmark": {
+          "status": "insufficient_history",
+          "n_eval_steps": 0,
+          "methods": {}
+        }
+      },
+      {
+        "site_id": "rajasthan_jodhpur_arid",
+        "region": "Rajasthan",
+        "status": "real",
+        "clear_scenes_count": 37,
+        "date_range": [
+          "2026-03-09",
+          "2026-12-07"
+        ],
+        "latest_ndvi_mean": 0.2317,
+        "latest_ndwi_mean": -0.3503,
+        "retrieval_latency_s": 2.309,
+        "benchmark": {
+          "status": "evaluated",
+          "n_eval_steps": 34,
+          "mean_horizon_days": 7.5,
+          "min_horizon_days": 2,
+          "max_horizon_days": 15,
+          "methods": {
+            "persistence": {
+              "mae": 0.0383,
+              "rmse": 0.0514,
+              "n_samples": 34,
+              "latency_ms_total": 0.087,
+              "latency_us_per_step": 2.57
+            },
+            "moving_average_3": {
+              "mae": 0.0516,
+              "rmse": 0.0602,
+              "n_samples": 34,
+              "latency_ms_total": 0.126,
+              "latency_us_per_step": 3.7
+            },
+            "ewma_065": {
+              "mae": 0.0429,
+              "rmse": 0.0527,
+              "n_samples": 34,
+              "latency_ms_total": 0.15,
+              "latency_us_per_step": 4.4
+            },
+            "time_weighted_ewma": {
+              "mae": 0.0462,
+              "rmse": 0.055,
+              "n_samples": 34,
+              "latency_ms_total": 0.232,
+              "latency_us_per_step": 6.81
+            },
+            "damped_linear_trend": {
+              "mae": 0.042,
+              "rmse": 0.0534,
+              "n_samples": 34,
+              "latency_ms_total": 0.329,
+              "latency_us_per_step": 9.68
+            },
+            "robust_theil_sen_damped": {
+              "mae": 0.0406,
+              "rmse": 0.0542,
+              "n_samples": 34,
+              "latency_ms_total": 0.294,
+              "latency_us_per_step": 8.65
+            }
+          },
+          "chronological_split": {
+            "val_steps": 20,
+            "test_steps": 14,
+            "selected_on_validation": "persistence",
+            "validation": {
+              "persistence": {
+                "mae": 0.0396,
+                "rmse": 0.0525,
+                "n_samples": 20,
+                "latency_ms_total": 0.039,
+                "latency_us_per_step": 1.95
+              },
+              "moving_average_3": {
+                "mae": 0.059,
+                "rmse": 0.0661,
+                "n_samples": 20,
+                "latency_ms_total": 0.066,
+                "latency_us_per_step": 3.32
+              },
+              "ewma_065": {
+                "mae": 0.0463,
+                "rmse": 0.0555,
+                "n_samples": 20,
+                "latency_ms_total": 0.064,
+                "latency_us_per_step": 3.19
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0482,
+                "rmse": 0.0568,
+                "n_samples": 20,
+                "latency_ms_total": 0.141,
+                "latency_us_per_step": 7.05
+              },
+              "damped_linear_trend": {
+                "mae": 0.0458,
+                "rmse": 0.0574,
+                "n_samples": 20,
+                "latency_ms_total": 0.202,
+                "latency_us_per_step": 10.11
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.042,
+                "rmse": 0.0562,
+                "n_samples": 20,
+                "latency_ms_total": 0.143,
+                "latency_us_per_step": 7.13
+              }
+            },
+            "test": {
+              "persistence": {
+                "mae": 0.0364,
+                "rmse": 0.0499,
+                "n_samples": 14,
+                "latency_ms_total": 0.045,
+                "latency_us_per_step": 3.19
+              },
+              "moving_average_3": {
+                "mae": 0.041,
+                "rmse": 0.0507,
+                "n_samples": 14,
+                "latency_ms_total": 0.072,
+                "latency_us_per_step": 5.14
+              },
+              "ewma_065": {
+                "mae": 0.038,
+                "rmse": 0.0483,
+                "n_samples": 14,
+                "latency_ms_total": 0.081,
+                "latency_us_per_step": 5.81
+              },
+              "time_weighted_ewma": {
+                "mae": 0.0433,
+                "rmse": 0.0523,
+                "n_samples": 14,
+                "latency_ms_total": 0.106,
+                "latency_us_per_step": 7.59
+              },
+              "damped_linear_trend": {
+                "mae": 0.0366,
+                "rmse": 0.0469,
+                "n_samples": 14,
+                "latency_ms_total": 0.137,
+                "latency_us_per_step": 9.79
+              },
+              "robust_theil_sen_damped": {
+                "mae": 0.0386,
+                "rmse": 0.0513,
+                "n_samples": 14,
+                "latency_ms_total": 0.147,
+                "latency_us_per_step": 10.47
+              }
+            }
+          }
+        }
+      },
+      {
+        "site_id": "assam_nagaon_humid",
+        "region": "Assam",
+        "status": "real",
+        "clear_scenes_count": 7,
+        "date_range": [
+          "2026-01-10",
+          "2026-02-26"
+        ],
+        "latest_ndvi_mean": 0.281,
+        "latest_ndwi_mean": -0.2826,
+        "retrieval_latency_s": 25.014,
+        "benchmark": {
+          "status": "evaluated",
+          "n_eval_steps": 4,
+          "mean_horizon_days": 7.5,
+          "min_horizon_days": 5,
+          "max_horizon_days": 10,
+          "methods": {
+            "persistence": {
+              "mae": 0.0411,
+              "rmse": 0.0446,
+              "n_samples": 4,
+              "latency_ms_total": 0.01,
+              "latency_us_per_step": 2.57
+            },
+            "moving_average_3": {
+              "mae": 0.0265,
+              "rmse": 0.0311,
+              "n_samples": 4,
+              "latency_ms_total": 0.016,
+              "latency_us_per_step": 4.12
+            },
+            "ewma_065": {
+              "mae": 0.0346,
+              "rmse": 0.0376,
+              "n_samples": 4,
+              "latency_ms_total": 0.01,
+              "latency_us_per_step": 2.47
+            },
+            "time_weighted_ewma": {
+              "mae": 0.032,
+              "rmse": 0.0349,
+              "n_samples": 4,
+              "latency_ms_total": 0.022,
+              "latency_us_per_step": 5.43
+            },
+            "damped_linear_trend": {
+              "mae": 0.0438,
+              "rmse": 0.046,
+              "n_samples": 4,
+              "latency_ms_total": 0.055,
+              "latency_us_per_step": 13.66
+            },
+            "robust_theil_sen_damped": {
+              "mae": 0.0451,
+              "rmse": 0.0477,
+              "n_samples": 4,
+              "latency_ms_total": 0.039,
+              "latency_us_per_step": 9.66
+            }
+          }
+        }
+      }
+    ]
+  },
+  "barren_land_independent_validation": [
+    {
+      "site_id": "punjab_ludhiana_cropland",
+      "region": "Punjab",
+      "parcel_count": 6,
+      "total_hectares": 6.39,
+      "all_geometries_valid": true,
+      "all_above_min_area": true,
+      "max_centroid_distance_km": 1.527,
+      "within_requested_radius": true,
+      "live_latency_s": 0.001,
+      "replay_latency_ms": 0.39,
+      "replay_matches_live": true,
+      "independent_io_lulc_2023_validation": {
+        "status": "cross_validated",
+        "reference_product": "Microsoft Planetary Computer io-lulc-annual-v02 (43R-2023)",
+        "reference_bare_or_rangeland_px": 0,
+        "predicted_candidate_px": 239,
+        "precision_vs_io_bare_rangeland": 0.0,
+        "recall_vs_io_bare_rangeland": null,
+        "f1_vs_io_bare_rangeland": null,
+        "iou_vs_io_bare_rangeland": 0.0,
+        "predicted_in_2023_crops_pct": 42.68,
+        "predicted_in_2023_built_pct": 57.32,
+        "predicted_in_2023_water_pct": 0.0
+      }
+    },
+    {
+      "site_id": "maharashtra_nashik_rural",
+      "region": "Maharashtra",
+      "parcel_count": 0,
+      "total_hectares": 0,
+      "all_geometries_valid": true,
+      "all_above_min_area": true,
+      "max_centroid_distance_km": 0.0,
+      "within_requested_radius": true,
+      "live_latency_s": 44.746,
+      "replay_latency_ms": 2.57,
+      "replay_matches_live": true,
+      "independent_io_lulc_2023_validation": {
+        "status": "cross_validated",
+        "reference_product": "Microsoft Planetary Computer io-lulc-annual-v02 (43Q-2023)",
+        "reference_bare_or_rangeland_px": 0,
+        "predicted_candidate_px": 0,
+        "precision_vs_io_bare_rangeland": null,
+        "recall_vs_io_bare_rangeland": null,
+        "f1_vs_io_bare_rangeland": null,
+        "iou_vs_io_bare_rangeland": null,
+        "predicted_in_2023_crops_pct": 0.0,
+        "predicted_in_2023_built_pct": 0.0,
+        "predicted_in_2023_water_pct": 0.0
+      }
+    },
+    {
+      "site_id": "gujarat_rajkot_saurashtra",
+      "region": "Gujarat",
+      "parcel_count": 0,
+      "total_hectares": 0,
+      "all_geometries_valid": true,
+      "all_above_min_area": true,
+      "max_centroid_distance_km": 0.0,
+      "within_requested_radius": true,
+      "live_latency_s": 39.302,
+      "replay_latency_ms": 1.03,
+      "replay_matches_live": true,
+      "independent_io_lulc_2023_validation": {
+        "status": "cross_validated",
+        "reference_product": "Microsoft Planetary Computer io-lulc-annual-v02 (42Q-2023)",
+        "reference_bare_or_rangeland_px": 4459,
+        "predicted_candidate_px": 0,
+        "precision_vs_io_bare_rangeland": null,
+        "recall_vs_io_bare_rangeland": 0.0,
+        "f1_vs_io_bare_rangeland": null,
+        "iou_vs_io_bare_rangeland": 0.0,
+        "predicted_in_2023_crops_pct": 0.0,
+        "predicted_in_2023_built_pct": 0.0,
+        "predicted_in_2023_water_pct": 0.0
+      }
+    },
+    {
+      "site_id": "rajasthan_jodhpur_arid",
+      "region": "Rajasthan",
+      "parcel_count": 6,
+      "total_hectares": 554.73,
+      "all_geometries_valid": true,
+      "all_above_min_area": true,
+      "max_centroid_distance_km": 1.455,
+      "within_requested_radius": true,
+      "live_latency_s": 0.003,
+      "replay_latency_ms": 0.9,
+      "replay_matches_live": true,
+      "independent_io_lulc_2023_validation": {
+        "status": "cross_validated",
+        "reference_product": "Microsoft Planetary Computer io-lulc-annual-v02 (43R-2023)",
+        "reference_bare_or_rangeland_px": 12394,
+        "predicted_candidate_px": 11609,
+        "precision_vs_io_bare_rangeland": 0.9292,
+        "recall_vs_io_bare_rangeland": 0.8703,
+        "f1_vs_io_bare_rangeland": 0.8988,
+        "iou_vs_io_bare_rangeland": 0.8162,
+        "predicted_in_2023_crops_pct": 7.08,
+        "predicted_in_2023_built_pct": 0.0,
+        "predicted_in_2023_water_pct": 0.0
+      }
+    }
+  ]
+}
