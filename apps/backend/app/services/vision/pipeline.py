@@ -43,6 +43,44 @@ if GEMINI_API_KEY:
 
 
 _CONVNEXT_ENGINE = None
+_LAST_MODEL_FETCH_ATTEMPT = 0.0
+
+
+def _maybe_fetch_remote_models(repo_root: Path) -> None:
+    """If weights are missing locally and MODEL_BASE_URL is available, fetch & SHA-256 verify once per 60s."""
+    global _LAST_MODEL_FETCH_ATTEMPT
+    import time
+    from app.core.config import settings
+
+    now = time.time()
+    if now - _LAST_MODEL_FETCH_ATTEMPT < 60.0:
+        return
+    _LAST_MODEL_FETCH_ATTEMPT = now
+
+    base_url = (os.getenv("MODEL_BASE_URL") or "").strip()
+    if not base_url:
+        return
+
+    target_dir = Path(
+        (settings.MODEL_DIR or os.getenv("MODEL_DIR") or "").strip()
+        or str(repo_root / "models" / "disease")
+    )
+    fetch_script = repo_root / "scripts" / "fetch_models.py"
+    if not fetch_script.is_file():
+        return
+
+    try:
+        import subprocess
+        import sys
+        logger.info(f"Fetching remote vision models from {base_url} into {target_dir} ...")
+        subprocess.run(
+            [sys.executable, str(fetch_script), "--model-dir", str(target_dir), "--base-url", base_url],
+            check=True,
+            timeout=110,
+        )
+    except Exception as exc:
+        logger.warning(f"On-demand model fetch skipped or not uploaded yet: {exc}")
+
 
 def _resolve_model_artifact(filename: str, fallback_paths: list) -> str:
     """Resolve a model artifact from MODEL_DIR (flat or disease/ subdir) before repo fallbacks."""
@@ -62,7 +100,7 @@ def _resolve_model_artifact(filename: str, fallback_paths: list) -> str:
 
 def _get_convnext_engine():
     global _CONVNEXT_ENGINE
-    if _CONVNEXT_ENGINE is None:
+    if _CONVNEXT_ENGINE is None or not getattr(_CONVNEXT_ENGINE, "_ready", False):
         try:
             import sys
             from pathlib import Path
@@ -79,6 +117,16 @@ def _get_convnext_engine():
                     repo_root / "ml" / "disease" / "checkpoints" / "best_model.pth",
                 ],
             )
+            if not Path(checkpoint_path).is_file():
+                _maybe_fetch_remote_models(repo_root)
+                checkpoint_path = _resolve_model_artifact(
+                    "best_model.pth",
+                    [
+                        repo_root / "models" / "disease" / "best_model.pth",
+                        repo_root / "colab_trained" / "best_model.pth",
+                        repo_root / "ml" / "disease" / "checkpoints" / "best_model.pth",
+                    ],
+                )
             gate1_path = _resolve_model_artifact(
                 "gate1_model.pth",
                 [

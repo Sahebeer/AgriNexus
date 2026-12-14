@@ -23,8 +23,8 @@ import urllib.request
 from pathlib import Path
 from typing import Dict
 
-# Placeholder until an external hosting URL is configured
-DEFAULT_BASE_URL = "<REPLACE_WITH_MODEL_BASE_URL>"
+# Default free Hugging Face Model Hub mirror (override via --base-url or MODEL_BASE_URL)
+DEFAULT_BASE_URL = "https://huggingface.co/sahebeer/agrinexus-models/resolve/main"
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
