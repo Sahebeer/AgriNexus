@@ -2,6 +2,7 @@
 node_modules/
 .next/
 apps/web/.next/
+.netlify/
 out/
 build/
 dist/
@@ -83,3 +84,17 @@ Thumbs.db
 apps/web/.october/
 apps/web/CLAUDE.md
 sample proj/
+
+# Local Academic Reports, Presentations & Office Lockfiles
+~$*
+*.docx
+*.pptx
+report/
+pitch/
+abstract_draft.md
+ch[0-9]_draft.md
+AgriNexus Document Master Prompt.md
+AgriNexus Readability Fixes.md
+DISCREPANCIES.md
+FACT_SHEET.md
+CHANGELOG.md

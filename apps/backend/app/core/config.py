@@ -36,13 +36,16 @@ class Settings(BaseSettings):
     DISEASE_CLASSIFIER_THRESHOLD: float = 0.80
     SENTINEL1_STAC_URL: str = "https://earth-search.aws.element84.com/v1"
 
-    # CORS (defaults to localhost dev origins; override via BACKEND_CORS_ORIGINS)
+    # CORS (defaults to localhost dev origins + Netlify production/preview subdomains)
     BACKEND_CORS_ORIGINS: Union[str, List[str]] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "http://localhost:8000",
         "http://127.0.0.1:8000",
     ]
+    BACKEND_CORS_ORIGIN_REGEX: Optional[str] = (
+        r"^https://([a-zA-Z0-9-]+--)?[a-zA-Z0-9-]+\.netlify\.app$"
+    )
 
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod

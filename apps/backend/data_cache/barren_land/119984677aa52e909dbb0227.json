@@ -1,124 +1,29 @@
 {
-  "_cached_at_epoch": 1796686689.3714108,
-  "_cached_at_iso": "2026-12-07T23:38:09.371442+00:00",
+  "_cached_at_epoch": 1797237258.540559,
+  "_cached_at_iso": "2026-12-14T08:34:18.540579+00:00",
   "data": {
     "parcels": [
       {
-        "parcel_id": "WC-S2-BARREN-04",
-        "name": "North-West Bare / sparse vegetation Candidate",
-        "area_hectares": 1.43,
-        "area_acres": 3.53,
-        "current_vegetation": "Bare / sparse vegetation (NDVI mean 0.13, max 0.23)",
-        "ndvi_mean": 0.132,
-        "ndvi_max": 0.226,
-        "bsi_mean": 0.126,
-        "worldcover_class": 60,
-        "worldcover_label": "Bare / sparse vegetation",
-        "scenes_evaluated": 3,
-        "scene_dates": [
-          "2026-12-04",
-          "2026-11-09",
-          "2026-10-15"
-        ],
-        "persistence_status": "persistently_barren_or_sparse",
-        "soil_type": "Not measured remotely (ground soil test required)",
-        "estimated_potential": "Candidate unutilized land (remote-sensing screening only; agricultural suitability unverified)",
-        "feasibility_score": 77,
-        "candidate_crops": [
-          "Requires soil test first \u2014 potential dryland options: Pearl Millet (Bajra), Cluster Bean (Guar)",
-          "Agroforestry / Silvopasture (Moringa, Subabul, Prosopis cineraria)"
-        ],
-        "water_feasibility": "Not verified from optical imagery; requires local groundwater/irrigation survey.",
-        "disclaimer": "Remote-sensing barren-land screening only (ESA WorldCover 10m + multi-date Sentinel-2 NDVI/BSI). Distinguishes persistently bare/sparse land from active cropland, but does NOT verify soil fertility, water availability, or land tenure. Ground verification is mandatory.",
-        "polygon": [
-          [
-            74.108692,
-            20.084386
-          ],
-          [
-            74.108693,
-            20.084206
-          ],
-          [
-            74.108121,
-            20.083842
-          ],
-          [
-            74.108123,
-            20.08348
-          ],
-          [
-            74.108314,
-            20.083481
-          ],
-          [
-            74.108319,
-            20.082578
-          ],
-          [
-            74.108702,
-            20.08258
-          ],
-          [
-            74.108888,
-            20.083484
-          ],
-          [
-            74.10927,
-            20.083667
-          ],
-          [
-            74.109266,
-            20.084389
-          ],
-          [
-            74.108692,
-            20.084386
-          ]
-        ],
-        "center": [
-          20.083595,
-          74.108691
-        ],
-        "is_simulated": false,
-        "provenance": {
-          "source": "esa-worldcover-2021-v200 + element84-earth-search/sentinel-2-l2a",
-          "mode": "live",
-          "classification": "observed",
-          "acquisition_timestamp": "2026-12-04",
-          "quality_status": "high",
-          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-04, 2026-11-09, 2026-10-15) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
-          "cache_status": "miss",
-          "spatial_coverage_pct": null,
-          "valid_pixel_count": 36,
-          "scene_id": "S2B_43QCC_20261204_0_L2A",
-          "notes": [
-            "Cropland (ESA WorldCover class 40) excluded to avoid misclassifying harvested or temporarily fallow farmland.",
-            "Screening indicator reflects remote-sensing barren persistence only, NOT verified agricultural suitability."
-          ]
-        }
-      },
-      {
         "parcel_id": "WC-S2-BARREN-05",
         "name": "South-West Grassland Candidate",
-        "area_hectares": 1.31,
-        "area_acres": 3.23,
-        "current_vegetation": "Grassland (NDVI mean 0.17, max 0.24)",
-        "ndvi_mean": 0.17,
-        "ndvi_max": 0.245,
-        "bsi_mean": 0.075,
+        "area_hectares": 1.49,
+        "area_acres": 3.68,
+        "current_vegetation": "Grassland (NDVI mean 0.16, max 0.24)",
+        "ndvi_mean": 0.16,
+        "ndvi_max": 0.239,
+        "bsi_mean": 0.078,
         "worldcover_class": 30,
         "worldcover_label": "Grassland",
         "scenes_evaluated": 3,
         "scene_dates": [
-          "2026-12-04",
-          "2026-11-09",
-          "2026-10-15"
+          "2026-12-09",
+          "2026-11-14",
+          "2026-10-20"
         ],
         "persistence_status": "persistently_barren_or_sparse",
         "soil_type": "Not measured remotely (ground soil test required)",
         "estimated_potential": "Candidate unutilized land (remote-sensing screening only; agricultural suitability unverified)",
-        "feasibility_score": 62,
+        "feasibility_score": 63,
         "candidate_crops": [
           "Requires soil test first \u2014 potential drought-tolerant options: Pulses (Chickpea, Pigeon Pea), Sorghum (Jowar)",
           "Fodder Grasses (Napier / Stylo) or Oilseeds (Mustard, Sesame)"
@@ -155,16 +60,8 @@
             20.075331
           ],
           [
-            74.103957,
-            20.075692
-          ],
-          [
-            74.103766,
-            20.075691
-          ],
-          [
-            74.103765,
-            20.075872
+            74.103764,
+            20.076053
           ],
           [
             74.102041,
@@ -172,21 +69,124 @@
           ]
         ],
         "center": [
-          20.075696,
-          74.103041
+          20.075742,
+          74.103057
         ],
         "is_simulated": false,
         "provenance": {
           "source": "esa-worldcover-2021-v200 + element84-earth-search/sentinel-2-l2a",
           "mode": "live",
           "classification": "observed",
-          "acquisition_timestamp": "2026-12-04",
+          "acquisition_timestamp": "2026-12-09",
           "quality_status": "high",
-          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-04, 2026-11-09, 2026-10-15) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
+          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-09, 2026-11-14, 2026-10-20) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
           "cache_status": "miss",
           "spatial_coverage_pct": null,
-          "valid_pixel_count": 33,
-          "scene_id": "S2B_43QCC_20261204_0_L2A",
+          "valid_pixel_count": 36,
+          "scene_id": "S2C_43QCC_20261209_0_L2A",
+          "notes": [
+            "Cropland (ESA WorldCover class 40) excluded to avoid misclassifying harvested or temporarily fallow farmland.",
+            "Screening indicator reflects remote-sensing barren persistence only, NOT verified agricultural suitability."
+          ]
+        }
+      },
+      {
+        "parcel_id": "WC-S2-BARREN-03",
+        "name": "North-West Bare / sparse vegetation Candidate",
+        "area_hectares": 1.43,
+        "area_acres": 3.53,
+        "current_vegetation": "Bare / sparse vegetation (NDVI mean 0.12, max 0.24)",
+        "ndvi_mean": 0.125,
+        "ndvi_max": 0.245,
+        "bsi_mean": 0.14,
+        "worldcover_class": 60,
+        "worldcover_label": "Bare / sparse vegetation",
+        "scenes_evaluated": 3,
+        "scene_dates": [
+          "2026-12-09",
+          "2026-11-14",
+          "2026-10-20"
+        ],
+        "persistence_status": "persistently_barren_or_sparse",
+        "soil_type": "Not measured remotely (ground soil test required)",
+        "estimated_potential": "Candidate unutilized land (remote-sensing screening only; agricultural suitability unverified)",
+        "feasibility_score": 78,
+        "candidate_crops": [
+          "Requires soil test first \u2014 potential dryland options: Pearl Millet (Bajra), Cluster Bean (Guar)",
+          "Agroforestry / Silvopasture (Moringa, Subabul, Prosopis cineraria)"
+        ],
+        "water_feasibility": "Not verified from optical imagery; requires local groundwater/irrigation survey.",
+        "disclaimer": "Remote-sensing barren-land screening only (ESA WorldCover 10m + multi-date Sentinel-2 NDVI/BSI). Distinguishes persistently bare/sparse land from active cropland, but does NOT verify soil fertility, water availability, or land tenure. Ground verification is mandatory.",
+        "polygon": [
+          [
+            74.1085,
+            20.084385
+          ],
+          [
+            74.108502,
+            20.084024
+          ],
+          [
+            74.108121,
+            20.083842
+          ],
+          [
+            74.108123,
+            20.08348
+          ],
+          [
+            74.108314,
+            20.083481
+          ],
+          [
+            74.108319,
+            20.082578
+          ],
+          [
+            74.108702,
+            20.08258
+          ],
+          [
+            74.108888,
+            20.083484
+          ],
+          [
+            74.10908,
+            20.083485
+          ],
+          [
+            74.109078,
+            20.083846
+          ],
+          [
+            74.109269,
+            20.083847
+          ],
+          [
+            74.109266,
+            20.084389
+          ],
+          [
+            74.1085,
+            20.084385
+          ]
+        ],
+        "center": [
+          20.083611,
+          74.108675
+        ],
+        "is_simulated": false,
+        "provenance": {
+          "source": "esa-worldcover-2021-v200 + element84-earth-search/sentinel-2-l2a",
+          "mode": "live",
+          "classification": "observed",
+          "acquisition_timestamp": "2026-12-09",
+          "quality_status": "high",
+          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-09, 2026-11-14, 2026-10-20) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
+          "cache_status": "miss",
+          "spatial_coverage_pct": null,
+          "valid_pixel_count": 36,
+          "scene_id": "S2C_43QCC_20261209_0_L2A",
           "notes": [
             "Cropland (ESA WorldCover class 40) excluded to avoid misclassifying harvested or temporarily fallow farmland.",
             "Screening indicator reflects remote-sensing barren persistence only, NOT verified agricultural suitability."
@@ -198,17 +198,17 @@
         "name": "North-East Grassland Candidate",
         "area_hectares": 1.05,
         "area_acres": 2.58,
-        "current_vegetation": "Grassland (NDVI mean 0.13, max 0.23)",
-        "ndvi_mean": 0.13,
-        "ndvi_max": 0.23,
-        "bsi_mean": 0.095,
+        "current_vegetation": "Grassland (NDVI mean 0.12, max 0.23)",
+        "ndvi_mean": 0.124,
+        "ndvi_max": 0.235,
+        "bsi_mean": 0.099,
         "worldcover_class": 30,
         "worldcover_label": "Grassland",
         "scenes_evaluated": 3,
         "scene_dates": [
-          "2026-12-04",
-          "2026-11-09",
-          "2026-10-15"
+          "2026-12-09",
+          "2026-11-14",
+          "2026-10-20"
         ],
         "persistence_status": "persistently_barren_or_sparse",
         "soil_type": "Not measured remotely (ground soil test required)",
@@ -275,13 +275,13 @@
           "source": "esa-worldcover-2021-v200 + element84-earth-search/sentinel-2-l2a",
           "mode": "live",
           "classification": "observed",
-          "acquisition_timestamp": "2026-12-04",
+          "acquisition_timestamp": "2026-12-09",
           "quality_status": "high",
-          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-04, 2026-11-09, 2026-10-15) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
+          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-09, 2026-11-14, 2026-10-20) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
           "cache_status": "miss",
           "spatial_coverage_pct": null,
           "valid_pixel_count": 26,
-          "scene_id": "S2B_43QCC_20261204_0_L2A",
+          "scene_id": "S2C_43QCC_20261209_0_L2A",
           "notes": [
             "Cropland (ESA WorldCover class 40) excluded to avoid misclassifying harvested or temporarily fallow farmland.",
             "Screening indicator reflects remote-sensing barren persistence only, NOT verified agricultural suitability."
@@ -293,17 +293,17 @@
         "name": "North-East Grassland Candidate",
         "area_hectares": 0.5,
         "area_acres": 1.24,
-        "current_vegetation": "Grassland (NDVI mean 0.18, max 0.23)",
-        "ndvi_mean": 0.178,
-        "ndvi_max": 0.232,
-        "bsi_mean": 0.091,
+        "current_vegetation": "Grassland (NDVI mean 0.17, max 0.22)",
+        "ndvi_mean": 0.17,
+        "ndvi_max": 0.222,
+        "bsi_mean": 0.103,
         "worldcover_class": 30,
         "worldcover_label": "Grassland",
         "scenes_evaluated": 3,
         "scene_dates": [
-          "2026-12-04",
-          "2026-11-09",
-          "2026-10-15"
+          "2026-12-09",
+          "2026-11-14",
+          "2026-10-20"
         ],
         "persistence_status": "persistently_barren_or_sparse",
         "soil_type": "Not measured remotely (ground soil test required)",
@@ -346,13 +346,13 @@
           "source": "esa-worldcover-2021-v200 + element84-earth-search/sentinel-2-l2a",
           "mode": "live",
           "classification": "observed",
-          "acquisition_timestamp": "2026-12-04",
+          "acquisition_timestamp": "2026-12-09",
           "quality_status": "high",
-          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-04, 2026-11-09, 2026-10-15) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
+          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-09, 2026-11-14, 2026-10-20) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
           "cache_status": "miss",
           "spatial_coverage_pct": null,
           "valid_pixel_count": 12,
-          "scene_id": "S2B_43QCC_20261204_0_L2A",
+          "scene_id": "S2C_43QCC_20261209_0_L2A",
           "notes": [
             "Cropland (ESA WorldCover class 40) excluded to avoid misclassifying harvested or temporarily fallow farmland.",
             "Screening indicator reflects remote-sensing barren persistence only, NOT verified agricultural suitability."
@@ -360,26 +360,26 @@
         }
       },
       {
-        "parcel_id": "WC-S2-BARREN-03",
-        "name": "North-West Grassland Candidate",
+        "parcel_id": "WC-S2-BARREN-04",
+        "name": "South-West Grassland Candidate",
         "area_hectares": 0.32,
-        "area_acres": 0.79,
+        "area_acres": 0.8,
         "current_vegetation": "Grassland (NDVI mean 0.19, max 0.25)",
-        "ndvi_mean": 0.191,
+        "ndvi_mean": 0.188,
         "ndvi_max": 0.249,
-        "bsi_mean": 0.104,
+        "bsi_mean": 0.117,
         "worldcover_class": 30,
         "worldcover_label": "Grassland",
         "scenes_evaluated": 3,
         "scene_dates": [
-          "2026-12-04",
-          "2026-11-09",
-          "2026-10-15"
+          "2026-12-09",
+          "2026-11-14",
+          "2026-10-20"
         ],
         "persistence_status": "persistently_barren_or_sparse",
         "soil_type": "Not measured remotely (ground soil test required)",
         "estimated_potential": "Candidate unutilized land (remote-sensing screening only; agricultural suitability unverified)",
-        "feasibility_score": 59,
+        "feasibility_score": 60,
         "candidate_crops": [
           "Requires soil test first \u2014 potential drought-tolerant options: Pulses (Chickpea, Pigeon Pea), Sorghum (Jowar)",
           "Fodder Grasses (Napier / Stylo) or Oilseeds (Mustard, Sesame)"
@@ -388,42 +388,42 @@
         "disclaimer": "Remote-sensing barren-land screening only (ESA WorldCover 10m + multi-date Sentinel-2 NDVI/BSI). Distinguishes persistently bare/sparse land from active cropland, but does NOT verify soil fertility, water availability, or land tenure. Ground verification is mandatory.",
         "polygon": [
           [
-            74.095111,
-            20.083414
+            74.10261,
+            20.077131
           ],
           [
-            74.095114,
-            20.083053
+            74.102612,
+            20.076769
           ],
           [
-            74.095879,
-            20.083057
+            74.103377,
+            20.076773
           ],
           [
-            74.095877,
-            20.083418
+            74.103375,
+            20.077134
           ],
           [
-            74.095111,
-            20.083414
+            74.10261,
+            20.077131
           ]
         ],
         "center": [
-          20.083235,
-          74.095495
+          20.076952,
+          74.102994
         ],
         "is_simulated": false,
         "provenance": {
           "source": "esa-worldcover-2021-v200 + element84-earth-search/sentinel-2-l2a",
           "mode": "live",
           "classification": "observed",
-          "acquisition_timestamp": "2026-12-04",
+          "acquisition_timestamp": "2026-12-09",
           "quality_status": "high",
-          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-04, 2026-11-09, 2026-10-15) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
+          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-09, 2026-11-14, 2026-10-20) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
           "cache_status": "miss",
           "spatial_coverage_pct": null,
           "valid_pixel_count": 8,
-          "scene_id": "S2B_43QCC_20261204_0_L2A",
+          "scene_id": "S2C_43QCC_20261209_0_L2A",
           "notes": [
             "Cropland (ESA WorldCover class 40) excluded to avoid misclassifying harvested or temporarily fallow farmland.",
             "Screening indicator reflects remote-sensing barren persistence only, NOT verified agricultural suitability."
@@ -432,25 +432,25 @@
       },
       {
         "parcel_id": "WC-S2-BARREN-06",
-        "name": "South-West Bare / sparse vegetation Candidate",
+        "name": "South-West Grassland Candidate",
         "area_hectares": 0.32,
         "area_acres": 0.79,
-        "current_vegetation": "Bare / sparse vegetation (NDVI mean 0.04, max 0.09)",
-        "ndvi_mean": 0.042,
-        "ndvi_max": 0.085,
-        "bsi_mean": 0.088,
-        "worldcover_class": 60,
-        "worldcover_label": "Bare / sparse vegetation",
+        "current_vegetation": "Grassland (NDVI mean 0.20, max 0.23)",
+        "ndvi_mean": 0.196,
+        "ndvi_max": 0.232,
+        "bsi_mean": 0.196,
+        "worldcover_class": 30,
+        "worldcover_label": "Grassland",
         "scenes_evaluated": 3,
         "scene_dates": [
-          "2026-12-04",
-          "2026-11-09",
-          "2026-10-15"
+          "2026-12-09",
+          "2026-11-14",
+          "2026-10-20"
         ],
         "persistence_status": "persistently_barren_or_sparse",
         "soil_type": "Not measured remotely (ground soil test required)",
         "estimated_potential": "Candidate unutilized land (remote-sensing screening only; agricultural suitability unverified)",
-        "feasibility_score": 71,
+        "feasibility_score": 64,
         "candidate_crops": [
           "Requires soil test first \u2014 potential dryland options: Pearl Millet (Bajra), Cluster Bean (Guar)",
           "Agroforestry / Silvopasture (Moringa, Subabul, Prosopis cineraria)"
@@ -459,42 +459,42 @@
         "disclaimer": "Remote-sensing barren-land screening only (ESA WorldCover 10m + multi-date Sentinel-2 NDVI/BSI). Distinguishes persistently bare/sparse land from active cropland, but does NOT verify soil fertility, water availability, or land tenure. Ground verification is mandatory.",
         "polygon": [
           [
-            74.103987,
-            20.070454
+            74.103579,
+            20.074968
           ],
           [
-            74.103989,
-            20.070093
+            74.103583,
+            20.074246
           ],
           [
-            74.104755,
-            20.070097
+            74.103966,
+            20.074247
           ],
           [
-            74.104752,
-            20.070458
+            74.103961,
+            20.07497
           ],
           [
-            74.103987,
-            20.070454
+            74.103579,
+            20.074968
           ]
         ],
         "center": [
-          20.070276,
-          74.104371
+          20.074608,
+          74.103772
         ],
         "is_simulated": false,
         "provenance": {
           "source": "esa-worldcover-2021-v200 + element84-earth-search/sentinel-2-l2a",
           "mode": "live",
           "classification": "observed",
-          "acquisition_timestamp": "2026-12-04",
+          "acquisition_timestamp": "2026-12-09",
           "quality_status": "high",
-          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-04, 2026-11-09, 2026-10-15) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
+          "processing_methodology": "ESA WorldCover (ESA_WorldCover_10m_2021_v200_N18E072) exclusion mask (built-up/water/forest/cropland excluded) + multi-date Sentinel-2 L2A (3 scenes: 2026-12-09, 2026-11-14, 2026-10-20) NDVI<0.25 & BSI>0.02 -> connected-component polygonization",
           "cache_status": "miss",
           "spatial_coverage_pct": null,
           "valid_pixel_count": 8,
-          "scene_id": "S2B_43QCC_20261204_0_L2A",
+          "scene_id": "S2C_43QCC_20261209_0_L2A",
           "notes": [
             "Cropland (ESA WorldCover class 40) excluded to avoid misclassifying harvested or temporarily fallow farmland.",
             "Screening indicator reflects remote-sensing barren persistence only, NOT verified agricultural suitability."
@@ -503,9 +503,9 @@
       }
     ],
     "scenes": [
-      "2026-12-04",
-      "2026-11-09",
-      "2026-10-15"
+      "2026-12-09",
+      "2026-11-14",
+      "2026-10-20"
     ],
     "worldcover_tile": "ESA_WorldCover_10m_2021_v200_N18E072"
   }

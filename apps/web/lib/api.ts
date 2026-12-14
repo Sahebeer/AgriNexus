@@ -1,6 +1,23 @@
 import axios from "axios";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const CONFIGURED_API_URL = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
+const API_URL = CONFIGURED_API_URL || "http://localhost:8000";
+
+const PRIVATE_LAN_HOST_RE =
+  /^(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}|[a-zA-Z0-9-]+\.local)$/;
+
+export function resolveApiBaseUrl(): string {
+  if (CONFIGURED_API_URL) {
+    return CONFIGURED_API_URL;
+  }
+  if (typeof window !== "undefined") {
+    const { protocol, hostname } = window.location;
+    if (protocol === "http:" && hostname && PRIVATE_LAN_HOST_RE.test(hostname)) {
+      return `http://${hostname}:8000`;
+    }
+  }
+  return API_URL;
+}
 
 export const api = axios.create({
   baseURL: API_URL,
@@ -24,10 +41,7 @@ const applyInterceptors = (instance: ReturnType<typeof axios.create>) => {
   instance.interceptors.request.use(
     (config) => {
       if (typeof window !== "undefined") {
-        const hostname = window.location.hostname;
-        if (hostname && hostname !== "localhost" && hostname !== "127.0.0.1" && !hostname.includes("vercel.app")) {
-          config.baseURL = `http://${hostname}:8000`;
-        }
+        config.baseURL = resolveApiBaseUrl();
 
         let token = null;
         try {

@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "../store/authStore";
+import { resolveApiBaseUrl } from "../lib/api";
 import { Sprout, AlertCircle } from "lucide-react";
 
 const PUBLIC_ROUTES = ["/login", "/register", "/"];
@@ -27,11 +28,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
       const timer = setTimeout(() => {
         setShowDiagnostic(true);
         if (typeof window !== "undefined") {
-          const hostname = window.location.hostname;
-          const url = (hostname && hostname !== "localhost" && hostname !== "127.0.0.1" && !hostname.includes("vercel.app"))
-            ? `http://${hostname}:8000`
-            : "http://localhost:8000";
-          setResolvedURL(url);
+          setResolvedURL(resolveApiBaseUrl());
         }
       }, 4500);
       return () => clearTimeout(timer);
